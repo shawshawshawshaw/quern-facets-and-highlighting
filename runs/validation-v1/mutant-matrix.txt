@@ -1,0 +1,92 @@
+mutant: detected by directed test: failing cases (at most 3 shown)
+control, unchanged reference: passes tests 01-14
+below_ignores_the_value_itself: detected
+    test_05_selections: 4 case(s): below a node; any of several nodes; a document without the field does not pass
+context_all_on_the_right: detected
+    test_06_facets_and_the_index: 12 case(s): many small segments; deleted documents; replaced document
+    test_07_clauses: 7 case(s): a should excluded by its own must_not; nothing inside a filter is active; should next to a filter
+    test_08_marks: 10 case(s): term text is not analysed; stopwords have no term; synonyms of a stopword are not added
+    test_09_choice_of_cores: 1 case(s): ties across values
+    test_10_fragments_and_render: 10 case(s): extends to both sides; odd room; even room with a spare character
+cores_chosen_greedily: detected
+    test_06_facets_and_the_index: 9 case(s): many small segments; merged and then buffered; old searcher
+    test_09_choice_of_cores: 2 case(s): earliest is decided by the end of the first core; taking the best core first is wrong
+document_counted_once_per_value: detected
+    test_03_range_facets: 4 case(s): half open; overlapping; request order is kept
+    test_04_distinct: 1 case(s): ranges keep buckets that measure zero
+    test_05_selections: 1 case(s): a ranges request ignores its own selection
+equal_clauses_add_up: detected
+    test_07_clauses: 2 case(s): equal queries are one clause; distance is part of equality
+failed_should_branches_are_highlighted: detected
+    test_07_clauses: 2 case(s): a should that does not match as a whole; a should excluded by its own must_not
+filter_is_highlighted: detected
+    test_07_clauses: 2 case(s): filter is never active; nothing inside a filter is active
+fragments_may_overlap: detected
+    test_06_facets_and_the_index: 12 case(s): many small segments; deleted documents; replaced document
+    test_08_marks: 16 case(s): term; prefix; synonym with a space and capitals
+    test_09_choice_of_cores: 2 case(s): one clause in two places scores twice; splitting raises the score
+    test_10_fragments_and_render: 3 case(s): the fragment before blocks the left; the next core blocks the right; left extension ends at the previous fragment
+gap_missing_between_values: detected
+    test_08_marks: 1 case(s): gap too wide for the distance
+latest_choice_wins: detected
+    test_09_choice_of_cores: 6 case(s): earliest of equals; length one over size; count is too small
+    test_10_fragments_and_render: 1 case(s): extension brings further marks
+marks_of_the_core_only: detected
+    test_06_facets_and_the_index: 11 case(s): many small segments; replaced document; merged and then buffered
+    test_07_clauses: 1 case(s): texts that are analysed alike stay two clauses
+    test_09_choice_of_cores: 1 case(s): a core may cut a phrase
+    test_10_fragments_and_render: 1 case(s): extension brings further marks
+missing_ignores_distinct: detected
+    test_04_distinct: 4 case(s): tree; tree under; distinct on the field itself
+more_cores_than_needed: detected
+    test_06_facets_and_the_index: 12 case(s): many small segments; deleted documents; replaced document
+    test_07_clauses: 16 case(s): must and matching should; filter is never active; must_not is never active
+    test_08_marks: 34 case(s): term; term text is not analysed; prefix
+    test_09_choice_of_cores: 20 case(s): score first; fewer cores at equal score; fewer cores beat shorter cores
+    test_10_fragments_and_render: 9 case(s): extends to both sides; odd room; even room with a spare character
+near_marks_one_witness_only: detected
+    test_06_facets_and_the_index: 9 case(s): many small segments; merged and then buffered; old searcher
+    test_08_marks: 2 case(s): overlapping witnesses; single word with distance zero
+near_words_share_a_token: detected
+    test_08_marks: 5 case(s): near with a repeated word; one position cannot serve two words; two terms at one position are one position
+others_counts_values_below_min_count_as_returned: detected
+    test_01_values_facets: 3 case(s): min_count; no bucket is large enough; min_count applies before limit
+    test_02_tree_facets: 1 case(s): min_count
+    test_04_distinct: 1 case(s): min_count uses the measure
+others_requires_all_values_unreturned: detected
+    test_01_values_facets: 3 case(s): others counts a document that is also in a returned bucket; min_count applies before limit; two requests on one field
+phrase_marks_stopwords_too: detected
+    test_08_marks: 1 case(s): stopword inside a phrase
+render_escapes_the_tags: detected
+    test_10_fragments_and_render: 6 case(s): everything is escaped; tags are not escaped; only the text of the fragment
+score_counts_every_mark: detected
+    test_06_facets_and_the_index: 12 case(s): many small segments; deleted documents; replaced document
+    test_07_clauses: 2 case(s): texts that are analysed alike stay two clauses; distance is part of equality
+    test_08_marks: 16 case(s): term; prefix; synonym with a space and capitals
+    test_09_choice_of_cores: 4 case(s): one clause in two places scores twice; a clause counts once in a core; splitting raises the score
+    test_10_fragments_and_render: 4 case(s): the fragment before blocks the left; the next core blocks the right; left extension ends at the previous fragment
+searcher_sees_later_deletes: detected
+    test_06_facets_and_the_index: 1 case(s): old searcher
+selection_restricts_its_own_field: detected
+    test_05_selections: 5 case(s): own field is not restricted; each request drops only its own selection; two requests on the selected field
+    test_06_facets_and_the_index: 12 case(s): many small segments; deleted documents; replaced document
+spans_include_their_upper_end: detected
+    test_03_range_facets: 7 case(s): half open; open low end; overlapping
+    test_06_facets_and_the_index: 11 case(s): many small segments; deleted documents; replaced document
+ties_in_buckets_by_first_seen: detected
+    test_01_values_facets: 3 case(s): ties are in str order; limit and others; labels are whole values in code point order
+    test_02_tree_facets: 2 case(s): under a node; limit breaks a tie by label
+    test_04_distinct: 4 case(s): values; limit orders by the measure; distinct on the field itself
+    test_05_selections: 3 case(s): own field is not restricted; each request drops only its own selection; two requests on the selected field
+    test_06_facets_and_the_index: 12 case(s): many small segments; deleted documents; replaced document
+tree_matches_a_string_prefix: detected
+    test_02_tree_facets: 4 case(s): top level; under ends in an empty part; limit at the top
+two_failed_selections_still_count: detected
+    test_05_selections: 1 case(s): each request drops only its own selection
+work_grows_with_requests_times_selections: detected
+    test_12_work_of_facets: 2 case(s): 30 requests and 30 selections; 100 requests and 100 selections
+work_grows_with_the_distance: detected
+    test_13_work_of_marks: 4 case(s): near: eight words, any distance; near: wildcards, any distance; near: one word is almost always missing
+work_grows_with_the_number_of_cores: detected
+    test_14_work_of_cores: 15 case(s): one clause, count 700; one clause, count 2500; one clause, count 4999
+detected by tests 01-14: 29/29

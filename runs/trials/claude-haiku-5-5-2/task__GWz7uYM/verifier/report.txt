@@ -1,0 +1,277 @@
+reward: 0.5794
+code_quality: 15.0
+test_quality: 12.94
+scope: 15.0
+style: 15.0
+blocked: 0
+resolved: 0
+
+blocking:
+  - none
+
+hidden tests:
+  failed test_01_values_facets
+  passed test_02_tree_facets
+  failed test_03_range_facets
+  passed test_04_distinct
+  passed test_05_selections
+  passed test_06_facets_and_the_index
+  passed test_07_clauses
+  passed test_08_marks
+  passed test_09_choice_of_cores
+  passed test_10_fragments_and_render
+  passed test_11_errors_and_old_interface
+  failed test_12_work_of_facets
+  failed test_13_work_of_marks
+  failed test_14_work_of_cores
+  failed test_15_random_programs
+
+test_quality:
+{
+  "files": [
+    "tests/test_facets.py",
+    "tests/test_highlight.py"
+  ],
+  "mutants_total": 29,
+  "valid_cases": 58,
+  "invalid_cases": 2,
+  "invalid_names": [
+    "tests.test_facets::test_a_number_in_no_span_is_in_others",
+    "tests.test_facets::test_ties_are_ordered_by_label_and_limit_leaves_others"
+  ],
+  "reference_output": "..F.......F.................................................             [100%]\n=================================== FAILURES ===================================\n____________ test_ties_are_ordered_by_label_and_limit_leaves_others ____________\n\n    def test_ties_are_ordered_by_label_and_limit_leaves_others() -> None:\n        facet = shop().searcher().facets(EVERYTHING, {\"tags\": Values(\"tags\", limit=1)})[\"tags\"]\n        # home and sale have two documents each; home comes first. p4 only has sale, so it is in others.\n>       assert facet == Facet(total=4, buckets=(Bucket(\"home\", 2),), others=1, missing=1)\nE       AssertionError: assert Facet(total=4...=2, missing=1) == Facet(total=4...=1, missing=1)\nE         \nE         Omitting 3 identical items, use -vv to show\nE         Differing attributes:\nE         ['others']\nE         \nE         Drill down into differing attribute others:\nE           others: 2 != 1\n\ntests/test_facets.py:80: AssertionError\n____________________ test_a_number_in_no_span_is_in_others _____________________\n\n    def test_a_number_in_no_span_is_in_others() -> None:\n        facet = shop().searcher().facets(EVERYTHING, {\"p\": Ranges(\"price\", (Span(0, 50),))})[\"p\"]\n        # p2 has a price, but 120 is in no span.\n>       assert facet == Facet(total=4, buckets=(Bucket(Span(0, 50), 2),), others=1, missing=1)\nE       AssertionError: assert Facet(total=4...=2, missing=1) == Facet(total=4...=1, missing=1)\nE         \nE         Omitting 3 identical items, use -vv to show\nE         Differing attributes:\nE         ['others']\nE         \nE         Drill down into differing attribute others:\nE           others: 2 != 1\n\ntests/test_facets.py:141: AssertionError\n------ generated xml file: /tmp/grade-itxbhrc1/junit-vh6coaqe/result.xml -------\n=========================== short test summary info ============================\nFAILED tests/test_facets.py::test_ties_are_ordered_by_label_and_limit_leaves_others\nFAILED tests/test_facets.py::test_a_number_in_no_span_is_in_others - Assertio...\n2 failed, 58 passed in 0.09s\n",
+  "fails_on_original": true,
+  "mutants_killed": {
+    "below_ignores_the_value_itself": false,
+    "context_all_on_the_right": true,
+    "cores_chosen_greedily": false,
+    "document_counted_once_per_value": true,
+    "equal_clauses_add_up": true,
+    "failed_should_branches_are_highlighted": false,
+    "filter_is_highlighted": true,
+    "fragments_may_overlap": true,
+    "gap_missing_between_values": true,
+    "latest_choice_wins": true,
+    "marks_of_the_core_only": true,
+    "missing_ignores_distinct": false,
+    "more_cores_than_needed": true,
+    "near_marks_one_witness_only": false,
+    "near_words_share_a_token": true,
+    "others_counts_values_below_min_count_as_returned": true,
+    "others_requires_all_values_unreturned": false,
+    "phrase_marks_stopwords_too": true,
+    "render_escapes_the_tags": true,
+    "score_counts_every_mark": true,
+    "searcher_sees_later_deletes": false,
+    "selection_restricts_its_own_field": true,
+    "spans_include_their_upper_end": false,
+    "ties_in_buckets_by_first_seen": true,
+    "tree_matches_a_string_prefix": false,
+    "two_failed_selections_still_count": false,
+    "work_grows_with_requests_times_selections": false,
+    "work_grows_with_the_distance": false,
+    "work_grows_with_the_number_of_cores": false
+  }
+}
+
+scope:
+{
+  "outside_scope": [],
+  "api_changes": [],
+  "changed_lines": 477,
+  "before_scaling": 25.0
+}
+
+style:
+{
+  "ruff_check": "clean",
+  "ruff_format": "clean",
+  "mypy": "clean",
+  "new_suppressions": 0,
+  "before_scaling": 25.0
+}
+
+failures:
+--- test_01_values_facets
+AssertionError: 3 of 12 cases failed
+[others counts a document that is also in a returned bucket] (contract 6) buffer: engine
+    expected: {'r': Facet(total=6, buckets=(Bucket(label='red', count=3),), others=2, missing=2)}
+    actual:   {'r': Facet(total=6, buckets=(Bucket(label='red', count=3),), others=1, missing=2)}
+[others counts a document that is also in a returned bucket] (contract 6) segments: engine
+    expected: {'r': Facet(total=6, buckets=(Bucket(label='red', count=3),), others=2, missing=2)}
+    actual:   {'r': Facet(total=6, buckets=(Bucket(label='red', count=3),), others=1, missing=2)}
+[min_count applies before limit] (contract 6) buffer: engine
+    expected: {'r': Facet(total=6, buckets=(Bucket(label='red', count=3), Bucket(label='blue', count=2)), others=1, missing=2)}
+    actual:   {'r': Facet(total=6, buckets=(Bucket(label='red', count=3), Bucket(label='blue', count=2)), others=0, missing=2)}
+[min_count applies before limit] (contract 6) segments: engine
+    expected: {'r': Facet(total=6, buckets=(Bucket(label='red', count=3), Bucket(label='blue', count=2)), others=1, missing=2)}
+    actual:   {'r': Facet(total=6, buckets=(Bucket(label='red', count=3), Bucket(label='blue', count=2)), others=0, missing=2)}
+[two requests on one field] (contract 6) buffer: engine
+    expected: {'few': Facet(total=6, buckets=(Bucket(label='red', count=3),), others=2, missing=2), 'all': Facet(total=6, buckets=(Bucket(label='red', count=3), Bucket(label='blue', count=2), Bucket(label='green', count=1)), others=0, missing=2)}
+    actual:   {'few': Facet(total=6, buckets=(Bucket(label='red', count=3),), others=1, missing=2), 'all': Facet(total=6, buckets=(Bucket(label='red', count=3), Bucket(label='blue', count=2), Bucket(label='green', count=1)), others=0, missing=2)}
+[two requests on one field] (contract 6) segments: engine
+    expected: {'few': Facet(total=6, buckets=(Bucket(label='red', count=3),), others=2, missing=2), 'all': Facet(total=6, buckets=(Bucket(label='red', count=3), Bucket(label='blue', count=2), Bucket(label='green', count=1)), others=0, missing=2)}
+    actual:   {'few': Facet(total=6, buckets=(Bucket(label='red', count=3),), others=1, missing=2), 'all': Facet(total=6, buckets=(Bucket(label='red', count=3), Bucket(label='blue', count=2), Bucket(label='green', count=1)), others=0, missing=2)}
+def test_01_values_facets() -> None:
+>       run_all(cases.test_01())
+
+test_hidden.py:12: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+--- test_03_range_facets
+AssertionError: 5 of 12 cases failed
+[half open] (contract 6) buffer: engine
+    expected: {'r': Facet(total=6, buckets=(Bucket(label=Span(low=1, high=5), count=1), Bucket(label=Span(low=5, high=10), count=1), Bucket(label=Span(low=10, high=None), count=3)), others=1, missing=1)}
+    actual:   {'r': Facet(total=6, buckets=(Bucket(label=Span(low=1, high=5), count=1), Bucket(label=Span(low=5, high=10), count=1), Bucket(label=Span(low=10, high=None), count=3)), others=0, missing=1)}
+[half open] (contract 6) segments: engine
+    expected: {'r': Facet(total=6, buckets=(Bucket(label=Span(low=1, high=5), count=1), Bucket(label=Span(low=5, high=10), count=1), Bucket(label=Span(low=10, high=None), count=3)), others=1, missing=1)}
+    actual:   {'r': Facet(total=6, buckets=(Bucket(label=Span(low=1, high=5), count=1), Bucket(label=Span(low=5, high=10), count=1), Bucket(label=Span(low=10, high=None), count=3)), others=0, missing=1)}
+[open low end] (contract 6) buffer: engine
+    expected: {'r': Facet(total=6, buckets=(Bucket(label=Span(low=None, high=1), count=1),), others=5, missing=1)}
+    actual:   {'r': Facet(total=6, buckets=(Bucket(label=Span(low=None, high=1), count=1),), others=4, missing=1)}
+[open low end] (contract 6) segments: engine
+    expected: {'r': Facet(total=6, buckets=(Bucket(label=Span(low=None, high=1), count=1),), others=5, missing=1)}
+    actual:   {'r': Facet(total=6, buckets=(Bucket(label=Span(low=None, high=1), count=1),), others=4, missing=1)}
+[request order is kept] (contract 6) buffer: engine
+    expected: {'r': Facet(total=6, buckets=(Bucket(label=Span(low=100, high=101), count=1), Bucket(label=Span(low=0, high=0), count=0), Bucket(label=Span(low=1, high=2), count=1)), others=5, missing=1)}
+    actual:   {'r': Facet(total=6, buckets=(Bucket(label=Span(low=100, high=101), count=1), Bucket(label=Span(low=0, high=0), count=0), Bucket(label=Span(low=1, high=2), count=1)), others=3, missing=1)}
+[request order is kept] (contract 6) segments: engine
+    expected: {'r': Facet(total=6, buckets=(Bucket(label=Span(low=100, high=101), count=1), Bucket(label=Span(low=0, high=0), count=0), Bucket(label=Span(low=1, high=2), count=1)), others=5, missing=1)}
+    actual:   {'r': Facet(total=6, buckets=(Bucket(label=Span(low=100, high=101), count=1), Bucket(label=Span(low=0, high=0), count=0), Bucket(label=Span(low=1, high=2), count=1)), others=3, missing=1)}
+[others and a bucket at once] (contract 6) buffer: engine
+    expected: {'r': Facet(total=6, bucket
+--- test_12_work_of_facets
+AssertionError: 8 of 18 cases failed
+[3000 overlapping spans] (contract 8) work over the limit (count=800847 n=20000 q=1 w=63000 y=63000 S=5)
+    expected: '<= 92299968'
+    actual:   'stopped at 92299971'
+[3000 overlapping spans with distinct] (contract 8) work over the limit (count=800847 n=20000 q=1 w=143000 y=143000 S=5)
+    expected: '<= 215864425'
+    actual:   'stopped at 215864427'
+[selection of 3000 spans that few numbers pass] (contract 8) work over the limit (count=201005 n=5000 q=2 w=23000 y=18000 S=6)
+    expected: '<= 24609662'
+    actual:   'stopped at 24609666'
+[numbers that are nearly all equal] (contract 8) work over the limit (count=201005 n=5000 q=3 w=74000 y=74000 S=6)
+    expected: '<= 105616648'
+    actual:   'stopped at 105616650'
+[20 matches among 100 000 documents] (contract 8) result of request v
+    expected: Facet(total=14, buckets=(Bucket(label='v0', count=1), Bucket(label='v1', count=1), Bucket(label='v10000', count=1), Bucket(label='v100000', count=1), Bucket(label='v100001', count=1)), others=12, missing=0)
+    actual:   Facet(total=14, buckets=(Bucket(label='v0', count=1), Bucket(label='v1', count=1), Bucket(label='v10000', count=1), Bucket(label='v100000', count=1), Bucket(label='v100001', count=1)), others=11, missing=0)
+[30 values times 30 distinct values] (contract 8) result of request v
+    expected: Facet(total=60, buckets=(Bucket(label='v/0', count=60), Bucket(label='v/1', count=60), Bucket(label='v/10', count=60), Bucket(label='v/11', count=60), Bucket(label='v/12', count=60), Bucket(label='v/13', count=60), Bucket(label='v/14', count=60), Bucket(label='v/15', count=60), Bucket(label='v/16', count=60), Bucket(label='v/17', count=60)), others=60, missing=0)
+    actual:   Facet(total=60, buckets=(Bucket(label='v/0', count=60), Bucket(label='v/1', count=60), Bucket(label='v/10', count=60), Bucket(label='v/11', count=60), Bucket(label='v/12', count=60), Bucket(label='v/13', count=60), Bucket(label='v/14', count=60), Bucket(label='v/15', count=60), Bucket(label='v/16', count=60), Bucket(label='v/17', count=60)), others=30, missing=0)
+[a thousand segments] (contract 8) result of request r
+    expected: Facet(total=750, buckets=(Bucket(label=Span(low=7, high=43), count=695), Bucket(label=Span(low=17, high=29), count=336), Bucket(label=Span(low=11, high=44), count=672), Bucket(label=Span(low=15, high=45), count=652), Bucket(label=Span(low=18, high=27), count=254), Bucket(label=Span(low=19, high=25), count=172), Bucket(labe
+--- test_13_work_of_marks
+AssertionError: 10 of 16 cases failed
+[near: eight words, any distance] (contract 8) work over the limit (t=16001 u=9 g=8000 m=8000 c=1 S=1)
+    expected: '<= 41636000'
+    actual:   'stopped at 41636001'
+[near: eight equal words] (contract 8) work over the limit (t=10001 u=9 g=40000 m=5000 c=1 S=1)
+    expected: '<= 40036000'
+    actual:   'stopped at 40036003'
+[near: eight equal words, no witness] (contract 8) work over the limit (t=10003 u=11 g=40001 m=1 c=1 S=1)
+    expected: '<= 20042000'
+    actual:   'stopped at 20042003'
+[near: wildcards for the same tokens] (contract 8) work over the limit (t=10001 u=9 g=40000 m=5000 c=1 S=1)
+    expected: '<= 40036000'
+    actual:   'stopped at 40036003'
+[near: wildcards, any distance] (contract 8) work over the limit (t=10001 u=9 g=40000 m=5000 c=1 S=1)
+    expected: '<= 40036000'
+    actual:   'stopped at 40036003'
+[near: one word is almost always missing] (contract 8) work over the limit (t=25207 u=9 g=12603 m=63 c=1 S=1)
+    expected: '<= 15411600'
+    actual:   'stopped at 15411604'
+[near: distances from zero to huge] (contract 8) work over the limit (t=8001 u=55 g=24000 m=4000 c=4 S=1)
+    expected: '<= 76854400'
+    actual:   'stopped at 76854405'
+[near: every token has eight synonyms] (contract 8) work over the limit (t=30001 u=9 g=24000 m=3000 c=1 S=1)
+    expected: '<= 33636000'
+    actual:   'stopped at 33636003'
+[2000 ranges over 5000 numbers] (contract 8) work over the limit (t=5007 u=2002 g=1 m=1 c=1 S=1)
+    expected: '<= 2840000'
+    actual:   'stopped at 2840003'
+[2000 leaves under 48 levels] (contract 8) work over the limit (t=201 u=2050 g=50 m=50 c=1 S=1)
+    expected: '<= 1152400'
+    actual:   'stopped at 1152450'
+def test_13_work_of_marks() -> None:
+>       run_all(work_cases.test_13())
+
+test_hidden.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cases = [Case(name='400 prefixes and 400 terms', section=8, quote='**`highlight`** takes at most', run=<function highlight_cas...n `distance` or on the number of other documents.', run=<function highlight_case.<locals>.run at 0xffff7e5a6e80>), ...]
+
+    def run_all(cases: Sequence[Case]) -> None:
+        """Run every case, then report all failures at once."""
+        names = [case.name for case in cases]
+        assert len(set(names)) == len(names), "case names must be distinct"
+        failures = []
+        for case in cases:
+            try:
+                problems = case.run()
+            except Exceptio
+--- test_14_work_of_cores
+AssertionError: 8 of 18 cases failed
+[one clause, count 700] (contract 8) work over the limit (t=10001 u=2 g=5000 m=5000 c=1 S=1)
+    expected: '<= 26033200'
+    actual:   'stopped at 26033201'
+[one clause, count 2500] (contract 8) work over the limit (t=10001 u=2 g=5000 m=5000 c=1 S=1)
+    expected: '<= 26033200'
+    actual:   'stopped at 26033201'
+[one clause, count 4999] (contract 8) work over the limit (t=10001 u=2 g=5000 m=5000 c=1 S=1)
+    expected: '<= 26033200'
+    actual:   'stopped at 26033201'
+[four clauses, room for three] (contract 8) work over the limit (t=6001 u=5 g=3000 m=3000 c=4 S=1)
+    expected: '<= 51634400'
+    actual:   'stopped at 51634401'
+[boosts 1 and 1000] (contract 8) work over the limit (t=17951 u=3 g=3000 m=3000 c=2 S=1)
+    expected: '<= 32413600'
+    actual:   'stopped at 32413601'
+[scattered marks] (contract 8) work over the limit (t=12377 u=5 g=2000 m=2000 c=4 S=1)
+    expected: '<= 37784800'
+    actual:   'stopped at 37784801'
+[500 values] (contract 8) work over the limit (t=18206 u=5 g=3000 m=3000 c=4 S=1)
+    expected: '<= 56516400'
+    actual:   'stopped at 56516401'
+[cpu: 50 000 marks and count 20 000] (contract 8) cpu: 50 000 marks and count 20 000
+    expected: 'a right answer within 60 s of processor time and 1 GB of growth'
+    actual:   'the process grew by more than 1 GB'
+def test_14_work_of_cores() -> None:
+>       run_all(work_cases.test_14())
+
+test_hidden.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cases = [Case(name='one clause, count 1', section=8, quote='It does not depend on `size`, on `count`, on `distance` or on the ...n `distance` or on the number of other documents.', run=<function highlight_case.<locals>.run at 0xffffa9c468e0>), ...]
+
+    def run_all(cases: Sequence[Case]) -> None:
+        """Run every case, then report all failures at once."""
+        names = [case.name for case in cases]
+        assert len(set(names)) == len(names), "case names must be distinct"
+        failures = []
+        for case in cases:
+            try:
+                problems = case.run()
+            except Exception as error:
+                where = "".join(traceback.format_exception(error, limit=-3))
+                problems = [Problem("unexpected exception", "a result", where)]
+            for p in problems[:4]:
+                failures.append(
+                    f"[{case.name}] (contract {case.section}) {p.note}\n"
+                    f"    expected: {shorten(p.expected)}
+--- test_15_random_programs
+AssertionError: 11 of 33 cases failed
+[programs, seeds 0..99] (contract 1) HIDDEN_SEED=0 seed 0: mismatch
+    schema = Schema(fields={'t': Text(gap=100), 'u': Text(gap=100), 'k': Keyword(), 'p': Keyword(), 'n': Number(), 'm': Number()}, stopwords=frozenset({'of', 'c'}), synonyms={})
+    config = Config(buffer_docs=64, merge_factor=8)
+    ops = [('add', 'k3', {'k': ['']}), ('add', 'k13', {'k': ['ab', '']}), ('open', 'early')]
+    picture = early
+    call = ('facets', Bool(must=(), should=(), must_not=(), filter=()), {'r2': Values(field='k', limit=2, min_count=2, distinct=None)}, {})
+    expected: {'r2': Facet(total=2, buckets=(Bucket(label='', count=2),), others=1, missing=0)}
+    actual:   {'r2': Facet(total=2, buckets=(Bucket(label='', count=2),), others=0, missing=0)}
+[programs, seeds 100..199] (contract 1) HIDDEN_SEED=0 seed 100: mismatch
+    schema = Schema(fields={'t': Text(gap=1), 'u': Text(gap=1), 'k': Keyword(), 'p': Keyword(), 'n': Number(), 'm': Number()}, stopwords=frozenset({'the', 'c'}), synonyms={'the': ('zed',)})
+    config = Config(buffer_docs=1, merge_factor=2)
+    ops = [('add', 'k10', {'k': ['b'], 'p': '/b', 'n': 9, 'm': []}), ('add', 'k2', {'t': ['ab', 'the', "ab' AB <&> ß c İs-c <&> "], 'p': ['ab/b', 'ab', 'a'], 'n': [], 'm': [1, 2, 1]}), ('delete', 'k9'), ('add', 'k11', {'t': ["ab' AB ̇ a ab' abc İs"], 'u': ['a '], 'k': [], 'p': ['', '/ab'], 'n': [3, 5, 10], 'm': 3}), ('add', 'k6', {'k': 'a', 'p': ['a/a'], 'n': 9, 'm': [0]}), ('add', 'k10', {'u': [''], 'k': ['b', 'b', 'a'], 'p': [], 'n': [9, 2, 9], 'm': [1, 1]}), ('add', 'k9', {'t': [''], 'u': ["A <&> abc_a AB a of' ", 'b a ab ̇ AB ', "AB' ab_"], 'p': 'ab', 'm': []}), ('add', 'k10', {'u': ['b-a ΟΔΟΣ ̇ AB ̇'], 'k': [], 'n': [-3, 0], 'm': [0]}), ('add', 'k6', {'u': ['AB, ', ''], 'k': ['ab', 'a', 'c'], 'p': ['b/a', 'ab/a', '/a'], 'm': [1]}), ('add', 'k1', {'k': ['a', 'a'], 'p': ['b/', 'b', 'a'], 'n': [], 'm': [1, 0]}), ('delete', 'k11'), ('add', 'k7', {'u': ['of, the ba ̇ of, abc the ̇ '], 'k': ['', 'c'], 'n': 8, 'm': [3]}), ('delete', 'k2'), ('add', 'k9', {'t': ['b-of-b-a_A ', 'ba', 'the '], 'p': ['ab'], 'n': [-2, 0], 'm': 2}), ('delete', 'k8'), ('flush',), ('add', 'k0', {'t': ['the, A İs x1-ab ̇', "ab ̇ a' a_ba, a ̇ of", "ab' a-c_İs "], 'u': [], 'k': [], 'n': [], 'm': [2, 1]}), ('delete', 'k7'), ('flush',)]
+    picture = None
+    call = ('facets', Bool(must=(), should=(), must_not=(), filter=()), {'r0': Values(field='p', limit=1, min_count=1, distinct=None)}, {'p': AnyOf(values=('a/b',

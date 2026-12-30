@@ -1,0 +1,61 @@
+reward: 0.75
+code_quality: 25.0
+test_quality: 0.0
+scope: 25.0
+style: 25.0
+blocked: 0
+resolved: 1
+
+blocking:
+  - none
+
+hidden tests:
+  passed test_01_values_facets
+  passed test_02_tree_facets
+  passed test_03_range_facets
+  passed test_04_distinct
+  passed test_05_selections
+  passed test_06_facets_and_the_index
+  passed test_07_clauses
+  passed test_08_marks
+  passed test_09_choice_of_cores
+  passed test_10_fragments_and_render
+  passed test_11_errors_and_old_interface
+  passed test_12_work_of_facets
+  passed test_13_work_of_marks
+  passed test_14_work_of_cores
+  passed test_15_random_programs
+
+test_quality:
+{
+  "files": [
+    "tests/test_facets.py",
+    "tests/test_highlight.py",
+    "tests/test_work.py"
+  ],
+  "mutants_total": 29,
+  "valid_cases": 0,
+  "invalid_cases": 0,
+  "invalid_names": [],
+  "reference_output": "...............................................................",
+  "reason": "no test case passes on the reference solution"
+}
+
+scope:
+{
+  "outside_scope": [],
+  "api_changes": [],
+  "changed_lines": 1110,
+  "before_scaling": 25.0
+}
+
+style:
+{
+  "ruff_check": "clean",
+  "ruff_format": "clean",
+  "mypy": "clean",
+  "new_suppressions": 0,
+  "before_scaling": 25.0
+}
+
+failures:

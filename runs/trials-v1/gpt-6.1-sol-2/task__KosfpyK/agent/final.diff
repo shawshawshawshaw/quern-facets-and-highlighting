@@ -1,0 +1,1654 @@
+diff -ruN -x target -x __pycache__ /tmp/.app_before/README.md /app/README.md
+--- /tmp/.app_before/README.md	2026-12-29 07:30:00.496092005 +0000
++++ /app/README.md	2026-12-29 07:52:45.197207012 +0000
+@@ -35,6 +35,37 @@
+ The queries are `Term`, `Prefix`, `Phrase`, `Near`, `Range` and `Bool`. The text of a `Term` or `Prefix` is
+ not analysed, so for a `Text` field write it in lower case.
+ 
++## Facets and highlights
++
++```python
++from quern import AnyOf, Ranges, Span, Values, render
++
++query = Term("body", "shelter")
++searcher.facets(
++    query,
++    {"brands": Values("brand"), "prices": Ranges("price", (Span(None, 300), Span(300)))},
++    {"brand": AnyOf(("Northwind",))},
++)
++fragments = searcher.highlight(query, "p1", "body", size=30, count=2)
++values = searcher.get("p1")["body"]
++for fragment in fragments:
++    print(render(values[fragment.value], fragment))
++```
++
++`Values` counts exact keyword values, `Tree` counts immediate path children, and `Ranges` counts numbers
++in half-open spans. Selections (`AnyOf`, `Below`, `Within`) restrict other fields' requests while leaving
++their own field's choices visible. Requests can use `distinct="field"` to count distinct keyword values
++instead of documents. `missing` measures documents without relevant values; `others` measures documents
++with any relevant value outside the returned buckets, even if another value is in a returned bucket.
++
++Highlights mark matching tokens, including synonym positions, complete phrase occurrences and all proximity
++witnesses. Boolean filters and exclusions contribute no marks. Cores are selected together to maximize their
++total clause score, with deterministic ties and whole-token context. `render` escapes the original text;
++its optional `before` and `after` strings are trusted HTML. Offsets always refer to the original value.
++
++Opening a searcher prepares document-local forward data for highlighting. Facets aggregate query matches;
++numeric buckets use an offline distinct-interval sweep. Neither feature changes the saved file format.
++
+ ## Command line
+ 
+ ```console
+@@ -83,7 +114,10 @@
+ | `quern.postings` | the inverted index of a field |
+ | `quern.segment` | immutable segments and views of them |
+ | `quern.index` | adding, deleting, flushing and merging |
+-| `quern.searcher` | counting, searching and reading documents |
++| `quern.searcher` | counting, searching, facets and highlights |
++| `quern.faceting` | facet selections, aggregation and interval counts |
++| `quern.highlighting` | document-local matching, optimal cores and HTML rendering |
++| `quern.proximity` | sliding-window witness matching |
+ | `quern.validation` | checking queries against the schema |
+ | `quern.matching` | finding the documents of a segment that match |
+ | `quern.scoring` | BM25 and its counts |
+diff -ruN -x target -x __pycache__ /tmp/.app_before/quern/__init__.py /app/quern/__init__.py
+--- /tmp/.app_before/quern/__init__.py	2026-12-29 07:30:00.497092005 +0000
++++ /app/quern/__init__.py	2026-12-29 07:36:22.042505001 +0000
+@@ -34,6 +34,7 @@
+     Values,
+     Within,
+ )
++from .highlighting import render
+ from .index import Index
+ from .searcher import Searcher
+ 
+@@ -72,4 +73,5 @@
+     "Value",
+     "Values",
+     "Within",
++    "render",
+ ]
+diff -ruN -x target -x __pycache__ /tmp/.app_before/quern/faceting.py /app/quern/faceting.py
+--- /tmp/.app_before/quern/faceting.py	1970-01-01 00:00:00.000000000 +0000
++++ /app/quern/faceting.py	2026-12-29 07:36:22.143505001 +0000
+@@ -0,0 +1,206 @@
++"""Self-excluding facets and offline distinct interval counts."""
++
++from __future__ import annotations
++
++from bisect import bisect_left, bisect_right
++from collections.abc import Iterable, Mapping, Sequence
++
++from .api import (
++    AnyOf,
++    Below,
++    Bucket,
++    Facet,
++    Keyword,
++    Number,
++    QueryError,
++    Ranges,
++    Request,
++    Schema,
++    Selection,
++    Span,
++    Tree,
++    Value,
++    Within,
++)
++from .documents import Document
++from .validation import check_field
++
++
++def nodes(value: str) -> list[str]:
++    """All path ancestors, including empty parts."""
++    parts = value.split("/")
++    return ["/".join(parts[:end]) for end in range(1, len(parts) + 1)]
++
++
++def intervals(spans: Sequence[Span]) -> tuple[list[int], list[int]]:
++    """The union of half-open intervals, clipped to the integer domain."""
++    ordered = sorted(
++        (-(1 << 63) if s.low is None else s.low, (1 << 63) if s.high is None else s.high) for s in spans
++    )
++    starts: list[int] = []
++    ends: list[int] = []
++    for low, high in ordered:
++        if low >= high:
++            continue
++        if ends and low <= ends[-1]:
++            ends[-1] = max(ends[-1], high)
++        else:
++            starts.append(low)
++            ends.append(high)
++    return starts, ends
++
++
++def inside(value: int, union: tuple[list[int], list[int]]) -> bool:
++    index = bisect_right(union[0], value) - 1
++    return index >= 0 and value < union[1][index]
++
++
++def range_counts(points: list[tuple[int, Value]], spans: Sequence[Span]) -> list[int]:
++    """Distinct identities in each interval, using a last-occurrence Fenwick sweep.
++
++    Only the last point of an identity contributes to the tree. At a right boundary,
++    its suffix sum therefore counts exactly the identities present in the interval.
++    """
++    points.sort()
++    numbers = [number for number, _ in points]
++    queries = sorted(
++        (
++            len(points) if span.high is None else bisect_left(numbers, span.high),
++            0 if span.low is None else bisect_left(numbers, span.low),
++            index,
++        )
++        for index, span in enumerate(spans)
++    )
++    tree = [0] * (len(points) + 1)
++    last: dict[Value, int] = {}
++    result = [0] * len(spans)
++    position = 0
++    total = 0
++    for right, left, index in queries:
++        while position < right:
++            identity = points[position][1]
++            previous = last.get(identity, 0)
++            if previous:
++                cursor = previous
++                while cursor < len(tree):
++                    tree[cursor] -= 1
++                    cursor += cursor & -cursor
++            else:
++                total += 1
++            position += 1
++            last[identity] = position
++            cursor = position
++            while cursor < len(tree):
++                tree[cursor] += 1
++                cursor += cursor & -cursor
++        if left >= right:
++            continue
++        prefix = 0
++        cursor = left
++        while cursor:
++            prefix += tree[cursor]
++            cursor -= cursor & -cursor
++        result[index] = total - prefix
++    return result
++
++
++def facets(
++    schema: Schema,
++    documents: Iterable[Document],
++    requests: Mapping[str, Request],
++    selections: Mapping[str, Selection],
++) -> dict[str, Facet]:
++    """Aggregate only query matches; never visit unrelated field dictionaries."""
++    prepared: dict[str, set[str] | tuple[list[int], list[int]]] = {}
++    for field, selection in selections.items():
++        check_field(schema, field, (Number,) if isinstance(selection, Within) else (Keyword,), "selection")
++        if isinstance(selection, Within):
++            prepared[field] = intervals(selection.spans)
++        else:
++            prepared[field] = set(selection.values if isinstance(selection, AnyOf) else selection.nodes)
++    for request in requests.values():
++        check_field(schema, request.field, (Number,) if isinstance(request, Ranges) else (Keyword,), "facet")
++        if not isinstance(request, Ranges) and (request.limit < 1 or request.min_count < 1):
++            raise QueryError("limit and min_count must be positive")
++        if request.distinct is not None:
++            check_field(schema, request.distinct, (Keyword,), "distinct")
++
++    eligible: list[tuple[Document, set[str]]] = []
++    for document in documents:
++        failed: set[str] = set()
++        for field, selection in selections.items():
++            values = document.values.get(field, ())
++            lookup = prepared[field]
++            if isinstance(lookup, tuple):
++                passed = any(isinstance(v, int) and inside(v, lookup) for v in values)
++            elif isinstance(selection, Below):
++                passed = any(isinstance(v, str) and not lookup.isdisjoint(nodes(v)) for v in values)
++            else:
++                passed = any(v in lookup for v in values)
++            if not passed:
++                failed.add(field)
++        if len(failed) <= 1:
++            eligible.append((document, failed))
++
++    result: dict[str, Facet] = {}
++    for name, request in requests.items():
++        total: set[Value] = set()
++        missing: set[Value] = set()
++        others: set[Value] = set()
++        groups: dict[str, set[Value]] = {}
++        labelled: list[tuple[set[str], set[Value]]] = []
++        points: list[tuple[int, Value]] = []
++        union = intervals(request.spans) if isinstance(request, Ranges) else ([], [])
++        for ordinal, (document, failed) in enumerate(eligible):
++            if failed and request.field not in failed:
++                continue
++            identities = (
++                set(document.values.get(request.distinct, ())) if request.distinct is not None else {ordinal}
++            )
++            total.update(identities)
++            values = document.values.get(request.field, ())
++            if isinstance(request, Ranges):
++                if not values:
++                    missing.update(identities)
++                for value in set(values):
++                    if isinstance(value, int):
++                        points.extend((value, identity) for identity in identities)
++                        if not inside(value, union):
++                            others.update(identities)
++                continue
++            labels: set[str] = set()
++            for value in values:
++                if not isinstance(value, str):
++                    continue
++                if isinstance(request, Tree):
++                    if request.under:
++                        prefix = request.under + "/"
++                        if not value.startswith(prefix):
++                            continue
++                        labels.add(prefix + value[len(prefix) :].split("/", 1)[0])
++                    else:
++                        labels.add(value.split("/", 1)[0])
++                else:
++                    labels.add(value)
++            if not labels:
++                missing.update(identities)
++            for label in labels:
++                groups.setdefault(label, set()).update(identities)
++            labelled.append((labels, identities))
++        if isinstance(request, Ranges):
++            buckets = tuple(
++                Bucket(span, amount)
++                for span, amount in zip(request.spans, range_counts(points, request.spans), strict=True)
++            )
++        else:
++            ranked = sorted(
++                ((label, len(ids)) for label, ids in groups.items() if len(ids) >= request.min_count),
++                key=lambda item: (-item[1], item[0]),
++            )[: request.limit]
++            returned = {label for label, _ in ranked}
++            for labels, identities in labelled:
++                if labels - returned:
++                    others.update(identities)
++            buckets = tuple(Bucket(label, amount) for label, amount in ranked)
++        result[name] = Facet(len(total), buckets, len(others), len(missing))
++    return result
+diff -ruN -x target -x __pycache__ /tmp/.app_before/quern/highlighting.py /app/quern/highlighting.py
+--- /tmp/.app_before/quern/highlighting.py	1970-01-01 00:00:00.000000000 +0000
++++ /app/quern/highlighting.py	2026-12-29 07:54:58.302303004 +0000
+@@ -0,0 +1,530 @@
++"""Document-local matching, witness unions, and optimal disjoint fragments."""
++
++from __future__ import annotations
++
++from bisect import bisect_left
++from collections.abc import Sequence
++from html import escape
++from itertools import pairwise
++from typing import NamedTuple
++
++from .analysis import phrase_words, tokenize
++from .api import Bool, Fragment, Keyword, Near, Phrase, Prefix, Query, Range, Schema, Term, Text
++from .documents import Document
++from .proximity import witnesses
++
++
++class Word(NamedTuple):
++    value: int
++    start: int
++    end: int
++    position: int
++
++
++class Field:
++    """Forward terms, token offsets and a prefix union tree for one document field."""
++
++    def __init__(self, schema: Schema, kind: Text | Keyword, values: Sequence[str]) -> None:
++        self.words: list[Word] = []
++        terms: dict[str, set[int]] = {}
++        position = -1
++        for value_index, value in enumerate(values):
++            tokens = tokenize(value) if isinstance(kind, Text) else []
++            if isinstance(kind, Keyword):
++                terms.setdefault(value, set()).add(value_index)
++                continue
++            if tokens and self.words:
++                position += kind.gap
++            for token in tokens:
++                position += 1
++                index = len(self.words)
++                self.words.append(Word(value_index, token.start, token.end, position))
++                if token.word not in schema.stopwords:
++                    for term in (token.word, *schema.synonyms.get(token.word, ())):
++                        terms.setdefault(term, set()).add(index)
++        self.terms = {term: tuple(sorted(places)) for term, places in terms.items()}
++        self._marks: dict[tuple[int, ...], set[int]] = {}
++        for places in self.terms.values():
++            if places not in self._marks:
++                self._marks[places] = set(places)
++        self.names = sorted(terms)
++        self.width = 1 << (len(terms) - 1).bit_length() if terms else 1
++        self.tree: list[tuple[int, ...]] = [()] * (2 * self.width)
++        for index, name in enumerate(self.names, self.width):
++            self.tree[index] = self.terms[name]
++        for index in range(self.width - 1, 0, -1):
++            self.tree[index] = tuple(set(self.tree[2 * index]).union(self.tree[2 * index + 1]))
++
++    def mark(self, text: str, prefix: bool) -> set[int]:
++        places = self.find(text, prefix)
++        marked = self._marks.get(places)
++        if marked is None:
++            marked = set(places)
++            self._marks[places] = marked
++        return marked
++
++    def find(self, text: str, prefix: bool = False) -> tuple[int, ...]:
++        if not prefix:
++            return self.terms.get(text, ())
++        low = bisect_left(self.names, text) + self.width
++        stem = text.rstrip(chr(0x10FFFF))
++        upper = stem[:-1] + chr(ord(stem[-1]) + 1) if stem else None
++        high = (bisect_left(self.names, upper) if upper is not None else len(self.names)) + self.width
++        found: set[int] = set()
++        while low < high:
++            if low & 1:
++                found.update(self.tree[low])
++                low += 1
++            if high & 1:
++                high -= 1
++                found.update(self.tree[high])
++            low //= 2
++            high //= 2
++        return tuple(sorted(found))
++
++
++class Local:
++    """A document's forward data, prepared when its snapshot is opened."""
++
++    def __init__(self, schema: Schema, document: Document) -> None:
++        self.document = document
++        self.numbers = {
++            name: sorted(value for value in values if isinstance(value, int))
++            for name, values in document.values.items()
++            if not isinstance(schema.fields[name], Text | Keyword)
++        }
++        self.fields = {
++            name: Field(schema, kind, [value for value in values if isinstance(value, str)])
++            for name, values in document.values.items()
++            if isinstance((kind := schema.fields[name]), Text | Keyword)
++        }
++
++    def clauses(
++        self, schema: Schema, query: Query, field: str
++    ) -> dict[Term | Prefix | Phrase | Near, set[int]]:
++        cache: dict[tuple[object, ...], set[int]] = {}
++
++        def evaluate(part: Query) -> tuple[bool, dict[Term | Prefix | Phrase | Near, set[int]]]:
++            if isinstance(part, Bool):
++                must = [evaluate(q) for q in part.must]
++                should = [evaluate(q) for q in part.should]
++                filters = [evaluate(q)[0] for q in part.filter]
++                excluded = [evaluate(q)[0] for q in part.must_not]
++                matches = (
++                    all(m for m, _ in must)
++                    and all(filters)
++                    and not any(excluded)
++                    and (bool(part.must or part.filter) or not part.should or any(m for m, _ in should))
++                )
++                active: dict[Term | Prefix | Phrase | Near, set[int]] = {}
++                if matches:
++                    for matched, children in (*must, *should):
++                        if matched:
++                            active.update(children)
++                return matches, active
++            if isinstance(part, Range):
++                numbers = self.numbers.get(part.field, ())
++                index = 0 if part.low is None else bisect_left(numbers, part.low)
++                return index < len(numbers) and (part.high is None or numbers[index] <= part.high), {}
++            forward = self.fields.get(part.field)
++            if forward is None:
++                return False, {}
++            identity: tuple[object, ...]
++            if isinstance(part, Near):
++                identity = (Near, part.field, part.words, part.distance)
++            else:
++                identity = (type(part), part.field, part.text)
++            marked: set[int]
++            if identity in cache:
++                marked = cache[identity]
++                return bool(marked), {part: marked} if marked and part.field == field else {}
++            if isinstance(part, Term | Prefix):
++                marked = forward.mark(part.text, isinstance(part, Prefix))
++            elif isinstance(part, Phrase):
++                entries = phrase_words(part.text, schema.stopwords)
++                if not entries:
++                    return False, {}
++                positions = [
++                    {forward.words[i].position: i for i in forward.find(word)} for _, word in entries
++                ]
++                anchor = min(range(len(entries)), key=lambda i: len(positions[i]))
++                starts = {p - entries[anchor][0] for p in positions[anchor]}
++                for (offset, _), found in zip(entries, positions, strict=True):
++                    starts.intersection_update(p - offset for p in found)
++                marked = {
++                    found[start + offset]
++                    for start in starts
++                    for (offset, _), found in zip(entries, positions, strict=True)
++                }
++            else:
++                options = [
++                    forward.find(w[:-1], True) if w.endswith("*") else forward.find(w) for w in part.words
++                ]
++                position_to_token = {forward.words[i].position: i for choice in options for i in choice}
++                participating = witnesses(
++                    [tuple(forward.words[i].position for i in choice) for choice in options],
++                    part.distance,
++                )
++                marked = {position_to_token[p] for p in participating}
++            cache[identity] = marked
++            return bool(marked), {part: marked} if marked and part.field == field else {}
++
++        matched, clauses = evaluate(query)
++        return clauses if matched else {}
++
++
++class _Maximum:
++    """Append-only suffix-add maximum tree."""
++
++    def __init__(self, length: int, infinity: int) -> None:
++        self.width = 1 << (length - 1).bit_length()
++        self.values = [-infinity] * (2 * self.width)
++        self.lazy = [0] * (2 * self.width)
++
++    def put(self, index: int, value: int) -> None:
++        node = self.width + index
++        cursor = node // 2
++        while cursor:
++            value -= self.lazy[cursor]
++            cursor //= 2
++        self.values[node] = value
++        node //= 2
++        while node:
++            self.values[node] = max(self.values[2 * node], self.values[2 * node + 1]) + self.lazy[node]
++            node //= 2
++
++    def add(self, start: int, amount: int) -> None:
++        child = self.width + start
++        self.values[child] += amount
++        node = child // 2
++        while node:
++            if not child & 1:
++                sibling = child + 1
++                self.lazy[sibling] += amount
++                self.values[sibling] += amount
++            self.values[node] = max(self.values[2 * node], self.values[2 * node + 1]) + self.lazy[node]
++            child = node
++            node //= 2
++
++    def maximum(self, start: int) -> int:
++        node = self.width + start
++        value = self.values[node]
++        while node > 1:
++            if not node & 1:
++                value = max(value, self.values[node + 1])
++            node //= 2
++            value += self.lazy[node]
++        return value
++
++
++class _Frontier:
++    """The decreasing envelope of live starts for a small clause alphabet.
++
++    Starts between consecutive last occurrences have the same coverage. Of
++    those starts only the newest can survive: its preceding DP value and its
++    offset are both at least as large. Thus there are at most c+1 survivors.
++    """
++
++    def __init__(self) -> None:
++        self.starts: list[int] = []
++        self.values: list[int] = []
++
++    def put(self, index: int, value: int) -> None:
++        while self.values and self.values[-1] <= value:
++            self.values.pop()
++            self.starts.pop()
++        self.starts.append(index)
++        self.values.append(value)
++
++    def add(self, start: int, amount: int) -> None:
++        split = bisect_left(self.starts, start)
++        for i in range(split, len(self.values)):
++            self.values[i] += amount
++        if split < len(self.values):
++            end = split
++            while split and self.values[split - 1] <= self.values[end]:
++                split -= 1
++            del self.values[split:end]
++            del self.starts[split:end]
++
++    def maximum(self, start: int) -> int:
++        expired = bisect_left(self.starts, start)
++        del self.starts[:expired]
++        del self.values[:expired]
++        return self.values[0]
++
++
++def _solve(
++    words: Sequence[Word],
++    colors: Sequence[tuple[int, ...]],
++    weights: Sequence[int],
++    size: int,
++    penalty: int,
++    base: int,
++    core_cost: int,
++    direction: int = -1,
++    denominator: int = 1,
++) -> tuple[list[int], list[int]]:
++    """Penalized Monge interval DP, with cardinality as a final tie breaker.
++
++    Moving an endpoint adds a clause's weight precisely to the starts after its
++    previous occurrence. Counts are packed below the integer objective so that
++    ordinary integer maxima implement either extreme tie breaker exactly.
++    """
++    scale = len(words) + 1
++    unit = denominator * scale
++    tree: _Maximum | _Frontier = (
++        _Frontier()
++        if len(weights) <= 16
++        else _Maximum(len(words), (sum(weights) * base + core_cost + penalty + 1) * unit * scale)
++    )
++    scores = [0]
++    forced = []
++    last = [-1] * len(weights)
++    left = 0
++    for j, word in enumerate(words):
++        while left < j and (words[left].value != word.value or word.end - words[left].start > size):
++            left += 1
++        tree.put(j, scores[-1] + (word.start - core_cost) * unit - penalty * scale + direction)
++        for color in colors[j]:
++            tree.add(last[color] + 1, weights[color] * base * unit)
++            last[color] = j
++        value = tree.maximum(left) - word.end * unit
++        forced.append(value)
++        scores.append(max(value, scores[-1]))
++    return scores, forced
++
++
++def _single(
++    words: Sequence[Word],
++    marked: Sequence[int],
++    colors: Sequence[Sequence[int]],
++    weights: Sequence[int],
++    size: int,
++) -> list[tuple[int, int, int]]:
++    """A maximum-coverage sliding window, tightened to its shortest core."""
++    frequencies = [0] * len(weights)
++    left = 0
++    score = 0
++    best: tuple[int, int, int, int] | None = None
++    answer = (0, 0, 0)
++    for right, index in enumerate(marked):
++        for color in colors[right]:
++            if not frequencies[color]:
++                score += weights[color]
++            frequencies[color] += 1
++        while (
++            words[marked[left]].value != words[index].value
++            or words[index].end - words[marked[left]].start > size
++        ):
++            for color in colors[left]:
++                frequencies[color] -= 1
++                if not frequencies[color]:
++                    score -= weights[color]
++            left += 1
++        while left < right and all(frequencies[color] > 1 for color in colors[left]):
++            for color in colors[left]:
++                frequencies[color] -= 1
++            left += 1
++        first = marked[left]
++        rank = (-score, words[index].end - words[first].start, first, index)
++        if best is None or rank < best:
++            best = rank
++            answer = first, index, score
++    return [answer]
++
++
++def cores(
++    words: Sequence[Word], clauses: dict[Term | Prefix | Phrase | Near, set[int]], size: int, count: int
++) -> list[tuple[int, int, int]]:
++    """Return (first token, last token, score), with all four tie rules."""
++    # Identical incidence sets are interchangeable colors and can be coalesced.
++    grouped: dict[int, tuple[set[int], int]] = {}
++    for clause, marks in clauses.items():
++        previous = grouped.get(id(marks))
++        grouped[id(marks)] = marks, clause.boost + (0 if previous is None else previous[1])
++    merged: dict[tuple[int, ...], int] = {}
++    for marks, boost in grouped.values():
++        places = tuple(sorted(i for i in marks if words[i].end - words[i].start <= size))
++        if places:
++            merged[places] = merged.get(places, 0) + boost
++    if not merged:
++        return []
++    marked = sorted(set().union(*merged))
++    if len(merged) == 1:
++        amounts = dict.fromkeys(marked, 0)
++        for places, weight in merged.items():
++            for place in places:
++                amounts[place] += weight
++        chosen = sorted(marked, key=lambda i: (-amounts[i], words[i].end - words[i].start, i))[:count]
++        return [(i, i, amounts[i]) for i in sorted(chosen)]
++    count = min(count, len(marked))
++    indices = {place: i for i, place in enumerate(marked)}
++    colors: list[list[int]] = [[] for _ in marked]
++    weights: list[int] = []
++    for color, (places, weight) in enumerate(merged.items()):
++        weights.append(weight)
++        for place in places:
++            colors[indices[place]].append(color)
++    if count == 1:
++        return _single(words, marked, colors, weights, size)
++    # Reverse coordinates so forced-ending values describe earliest first cores.
++    extent = max(word.end for word in words) + 1
++    reverse = [
++        Word(-words[i].value, extent - words[i].end, extent - words[i].start, 0) for i in reversed(marked)
++    ]
++    memberships = [tuple(c) for c in reversed(colors)]
++    core_cost = (
++        sum(word.end - word.start for word in words)
++        + sum(words[b].start - words[a].end for a, b in pairwise(marked) if words[a].value == words[b].value)
++        + 1
++    )
++    base = (len(marked) + 1) * core_cost
++    scale = len(marked) + 1
++
++    def unpack(value: int, direction: int) -> tuple[int, int]:
++        objective = -(-value // scale) if direction < 0 else value // scale
++        return objective, (value - objective * scale) * direction
++
++    # Search the lower convex hull by intersections of supporting lines. A
++    # bisection step every other iteration also bounds progress in integer space.
++    low_scores, low_forced = _solve(reverse, memberships, weights, size, 0, base, core_cost)
++    objective, number = unpack(low_scores[-1], -1)
++    high_result: tuple[list[int], list[int]] | None = None
++    penalty, denominator = 0, 1
++    if number > count:
++        low_penalty, low_value, low_count = 0, objective, number
++        high_penalty, high_value, high_count = sum(weights) * base + 1, 0, 0
++        iteration = 0
++        while True:
++            denominator = low_count - high_count
++            penalty = low_value - high_value
++            if iteration % 2:
++                denominator = 1
++                penalty = (low_penalty + high_penalty) // 2
++            low_scores, low_forced = _solve(
++                reverse,
++                memberships,
++                weights,
++                size,
++                penalty,
++                base,
++                core_cost,
++                denominator=denominator,
++            )
++            value, number = unpack(low_scores[-1], -1)
++            high_result = None
++            if number <= count:
++                high_result = _solve(
++                    reverse,
++                    memberships,
++                    weights,
++                    size,
++                    penalty,
++                    base,
++                    core_cost,
++                    direction=1,
++                    denominator=denominator,
++                )
++                _, maximum_count = unpack(high_result[0][-1], 1)
++                if count <= maximum_count:
++                    break
++            if number > count:
++                low_penalty = penalty // denominator
++                low_value = (value + penalty * number) // denominator
++                low_count = number
++            else:
++                high_penalty = -(-penalty // denominator)
++                high_value = (value + penalty * number) // denominator
++                high_count = number
++            iteration += 1
++    if high_result is None:
++        high_result = _solve(
++            reverse,
++            memberships,
++            weights,
++            size,
++            penalty,
++            base,
++            core_cost,
++            direction=1,
++            denominator=denominator,
++        )
++    high_scores, high_forced = high_result
++    scores = [unpack(value, -1)[0] for value in low_scores]
++    lows = [unpack(value, -1)[1] for value in low_scores]
++    highs = [unpack(value, 1)[1] for value in high_scores]
++    forced = [unpack(value, -1)[0] for value in low_forced]
++    fl = [unpack(value, -1)[1] for value in low_forced]
++    fh = [unpack(value, 1)[1] for value in high_forced]
++    wanted = count if penalty else lows[-1]
++    target = scores[-1]
++    chosen_cores: list[tuple[int, int, int]] = []
++    cursor = 0
++    length = len(marked)
++    while wanted:
++        while not (
++            forced[length - cursor - 1] == target
++            and fl[length - cursor - 1] <= wanted <= fh[length - cursor - 1]
++        ):
++            cursor += 1
++        first = cursor
++        seen: set[int] = set()
++        weight = 0
++        while cursor < length:
++            for color in colors[cursor]:
++                if color not in seen:
++                    seen.add(color)
++                    weight += weights[color]
++            start, end = words[marked[first]], words[marked[cursor]]
++            remaining = length - cursor - 1
++            value = (weight * base - (end.end - start.start) - core_cost) * denominator - penalty
++            if value + scores[remaining] == target and lows[remaining] <= wanted - 1 <= highs[remaining]:
++                chosen_cores.append((marked[first], marked[cursor], weight))
++                target -= value
++                wanted -= 1
++                cursor += 1
++                break
++            cursor += 1
++    return chosen_cores
++
++
++def fragments(
++    words: Sequence[Word], clauses: dict[Term | Prefix | Phrase | Near, set[int]], size: int, count: int
++) -> list[Fragment]:
++    chosen = cores(words, clauses, size, count)
++    marked = set().union(*clauses.values())
++    result: list[Fragment] = []
++    starts = [word.start for word in words]
++    # Offsets reset at value boundaries, so bisect within each value's token run.
++    bounds: dict[int, tuple[int, int]] = {}
++    for index, word in enumerate(words):
++        low = bounds.get(word.value, (index, index))[0]
++        bounds[word.value] = low, index + 1
++    for number, (first, last, score) in enumerate(chosen):
++        core = words[first]
++        low, high = bounds[core.value]
++        threshold = core.start - (size - (words[last].end - core.start)) // 2
++        if result and result[-1].value == core.value:
++            threshold = max(threshold, result[-1].end + 1)
++        start = bisect_left(starts, threshold, low, first + 1)
++        stop = high
++        if number + 1 < len(chosen) and words[chosen[number + 1][0]].value == core.value:
++            stop = chosen[number + 1][0]
++        end = last
++        while end + 1 < stop and words[end + 1].end <= words[start].start + size:
++            end += 1
++        marks = tuple((words[i].start, words[i].end) for i in range(start, end + 1) if i in marked)
++        result.append(Fragment(core.value, words[start].start, words[end].end, marks, score))
++    return result
++
++
++def render(value: str, fragment: Fragment, before: str = "<em>", after: str = "</em>") -> str:
++    """Escape a fragment's text and wrap its marked tokens in trusted markup."""
++    parts: list[str] = []
++    cursor = fragment.start
++    for start, end in fragment.marks:
++        parts.extend((escape(value[cursor:start]), before, escape(value[start:end]), after))
++        cursor = end
++    parts.append(escape(value[cursor : fragment.end]))
++    return "".join(parts)
+diff -ruN -x target -x __pycache__ /tmp/.app_before/quern/matching.py /app/quern/matching.py
+--- /tmp/.app_before/quern/matching.py	2026-12-29 07:30:00.498092005 +0000
++++ /app/quern/matching.py	2026-12-29 07:51:28.771175004 +0000
+@@ -10,6 +10,7 @@
+ 
+ from .analysis import phrase_words
+ from .api import Bool, Near, Phrase, Prefix, Query, Range, Schema, Term
++from .proximity import witnesses
+ from .scoring import Statistics
+ from .segment import SegmentView
+ 
+@@ -88,7 +89,7 @@
+         return {
+             doc: weight
+             for doc in _common_docs(found)
+-            if _has_witness([positions[doc] for positions in found], query.distance)
++            if witnesses([positions[doc] for positions in found], query.distance, complete=False)
+         }
+ 
+     def _word_positions(self, field: str, word: str) -> dict[int, set[int]]:
+@@ -149,32 +150,3 @@
+     """The documents that are in every one of the given dicts, of which there is at least one."""
+     smallest, *others = sorted(found, key=len)
+     return {doc for doc in smallest if all(doc in other for other in others)}
+-
+-
+-def _has_witness(choices: Sequence[set[int]], distance: int) -> bool:
+-    """Whether different positions, one from each set, lie within ``distance`` of each other.
+-
+-    Each position that a witness could start at is tried with the window that begins there.
+-    """
+-    for start in sorted(set().union(*choices)):
+-        window = [[p for p in positions if start <= p <= start + distance] for positions in choices]
+-        if _all_distinct(window):
+-            return True
+-    return False
+-
+-
+-def _all_distinct(options: Sequence[Sequence[int]]) -> bool:
+-    """Whether every word can get a position of its own: bipartite matching by augmenting paths."""
+-    owner: dict[int, int] = {}  # position -> word that has it
+-
+-    def place(word: int, visited: set[int]) -> bool:
+-        for position in options[word]:
+-            if position in visited:
+-                continue
+-            visited.add(position)
+-            if position not in owner or place(owner[position], visited):
+-                owner[position] = word
+-                return True
+-        return False
+-
+-    return all(place(word, set()) for word in range(len(options)))
+diff -ruN -x target -x __pycache__ /tmp/.app_before/quern/proximity.py /app/quern/proximity.py
+--- /tmp/.app_before/quern/proximity.py	1970-01-01 00:00:00.000000000 +0000
++++ /app/quern/proximity.py	2026-12-29 07:51:28.772175004 +0000
+@@ -0,0 +1,68 @@
++"""Sliding-window bipartite matching for proximity queries."""
++
++from __future__ import annotations
++
++from collections import deque
++from collections.abc import Collection, Sequence
++
++
++def witnesses(choices: Sequence[Collection[int]], distance: int, complete: bool = True) -> set[int]:
++    """Union of all witnesses, by maintaining a matching in a sliding window.
++
++    Every vertex of a window with a full matching belongs to some full matching:
++    an unused vertex can replace the vertex assigned to any of its neighbours.
++    Unioning these windows therefore gives exactly the witness union.
++    """
++    if any(not choice for choice in choices):
++        return set()
++    masks: dict[int, list[int]] = {}
++    for word, occurrences in enumerate(choices):
++        for place in occurrences:
++            masks.setdefault(place, []).append(word)
++    places = sorted(masks)
++    queues: list[deque[int]] = [deque() for _ in choices]
++    assigned = [-1] * len(choices)
++    owner: dict[int, int] = {}
++
++    def augment(word: int, visited: set[int]) -> bool:
++        for place in queues[word]:
++            if place in visited:
++                continue
++            visited.add(place)
++            previous = owner.get(place)
++            if previous is None or augment(previous, visited):
++                owner[place] = word
++                assigned[word] = place
++                return True
++        return False
++
++    left = 0
++    covered = [0] * (len(places) + 1)
++    for right, place in enumerate(places):
++        for word in masks[place]:
++            queues[word].append(place)
++        while places[left] < place - distance:
++            old = places[left]
++            for word in masks[old]:
++                queues[word].popleft()
++            previous = owner.pop(old, None)
++            if previous is not None:
++                assigned[previous] = -1
++            left += 1
++        matched = True
++        for word, assignment in enumerate(assigned):
++            if assignment < 0 and not augment(word, set()):
++                matched = False
++                break
++        if matched:
++            if not complete:
++                return {place}
++            covered[left] += 1
++            covered[right + 1] -= 1
++    result: set[int] = set()
++    active = 0
++    for index, place in enumerate(places):
++        active += covered[index]
++        if active:
++            result.add(place)
++    return result
+diff -ruN -x target -x __pycache__ /tmp/.app_before/quern/searcher.py /app/quern/searcher.py
+--- /tmp/.app_before/quern/searcher.py	2026-12-29 07:30:00.499092005 +0000
++++ /app/quern/searcher.py	2026-12-29 07:36:22.144505001 +0000
+@@ -3,14 +3,15 @@
+ from __future__ import annotations
+ 
+ import heapq
+-from collections.abc import Iterator, Sequence
++from collections.abc import Iterator, Mapping, Sequence
+ 
+-from .api import Hit, Query, QueryError, Schema, Value
+-from .documents import Document
++from .api import Facet, Fragment, Hit, Query, QueryError, Request, Schema, Selection, Text, Value
++from .faceting import facets
++from .highlighting import Local, fragments
+ from .matching import Matcher, Weights
+ from .scoring import Statistics
+ from .segment import SegmentView
+-from .validation import check_query
++from .validation import check_field, check_query
+ 
+ 
+ class Searcher:
+@@ -24,7 +25,12 @@
+         self._schema = schema
+         self._views = tuple(views)  # in the order of the state
+         self._statistics = Statistics(self._views)
+-        self._by_key: dict[str, Document] | None = None
++        self._by_key = {
++            view.segment.documents[doc].key: view.segment.documents[doc]
++            for view in self._views
++            for doc in view.live_docs()
++        }
++        self._local = {key: Local(schema, document) for key, document in self._by_key.items()}
+ 
+     def count(self, query: Query) -> int:
+         """The number of documents that match ``query``."""
+@@ -46,17 +52,40 @@
+ 
+     def get(self, key: str) -> dict[str, list[Value]] | None:
+         """The fields of the document ``key`` as new lists, or None if there is no such document."""
+-        if self._by_key is None:
+-            self._by_key = {
+-                view.segment.documents[doc].key: view.segment.documents[doc]
+-                for view in self._views
+-                for doc in view.live_docs()
+-            }
+         document = self._by_key.get(key)
+         if document is None:
+             return None
+         return {name: list(values) for name, values in document.values.items()}
+ 
++    def facets(
++        self,
++        query: Query,
++        requests: Mapping[str, Request],
++        selections: Mapping[str, Selection] = {},
++    ) -> dict[str, Facet]:
++        """Describe query matches, excluding each request's own selection."""
++        matches = self._matches(query)
++        documents = (
++            self._views[number].segment.documents[doc] for number, weights in matches for doc in weights
++        )
++        return facets(self._schema, documents, requests, selections)
++
++    def highlight(
++        self, query: Query, key: str, field: str, size: int = 160, count: int = 3
++    ) -> list[Fragment]:
++        """The globally best nonoverlapping cores, extended with whole-token context."""
++        check_query(self._schema, query)
++        check_field(self._schema, field, (Text,), "highlight")
++        if size < 1 or count < 1:
++            raise QueryError("size and count must be positive")
++        local = self._local.get(key)
++        if local is None:
++            return []
++        clauses = local.clauses(self._schema, query, field)
++        if not clauses:
++            return []
++        return fragments(local.fields[field].words, clauses, size, count)
++
+     def _matches(self, query: Query) -> Iterator[tuple[int, Weights]]:
+         """The matching documents of each segment. The query is checked before this returns."""
+         check_query(self._schema, query)
+diff -ruN -x target -x __pycache__ /tmp/.app_before/tests/test_facets_contract.py /app/tests/test_facets_contract.py
+--- /tmp/.app_before/tests/test_facets_contract.py	1970-01-01 00:00:00.000000000 +0000
++++ /app/tests/test_facets_contract.py	2026-12-29 07:52:45.320207012 +0000
+@@ -0,0 +1,252 @@
++from collections.abc import Mapping
++from pathlib import Path
++from random import Random
++
++import pytest
++
++from quern import (
++    AnyOf,
++    Below,
++    Bool,
++    Bucket,
++    Config,
++    Facet,
++    Index,
++    Keyword,
++    Near,
++    Number,
++    Query,
++    QueryError,
++    Ranges,
++    Request,
++    Schema,
++    Selection,
++    Span,
++    Term,
++    Text,
++    Tree,
++    Value,
++    Values,
++    Within,
++)
++
++Records = dict[str, dict[str, list[Value]]]
++SCHEMA = Schema({"body": Text(), "tag": Keyword(), "path": Keyword(), "n": Number(), "group": Keyword()})
++
++
++def ancestors(value: str) -> list[str]:
++    parts = value.split("/")
++    return ["/".join(parts[:i]) for i in range(1, len(parts) + 1)]
++
++
++def fits(number: Value, span: Span) -> bool:
++    return (
++        isinstance(number, int)
++        and (span.low is None or number >= span.low)
++        and (span.high is None or number < span.high)
++    )
++
++
++def passes(values: list[Value], selection: Selection) -> bool:
++    if isinstance(selection, Within):
++        return any(fits(v, span) for v in values for span in selection.spans)
++    if isinstance(selection, AnyOf):
++        return any(v in selection.values for v in values)
++    return any(isinstance(v, str) and node in ancestors(v) for v in values for node in selection.nodes)
++
++
++def expected(
++    records: Records, request: Request, selections: Mapping[str, Selection], matching: set[str]
++) -> Facet:
++    documents = {
++        key: fields
++        for key, fields in records.items()
++        if key in matching
++        and all(
++            field == request.field or passes(fields.get(field, []), selection)
++            for field, selection in selections.items()
++        )
++    }
++
++    def measure(keys: set[str]) -> int:
++        if request.distinct is None:
++            return len(keys)
++        return len({value for key in keys for value in documents[key].get(request.distinct, [])})
++
++    relevant: dict[str, list[Value]] = {}
++    for key, fields in documents.items():
++        values = fields.get(request.field, [])
++        if isinstance(request, Tree) and request.under:
++            values = [
++                v
++                for v in values
++                if isinstance(v, str) and request.under in ancestors(v) and v != request.under
++            ]
++        relevant[key] = values
++    if isinstance(request, Ranges):
++        buckets = tuple(
++            Bucket(
++                span, measure({key for key, values in relevant.items() if any(fits(v, span) for v in values)})
++            )
++            for span in request.spans
++        )
++        omitted = {
++            key
++            for key, values in relevant.items()
++            if any(not any(fits(v, s) for s in request.spans) for v in values)
++        }
++    else:
++        labels: dict[str, set[str]] = {}
++        for key, values in relevant.items():
++            for value in values:
++                assert isinstance(value, str)
++                depth = (
++                    len(request.under.split("/")) + 1 if isinstance(request, Tree) and request.under else 1
++                )
++                label = "/".join(value.split("/")[:depth]) if isinstance(request, Tree) else value
++                labels.setdefault(label, set()).add(key)
++        ranked = sorted(
++            ((label, measure(keys)) for label, keys in labels.items() if measure(keys) >= request.min_count),
++            key=lambda pair: (-pair[1], pair[0]),
++        )[: request.limit]
++        buckets = tuple(Bucket(label, amount) for label, amount in ranked)
++        returned = {label for label, _ in ranked}
++        omitted = set().union(*(keys for label, keys in labels.items() if label not in returned))
++    return Facet(
++        measure(set(documents)),
++        buckets,
++        measure(omitted),
++        measure({key for key, values in relevant.items() if not values}),
++    )
++
++
++def test_facets_match_a_small_set_oracle() -> None:
++    rng = Random(217)
++    records: Records = {}
++    index = Index(SCHEMA, Config(buffer_docs=7, merge_factor=3))
++    for i in range(35):
++        fields: dict[str, list[Value]] = {
++            "body": ["yes" if i % 3 else "no"],
++            "tag": [rng.choice(["A", "a", "B", "", "å"]) for _ in range(rng.randrange(4))],
++            "path": [
++                rng.choice(["a", "a/b", "a/b/c", "a/", "a//x", "/x", "", "ab/c"])
++                for _ in range(rng.randrange(4))
++            ],
++            "n": [rng.randrange(-3, 7) for _ in range(rng.randrange(4))],
++            "group": [rng.choice(["g", "h", "i", ""]) for _ in range(rng.randrange(4))],
++        }
++        records[str(i)] = fields
++        index.add(str(i), fields)
++    for distinct in (None, "group", "tag"):
++        requests: dict[str, Request] = {
++            "values": Values("tag", limit=2, min_count=2, distinct=distinct),
++            "all": Values("tag", limit=100, distinct=distinct),
++            "root": Tree("path", distinct=distinct),
++            "children": Tree("path", "a", limit=2, distinct=distinct),
++            "empty_part": Tree("path", "a/", distinct=distinct),
++            "spans": Ranges(
++                "n", (Span(None, 0), Span(0, 3), Span(2, None), Span(3, 3), Span(5, 1), Span(0, 3)), distinct
++            ),
++            "no_spans": Ranges("n", (), distinct),
++        }
++        selection_cases: tuple[dict[str, Selection], ...] = (
++            {},
++            {"tag": AnyOf(("A", "A", "B"))},
++            {"tag": AnyOf(())},
++            {"path": Below(())},
++            {"n": Within(())},
++            {"n": Within((Span(3, 3), Span(5, 1)))},
++            {"path": Below(("a", "", "a/b")), "n": Within((Span(-1, 3), Span(2, 5)))},
++            {"tag": AnyOf(("a",)), "path": Below(("a/",)), "group": AnyOf(("h",))},
++        )
++        for selections in selection_cases:
++            searcher = index.searcher()
++            query = Term("body", "yes")
++            matching = {key for key, fields in records.items() if fields["body"] == ["yes"]}
++            assert searcher.facets(query, requests, selections) == {
++                name: expected(records, request, selections, matching) for name, request in requests.items()
++            }
++
++
++def test_others_measures_documents_with_any_unreturned_value() -> None:
++    index = Index(SCHEMA)
++    index.add("a", {"tag": ["a", "b"], "n": [1, 8], "group": ["g", "h"]})
++    index.add("b", {"tag": ["a", "a"], "n": [1, 1], "group": ["g"]})
++    index.add("c", {"group": ["h", "i"]})
++    assert index.searcher().facets(
++        Bool(), {"v": Values("tag", limit=1, distinct="group"), "r": Ranges("n", (Span(0, 2),), "group")}
++    ) == {
++        "v": Facet(3, (Bucket("a", 2),), 2, 2),
++        "r": Facet(3, (Bucket(Span(0, 2), 2),), 2, 2),
++    }
++
++
++@pytest.mark.parametrize(
++    "facet_request",
++    [
++        Values("absent"),
++        Values("body"),
++        Tree("n"),
++        Ranges("tag", ()),
++        Values("tag", 0),
++        Tree("path", min_count=0),
++        Values("tag", distinct="n"),
++        Ranges("n", (), "absent"),
++    ],
++)
++def test_request_validation_even_without_matches(facet_request: Request) -> None:
++    searcher = Index(SCHEMA).searcher()
++    with pytest.raises(QueryError):
++        searcher.facets(Term("body", "nothing"), {"bad": facet_request})
++
++
++@pytest.mark.parametrize(
++    ("field", "selection"),
++    [("absent", AnyOf(())), ("body", Below(())), ("n", AnyOf(())), ("tag", Within(()))],
++)
++def test_selection_validation_with_no_requests(field: str, selection: Selection) -> None:
++    with pytest.raises(QueryError):
++        Index(SCHEMA).searcher().facets(Bool(), {}, {field: selection})
++
++
++@pytest.mark.parametrize("query", [Term("missing", "x"), Near("body", (), 1), Near("body", ("x",), -1)])
++def test_facets_validate_the_whole_query(query: Query) -> None:
++    with pytest.raises(QueryError):
++        Index(SCHEMA).searcher().facets(Bool(must_not=(query,)), {})
++
++
++def test_snapshot_merges_replacements_and_saved_files(tmp_path: Path) -> None:
++    index = Index(SCHEMA, Config(buffer_docs=1, merge_factor=20))
++    index.add("a", {"tag": ["x", "x"], "path": "a/b", "n": 4})
++    index.add("b", {"tag": "y", "path": "a/c", "group": "g"})
++    old = index.searcher()
++    request: dict[str, Request] = {"v": Values("tag"), "t": Tree("path", "a"), "r": Ranges("n", (Span(),))}
++    before = old.facets(Bool(), request)
++    index.delete("a")
++    index.add("b", {"tag": "z", "n": [-5, 7], "path": "a/d"})
++    current = index.searcher().facets(Bool(), request)
++    index.flush()
++    assert index.searcher().facets(Bool(), request) == current
++    index.merge()
++    assert index.searcher().facets(Bool(), request) == current
++    assert old.facets(Bool(), request) == before
++    path = str(tmp_path / "facets.json")
++    index.save(path)
++    assert Index.load(path).searcher().facets(Bool(), request) == current
++    shipped = Index.load(str(Path(__file__).parent / "data" / "saved_v1.json")).searcher()
++    assert shipped.facets(Term("body", "stove"), {"brands": Values("brand")}) == {
++        "brands": Facet(1, (Bucket("Kestrel", 1),), 0, 0)
++    }
++
++
++def test_numeric_endpoints_and_empty_missing_fields() -> None:
++    index = Index(SCHEMA)
++    index.add("low", {"n": -(1 << 63)})
++    index.add("high", {"n": (1 << 63) - 1})
++    index.add("empty", {"n": []})
++    spans = (Span(), Span(None, -(1 << 63)), Span((1 << 63) - 1), Span(0, 0))
++    assert index.searcher().facets(Bool(), {"ranges": Ranges("n", spans)}) == {
++        "ranges": Facet(
++            3, tuple(Bucket(span, amount) for span, amount in zip(spans, (2, 0, 1, 0), strict=True)), 0, 1
++        )
++    }
+diff -ruN -x target -x __pycache__ /tmp/.app_before/tests/test_feature_work.py /app/tests/test_feature_work.py
+--- /tmp/.app_before/tests/test_feature_work.py	1970-01-01 00:00:00.000000000 +0000
++++ /app/tests/test_feature_work.py	2026-12-29 07:52:45.147207012 +0000
+@@ -0,0 +1,124 @@
++import sys
++from collections.abc import Callable
++from math import log2
++from pathlib import Path
++from types import CodeType
++
++import quern
++from quern import (
++    Bool,
++    Config,
++    Index,
++    Keyword,
++    Near,
++    Number,
++    Prefix,
++    Range,
++    Ranges,
++    Schema,
++    Span,
++    Term,
++    Text,
++    Values,
++    Within,
++)
++
++
++def work(call: Callable[[], object]) -> int:
++    package = str(Path(quern.__file__).parent)
++    amount = 0
++    monitoring = sys.monitoring
++
++    def step(code: CodeType, offset: int) -> object:
++        nonlocal amount
++        if not code.co_filename.startswith(package):
++            return monitoring.DISABLE
++        amount += 1
++        return None
++
++    monitoring.use_tool_id(4, "feature work")
++    monitoring.register_callback(4, monitoring.events.INSTRUCTION, step)
++    monitoring.set_events(4, monitoring.events.INSTRUCTION)
++    try:
++        call()
++    finally:
++        monitoring.set_events(4, 0)
++        monitoring.register_callback(4, monitoring.events.INSTRUCTION, None)
++        monitoring.free_tool_id(4)
++    return amount
++
++
++def test_facets_and_highlights_do_not_scan_unrelated_documents() -> None:
++    index = Index(Schema({"body": Text(), "tag": Keyword()}), Config(buffer_docs=12000))
++    for i in range(12000):
++        index.add(str(i), {"body": "unrelated", "tag": f"tag{i}"})
++    index.add("target", {"body": "needle", "tag": "target"})
++    index.flush()
++    searcher = index.searcher()
++    query = Term("body", "needle")
++    baseline = work(lambda: searcher.count(query))
++    segments = index.segment_count()
++    bound = 2 * baseline + 30000 + 2000 * segments + 100 * 1 * (1 + 1) + 100
++    assert work(lambda: searcher.facets(query, {"tags": Values("tag")})) <= bound
++    # The missing term also prevents a document-local highlighter from falling
++    # back to a postings scan of a frequent term in the rest of the index.
++    bound = 30000 + 2000 * segments + 400 * (3 + 1)
++    assert work(lambda: searcher.highlight(Term("body", "unrelated"), "target", "body")) <= bound
++    assert work(lambda: searcher.highlight(query, "nonexistent", "body")) <= 30000 + 2000 * segments + 400
++
++
++def test_numeric_facets_sweep_overlapping_intervals() -> None:
++    n = 300
++    spans = tuple(Span(i - 300, 600 - i) for i in range(600))
++    index = Index(Schema({"n": Number()}), Config(buffer_docs=n))
++    for i in range(n):
++        index.add(str(i), {"n": i})
++    index.flush()
++    searcher = index.searcher()
++    query = Bool()
++    baseline = work(lambda: searcher.count(query))
++    w = 2 * n + 2 * len(spans)
++    bound = 2 * baseline + 30000 + 2000 * index.segment_count() + 100 * n * 3 + 100 * w + 80 * w * log2(w + 2)
++    assert work(lambda: searcher.facets(query, {"ranges": Ranges("n", spans)}, {"n": Within(spans)})) <= bound
++
++
++def test_prefix_aliases_do_not_multiply_document_matches() -> None:
++    aliases = tuple(f"prefix{i:05}" for i in range(6000))
++    index = Index(Schema({"body": Text()}, synonyms={"a": aliases}))
++    index.add("k", {"body": "a"})
++    index.flush()
++    searcher = index.searcher()
++    bound = 30000 + 2000 * index.segment_count() + 400 * (2 + 1 + 1) + 4000
++    assert work(lambda: searcher.highlight(Prefix("body", "prefix"), "k", "body")) <= bound
++
++
++def test_near_window_matching_and_optimal_core_cardinality() -> None:
++    n = 280
++    index = Index(Schema({"body": Text()}))
++    index.add("k", {"body": " ".join(["a"] * n)})
++    index.flush()
++    searcher = index.searcher()
++    query = Near("body", ("a",) * 8, 6)
++    bound = 30000 + 2000 * index.segment_count() + 400 * (n + 1 + 9 + 8 * n)
++    assert work(lambda: searcher.highlight(query, "k", "body", 10000, 10000)) <= bound
++    assert searcher.highlight(query, "k", "body") == []
++
++    n = 450
++    index.add("k", {"body": " ".join("abc"[i % 3] for i in range(n))})
++    index.merge()
++    searcher = index.searcher()
++    boolean = Bool(should=tuple(Term("body", letter, i + 1) for i, letter in enumerate("abc")))
++    bound = 30000 + 2000 * index.segment_count() + 400 * (n + 1 + 4 + n) + 4000 * n * 3
++    assert work(lambda: searcher.highlight(boolean, "k", "body", n, n // 4)) <= bound
++    assert len(searcher.highlight(boolean, "k", "body", n, n // 4)) == n // 4
++
++
++def test_numeric_query_clauses_use_document_local_ordered_values() -> None:
++    n, queries = 2000, 400
++    index = Index(Schema({"body": Text(), "n": Number()}))
++    index.add("k", {"body": "unmarked", "n": list(range(n))})
++    index.flush()
++    searcher = index.searcher()
++    query = Bool(should=tuple(Range("n", n + i, n + i) for i in range(queries)))
++    bound = 30000 + 2000 * index.segment_count() + 400 * (n + 2 + queries + 1)
++    assert work(lambda: searcher.highlight(query, "k", "body")) <= bound
+diff -ruN -x target -x __pycache__ /tmp/.app_before/tests/test_highlights_contract.py /app/tests/test_highlights_contract.py
+--- /tmp/.app_before/tests/test_highlights_contract.py	1970-01-01 00:00:00.000000000 +0000
++++ /app/tests/test_highlights_contract.py	2026-12-29 07:55:24.681974002 +0000
+@@ -0,0 +1,243 @@
++import re
++from itertools import product
++from pathlib import Path
++from random import Random
++
++import pytest
++
++from quern import (
++    Bool,
++    Config,
++    Fragment,
++    Index,
++    Keyword,
++    Near,
++    Number,
++    Phrase,
++    Prefix,
++    Query,
++    QueryError,
++    Range,
++    Schema,
++    Term,
++    Text,
++    render,
++)
++
++Mark = tuple[int, int, int]
++Core = tuple[int, int, int, int]
++
++
++def oracle(values: list[str], clauses: list[tuple[int, set[Mark]]], size: int, count: int) -> list[Fragment]:
++    tokens = [[(m.start(), m.end()) for m in re.finditer(r"[^\W_]+", value)] for value in values]
++    candidates: list[Core] = []
++    for value, runs in enumerate(tokens):
++        for first, (start, _) in enumerate(runs):
++            for last in range(first, len(runs)):
++                end = runs[last][1]
++                if end - start <= size:
++                    covered = {(value, a, b) for a, b in runs[first : last + 1]}
++                    score = sum(boost for boost, marks in clauses if covered & marks)
++                    candidates.append((value, start, end, score))
++    best: tuple[int, int, int, tuple[Mark, ...]] = (0, 0, 0, ())
++    selected: list[Core] = []
++
++    def choose(cores: list[Core], score: int, length: int) -> None:
++        nonlocal best, selected
++        rank = (-score, len(cores), length, tuple((v, a, b) for v, a, b, _ in cores))
++        if rank < best:
++            best, selected = rank, cores
++        if len(cores) == count:
++            return
++        for core in candidates:
++            v, a, b, weight = core
++            if not cores or v > cores[-1][0] or (v == cores[-1][0] and a > cores[-1][2]):
++                choose([*cores, core], score + weight, length + b - a)
++
++    choose([], 0, 0)
++    marked = set().union(*(marks for _, marks in clauses))
++    result: list[Fragment] = []
++    for i, (v, a, b, score) in enumerate(selected):
++        threshold = a - (size - (b - a)) // 2
++        if result and result[-1].value == v:
++            threshold = max(threshold, result[-1].end + 1)
++        start = next(x for x, _ in tokens[v] if x >= threshold)
++        ceiling = (
++            selected[i + 1][1] if i + 1 < len(selected) and selected[i + 1][0] == v else len(values[v]) + 1
++        )
++        end = max(y for _, y in tokens[v] if y <= start + size and y < ceiling)
++        marks = tuple((x, y) for x, y in tokens[v] if start <= x and y <= end and (v, x, y) in marked)
++        result.append(Fragment(v, start, end, marks, score))
++    return result
++
++
++def test_global_choices_and_all_tie_breakers_against_exhaustive_oracle() -> None:
++    rng = Random(620)
++    for _ in range(220):
++        values = [
++            " ".join(rng.choice(["a", "bbbb", "cc", "x"]) for _ in range(rng.randrange(5))) for _ in range(2)
++        ]
++        boosts = [rng.randrange(1, 8) for _ in range(3)]
++        names = ["a", "bbbb", "cc"]
++        clauses = [
++            (
++                boost,
++                {(v, m.start(), m.end()) for v, text in enumerate(values) for m in re.finditer(name, text)},
++            )
++            for name, boost in zip(names, boosts, strict=True)
++        ]
++        size, count = rng.randrange(1, 19), rng.randrange(1, 5)
++        index = Index(Schema({"body": Text()}))
++        index.add("key", {"body": values})
++        query = Bool(
++            should=tuple(Term("body", name, boost) for name, boost in zip(names, boosts, strict=True))
++        )
++        assert index.searcher().highlight(query, "key", "body", size, count) == oracle(
++            values, clauses, size, count
++        )
++
++
++def test_active_clauses_synonyms_filters_and_duplicate_boosts() -> None:
++    value = "TV and screen red fox. TV red dog."
++    index = Index(
++        Schema({"body": Text(), "tag": Keyword()}, frozenset({"and"}), {"tv": ("screen", "display")})
++    )
++    index.add("k", {"body": value, "tag": "ok"})
++    query = Bool(
++        must=(Term("body", "tv", 2),),
++        should=(Phrase("body", "red fox", 3), Prefix("body", "scr", 5), Term("body", "tv", 2)),
++        filter=(Phrase("body", "red dog", 99), Term("tag", "ok")),
++        must_not=(Term("body", "missing"),),
++    )
++    assert index.searcher().highlight(query, "k", "body", 100, 1) == [
++        Fragment(0, 0, 33, ((0, 2), (7, 13), (14, 17), (18, 21), (23, 25)), 10)
++    ]
++    nested = Bool(
++        must=(Term("body", "tv", 2),),
++        should=(Bool(must=(Term("body", "red"), Term("body", "missing"))), Term("body", "tv", 3)),
++    )
++    assert index.searcher().highlight(nested, "k", "body", 100, 1) == [
++        Fragment(0, 0, 33, ((0, 2), (23, 25)), 5)
++    ]
++    assert index.searcher().highlight(Bool(filter=(query,)), "k", "body") == []
++    assert index.searcher().highlight(Bool(), "k", "body") == []
++    assert index.searcher().highlight(Term("body", "display"), "k", "body", 100, 1)[0].marks == (
++        (0, 2),
++        (23, 25),
++    )
++
++
++def test_phrase_occurrences_stopwords_empty_values_and_cross_value_positions() -> None:
++    index = Index(Schema({"body": Text(gap=0)}, frozenset({"of"})))
++    index.add("k", {"body": ["a", "", "of b", "a of b a of b"]})
++    searcher = index.searcher()
++    assert searcher.highlight(Phrase("body", "a of b", 4), "k", "body", 40, 4) == [
++        Fragment(0, 0, 1, ((0, 1),), 4),
++        Fragment(2, 0, 4, ((3, 4),), 4),
++        Fragment(3, 0, 4, ((0, 1),), 4),
++        Fragment(3, 5, 13, ((5, 6), (7, 8), (12, 13)), 4),
++    ]
++    assert searcher.highlight(Phrase("body", "of"), "k", "body") == []
++    assert searcher.highlight(Phrase("body", "a b"), "k", "body") == []
++
++
++def test_near_marks_are_the_union_of_all_injective_witnesses() -> None:
++    rng = Random(156)
++    aliases = {"ab": ("a", "b"), "ac": ("a", "c"), "bc": ("b", "c")}
++    for _ in range(90):
++        words = [rng.choice(["a", "b", "c", "ab", "ac", "bc", "x"]) for _ in range(7)]
++        text = " ".join(words)
++        query_words = rng.choice([("a", "a"), ("a", "b", "c"), ("a*", "a", "b*"), ("a", "b")])
++        distance = rng.randrange(5)
++        terms = [{word, *aliases.get(word, ())} for word in words]
++        options = [
++            [
++                i
++                for i, entries in enumerate(terms)
++                if any(t.startswith(w[:-1]) if w.endswith("*") else t == w for t in entries)
++            ]
++            for w in query_words
++        ]
++        witnesses = [p for p in product(*options) if len(set(p)) == len(p) and max(p) - min(p) <= distance]
++        marked = set().union(*(set(p) for p in witnesses))
++        runs = [(m.start(), m.end()) for m in re.finditer(r"\w+", text)]
++        index = Index(Schema({"body": Text()}, synonyms=aliases))
++        index.add("k", {"body": text})
++        query = Near("body", query_words, distance, 7)
++        actual = index.searcher().highlight(query, "k", "body", 200, 1)
++        if marked:
++            assert actual == [Fragment(0, 0, len(text), tuple(runs[i] for i in sorted(marked)), 7)]
++        else:
++            assert actual == []
++
++
++def test_unicode_original_offsets_and_html_escaping() -> None:
++    value = '<İ> & "CAFÉ" <x>'
++    index = Index(Schema({"body": Text()}, synonyms={"café": ("İ",)}))
++    index.add("k", {"body": value})
++    fragment = index.searcher().highlight(Prefix("body", "i"), "k", "body", 100, 1)[0]
++    assert fragment == Fragment(0, 1, 15, ((1, 2),), 1)
++    assert render(value, fragment) == " <em>İ</em>&gt; &amp; &quot;CAFÉ&quot; &lt;x".lstrip()
++    fragment = Fragment(0, 0, len(value), ((1, 2), (7, 11)), 2)
++    assert (
++        render(value, fragment, "<b>", "</b>") == "&lt;<b>İ</b>&gt; &amp; &quot;<b>CAFÉ</b>&quot; &lt;x&gt;"
++    )
++
++
++@pytest.mark.parametrize("field", ["absent", "tag", "n"])
++def test_highlight_validates_field_before_missing_document(field: str) -> None:
++    index = Index(Schema({"body": Text(), "tag": Keyword(), "n": Number()}))
++    with pytest.raises(QueryError):
++        index.searcher().highlight(Bool(), "missing", field)
++
++
++@pytest.mark.parametrize(("size", "count"), [(0, 1), (1, 0), (-1, 4), (4, -1)])
++def test_highlight_validates_positive_parameters(size: int, count: int) -> None:
++    with pytest.raises(QueryError):
++        Index(Schema({"body": Text()})).searcher().highlight(Bool(), "missing", "body", size, count)
++
++
++@pytest.mark.parametrize(
++    "query", [Term("absent", "a"), Near("body", ("a",), -1), Near("body", (), 0), Range("body")]
++)
++def test_highlight_validates_inactive_queries(query: Query) -> None:
++    with pytest.raises(QueryError):
++        Index(Schema({"body": Text()})).searcher().highlight(Bool(filter=(query,)), "missing", "body")
++
++
++def test_highlight_snapshot_and_persistence(tmp_path: Path) -> None:
++    schema = Schema({"body": Text(gap=2)}, synonyms={"tv": ("screen",)})
++    index = Index(schema, Config(buffer_docs=1, merge_factor=20))
++    index.add("k", {"body": ["tv red fox", "red fox tv"]})
++    query = Bool(should=(Phrase("body", "red fox", 2), Term("body", "screen", 3)))
++    old = index.searcher()
++    expected = old.highlight(query, "k", "body", 9, 3)
++    index.add("other", {"body": "tv red fox tv"})
++    index.add("k", {"body": "unrelated"})
++    assert old.highlight(query, "k", "body", 9, 3) == expected
++    assert index.searcher().highlight(query, "k", "body") == []
++    index.delete("k")
++    assert index.searcher().highlight(query, "k", "body") == []
++    index.add("k", {"body": ["tv red fox", "red fox tv"]})
++    index.merge()
++    assert index.searcher().highlight(query, "k", "body", 9, 3) == expected
++    path = str(tmp_path / "highlight.json")
++    index.save(path)
++    assert Index.load(path).searcher().highlight(query, "k", "body", 9, 3) == expected
++
++
++def test_highlights_from_the_shipped_file_and_literal_synonym_entries() -> None:
++    shipped = Index.load(str(Path(__file__).parent / "data" / "saved_v1.json")).searcher()
++    assert shipped.highlight(Term("body", "shelter"), "tent", "body", 40, 1) == [
++        Fragment(0, 0, 12, ((8, 12),), 1)
++    ]
++    index = Index(Schema({"body": Text()}, frozenset({"the"}), {"tv": ("THE", "the", "tv")}))
++    index.add("k", {"body": "the TV tv"})
++    searcher = index.searcher()
++    assert searcher.highlight(Term("body", "THE"), "k", "body", 100, 1) == [
++        Fragment(0, 0, 9, ((4, 6), (7, 9)), 1)
++    ]
++    assert searcher.highlight(Term("body", "the"), "k", "body", 100, 1) == [
++        Fragment(0, 0, 9, ((4, 6), (7, 9)), 1)
++    ]
++    assert searcher.highlight(Phrase("body", "the"), "k", "body") == []

@@ -1,0 +1,80 @@
+{
+    "schema_version": 1,
+    "id": "73c15bcd-f79b-4065-b95c-050ba3e91f14",
+    "started_at": "2026-12-29T03:34:51.769200",
+    "updated_at": "2026-12-29T03:35:16.123803",
+    "finished_at": "2026-12-29T03:35:16.123803",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 1,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "host-cli__gpt-5.6-sol__adhoc": {
+                "n_trials": 1,
+                "n_errors": 1,
+                "metrics": [
+                    {
+                        "blocked": 0.0,
+                        "code_quality": 0.0,
+                        "resolved": 0.0,
+                        "reward": 0.0,
+                        "scope": 0.0,
+                        "style": 0.0,
+                        "test_quality": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "task__zhHT3rv"
+                        ]
+                    },
+                    "code_quality": {
+                        "0.0": [
+                            "task__zhHT3rv"
+                        ]
+                    },
+                    "test_quality": {
+                        "0.0": [
+                            "task__zhHT3rv"
+                        ]
+                    },
+                    "scope": {
+                        "0.0": [
+                            "task__zhHT3rv"
+                        ]
+                    },
+                    "style": {
+                        "0.0": [
+                            "task__zhHT3rv"
+                        ]
+                    },
+                    "blocked": {
+                        "0": [
+                            "task__zhHT3rv"
+                        ]
+                    },
+                    "resolved": {
+                        "0": [
+                            "task__zhHT3rv"
+                        ]
+                    }
+                },
+                "exception_stats": {
+                    "RuntimeError": [
+                        "task__zhHT3rv"
+                    ]
+                }
+            }
+        },
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null
+    }
+}

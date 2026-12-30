@@ -1,0 +1,76 @@
+{
+    "schema_version": 1,
+    "id": "397d99ea-9019-406d-bd97-971b17d02cd9",
+    "started_at": "2026-12-28T22:57:49.702159",
+    "updated_at": "2026-12-28T22:58:14.059391",
+    "finished_at": "2026-12-28T22:58:14.059391",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "overlay__adhoc": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "blocked": 1.0,
+                        "code_quality": 0.0,
+                        "resolved": 0.0,
+                        "reward": 0.0,
+                        "scope": 0.0,
+                        "style": 0.0,
+                        "test_quality": 11.55
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "task__sxLpVuD"
+                        ]
+                    },
+                    "code_quality": {
+                        "0.0": [
+                            "task__sxLpVuD"
+                        ]
+                    },
+                    "test_quality": {
+                        "11.55": [
+                            "task__sxLpVuD"
+                        ]
+                    },
+                    "scope": {
+                        "0.0": [
+                            "task__sxLpVuD"
+                        ]
+                    },
+                    "style": {
+                        "0.0": [
+                            "task__sxLpVuD"
+                        ]
+                    },
+                    "blocked": {
+                        "1": [
+                            "task__sxLpVuD"
+                        ]
+                    },
+                    "resolved": {
+                        "0": [
+                            "task__sxLpVuD"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null
+    }
+}

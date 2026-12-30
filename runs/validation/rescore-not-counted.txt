@@ -1,0 +1,5 @@
+# answers that do not count (V1 and the two interrupted gpt-5.6-sol runs that had written code), graded with the V2.2 test.sh
+gpt-6.1-sol-1 {"reward": 0.9355, "code_quality": 25.0, "test_quality": 18.55, "scope": 25.0, "style": 25.0, "blocked": 0, "resolved": 1} hidden 15
+gpt-6.1-sol-2 {"reward": 0.9269, "code_quality": 25.0, "test_quality": 17.69, "scope": 25.0, "style": 25.0, "blocked": 0, "resolved": 1} hidden 15
+v2-gpt-5.6-sol-3-290307 {"reward": 0.75, "code_quality": 25.0, "test_quality": 0.0, "scope": 25.0, "style": 25.0, "blocked": 0, "resolved": 1} hidden 15
+v2-gpt-5.6-sol-3-290503 {"reward": 0.9845, "code_quality": 25.0, "test_quality": 23.45, "scope": 25.0, "style": 25.0, "blocked": 0, "resolved": 1} hidden 15

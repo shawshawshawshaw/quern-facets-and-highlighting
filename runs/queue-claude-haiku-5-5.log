@@ -1,0 +1,11 @@
+12-29 05:15 claude-haiku-5-5 valid 0
+claude-haiku-5-5-1 valid {'reward': 0.8379, 'code_quality': 21.67, 'test_quality': 18.79, 'scope': 21.67, 'style': 21.67, 'blocked': 0, 'resolved': 0}
+not started: none
+12-29 06:27 claude-haiku-5-5 valid 1
+claude-haiku-5-5-2 valid {'reward': 0.5794, 'code_quality': 15.0, 'test_quality': 12.94, 'scope': 15.0, 'style': 15.0, 'blocked': 0, 'resolved': 0}
+not started: none
+12-29 13:39 claude-haiku-5-5 valid 2
+claude-haiku-5-5-3 valid {'reward': 0.8586, 'code_quality': 21.67, 'test_quality': 20.86, 'scope': 21.67, 'style': 21.67, 'blocked': 0, 'resolved': 0}
+not started: none
+12-29 18:28 claude-haiku-5-5 valid 3
+12-29 18:28 DONE

@@ -1,0 +1,132 @@
+{
+  "reward": 0.9127,
+  "code_quality": 23.333333333333332,
+  "test_quality": 25.0,
+  "scope": 23.333333333333332,
+  "style": 19.6,
+  "blocked": 0,
+  "resolved": 0,
+  "blocked_reasons": [],
+  "hidden_passed": 14,
+  "details": {
+    "hidden": {
+      "test_01_values_facets": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_02_tree_facets": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_03_range_facets": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_04_distinct": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_05_selections": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_06_facets_and_the_index": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_07_clauses": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_08_marks": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_09_choice_of_cores": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_10_fragments_and_render": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_11_errors_and_old_interface": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_12_work_of_facets": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_13_work_of_marks": {
+        "state": "failed",
+        "detail": "AssertionError: 1 of 16 cases failed\n[2000 ranges over 5000 numbers] (contract 8) work over the limit (t=5007 u=2002 g=1 m=1 c=1 S=1)\n    expected: '<= 2840000'\n    actual:   'stopped at 2840002'\ndef test_13_work_of_marks() -> None:\n>       run_all(work_cases.test_13())\n\ntest_hidden.py:60: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncases = [Case(name='400 prefixes and 400 terms', section=8, quote='**`highlight`** takes at most', run=<function highlight_cas...n `distance` or on the number of other documents.', run=<function highlight_case.<locals>.run at 0xffff7ef777e0>), ...]\n\n    def run_all(cases: Sequence[Case]) -> None:\n        \"\"\"Run every case, then report all failures at once.\"\"\"\n        names = [case.name for case in cases]\n        assert len(set(names)) == len(names), \"case names must be distinct\"\n        failures = []\n        for case in cases:\n            try:\n                problems = case.run()\n            except Exception as error:\n                where = \"\".join(traceback.format_exception(error, limit=-3))\n                problems = [Problem(\"unexpected exception\", \"a result\", where)]\n            for p in problems[:4]:\n                failures.append(\n                    f\"[{case.name}] (contract {case.section}) {p.note}\\n\"\n                    f\"    expected: {shorten(p.expected)}\\n    actual:   {shorten(p.actual)}\"\n                )\n        failed = {line.split(\"]\")[0] for line in failures}\n>       assert not failures, f\"{len(failed)} of {len(cases)} cases failed\\n\" + \"\\n\".join(failures)\nE       AssertionError: 1 of 16 cases failed\nE       [2000 ranges over 5000 numbers] (contract 8) work over the limit (t=5007 u=2002 g=1 m=1 c=1 S=1)\nE           expected: '<= 2840000'\nE           actual:   'stopped at 2840002'\n\nharness.py:68: AssertionError"
+      },
+      "test_14_work_of_cores": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_15_random_programs": {
+        "state": "passed",
+        "detail": ""
+      }
+    },
+    "test_quality": {
+      "files": [
+        "tests/test_facets.py",
+        "tests/test_highlights.py",
+        "tests/test_work.py"
+      ],
+      "mutants_total": 29,
+      "valid_cases": 144,
+      "invalid_cases": 0,
+      "fails_on_original": true,
+      "mutants_killed": {
+        "below_ignores_the_value_itself": true,
+        "context_all_on_the_right": true,
+        "cores_chosen_greedily": true,
+        "document_counted_once_per_value": true,
+        "equal_clauses_add_up": true,
+        "failed_should_branches_are_highlighted": true,
+        "filter_is_highlighted": true,
+        "fragments_may_overlap": true,
+        "gap_missing_between_values": true,
+        "latest_choice_wins": true,
+        "marks_of_the_core_only": true,
+        "missing_ignores_distinct": true,
+        "more_cores_than_needed": true,
+        "near_marks_one_witness_only": true,
+        "near_words_share_a_token": true,
+        "others_counts_values_below_min_count_as_returned": true,
+        "others_requires_all_values_unreturned": true,
+        "phrase_marks_stopwords_too": true,
+        "render_escapes_the_tags": true,
+        "score_counts_every_mark": true,
+        "searcher_sees_later_deletes": true,
+        "selection_restricts_its_own_field": true,
+        "spans_include_their_upper_end": true,
+        "ties_in_buckets_by_first_seen": true,
+        "tree_matches_a_string_prefix": true,
+        "two_failed_selections_still_count": true,
+        "work_grows_with_requests_times_selections": true,
+        "work_grows_with_the_distance": true,
+        "work_grows_with_the_number_of_cores": true
+      }
+    },
+    "scope": {
+      "outside_scope": [],
+      "api_changes": [],
+      "changed_lines": 873,
+      "before_scaling": 25.0
+    },
+    "style": {
+      "ruff_check": "clean",
+      "ruff_format": "clean",
+      "mypy": "clean",
+      "new_suppressions": 1,
+      "before_scaling": 21.0
+    },
+    "public_tests": "passed"
+  },
+  "seconds": 109.3
+}

@@ -1,0 +1,108 @@
+below_ignores_the_value_itself: 3 failing
+    test_facets.py::test_empty_parts_of_a_path_are_parts
+    test_facets.py::test_each_kind_of_selection[cat-selection2-brands2-2]
+    test_facets.py::test_each_kind_of_selection[cat-selection5-brands5-2]
+context_all_on_the_right: 10 failing
+    test_highlight.py::test_the_example_of_the_readme
+    test_highlight.py::test_offsets_refer_to_the_value_as_given
+    test_highlight.py::test_only_the_active_parts_of_a_query_mark
+    test_highlight.py::test_phrase_marks_its_words_but_no_stopwords
+cores_chosen_greedily: 7 failing
+    test_highlight.py::test_the_score_comes_first_even_against_the_best_single_core
+    test_highlight.py::test_cores_and_fragments_of_random_documents
+    test_limits.py::test_highlight_work_grows_with_the_marks_only[1-1000000000-None]
+    test_limits.py::test_highlight_work_grows_with_the_marks_only[1-300-None]
+document_counted_once_per_value: 3 failing
+    test_facets.py::test_spans_include_the_lower_end_only_and_may_overlap
+    test_facets.py::test_ranges_with_distinct
+    test_limits.py::test_many_labels_numbers_and_distinct_values_in_one_document
+equal_clauses_add_up: 2 failing
+    test_highlight.py::test_equal_queries_are_one_clause
+    test_highlight.py::test_cores_and_fragments_of_random_documents
+failed_should_branches_are_highlighted: 1 failing
+    test_highlight.py::test_only_the_active_parts_of_a_query_mark
+filter_is_highlighted: 4 failing
+    test_highlight.py::test_only_the_active_parts_of_a_query_mark
+    test_limits.py::test_long_phrases_in_long_documents[1]
+    test_limits.py::test_long_phrases_in_long_documents[2]
+    test_limits.py::test_long_phrases_in_long_documents[500]
+fragments_may_overlap: 3 failing
+    test_highlight.py::test_fragments_do_not_overlap
+    test_highlight.py::test_cores_and_fragments_of_random_documents
+    test_limits.py::test_highlight_work_grows_with_the_marks_only[1000000000-1000000000-None]
+gap_missing_between_values: 1 failing
+    test_highlight.py::test_positions_of_later_values_leave_the_gap
+latest_choice_wins: 5 failing
+    test_highlight.py::test_the_example_of_the_readme
+    test_highlight.py::test_positions_of_later_values_leave_the_gap
+    test_highlight.py::test_then_the_earliest
+    test_highlight.py::test_a_fragment_marks_all_marked_tokens_in_it
+marks_of_the_core_only: 10 failing
+    test_highlight.py::test_phrase_marks_its_words_but_no_stopwords
+    test_highlight.py::test_near_marks[cat dog cat dog cat-query0-[cat] [dog] [cat] [dog] [cat]]
+    test_highlight.py::test_near_marks[cat cat dog-query1-[cat] [cat] [dog]]
+    test_highlight.py::test_near_marks[cat dog q q q cat-query2-[cat] [dog] q q q cat]
+missing_ignores_distinct: 2 failing
+    test_facets.py::test_distinct_measures_every_number_of_the_facet
+    test_facets.py::test_tree_counts_documents_once_per_node_below
+more_cores_than_needed: 26 failing
+    test_highlight.py::test_the_example_of_the_readme
+    test_highlight.py::test_offsets_refer_to_the_value_as_given
+    test_highlight.py::test_only_the_active_parts_of_a_query_mark
+    test_highlight.py::test_equal_queries_are_one_clause
+near_marks_one_witness_only: 4 failing
+    test_highlight.py::test_near_marks[cat dog cat dog cat-query0-[cat] [dog] [cat] [dog] [cat]]
+    test_highlight.py::test_near_marks[cat cat dog-query1-[cat] [cat] [dog]]
+    test_highlight.py::test_positions_of_later_values_leave_the_gap
+    test_highlight.py::test_near_marks_of_random_documents
+near_words_share_a_token: 5 failing
+    test_highlight.py::test_near_marks[quick queen aa bb quick cc-query3-[quick] [queen] aa bb quick cc]
+    test_highlight.py::test_near_marks[dog dog cat dog-query4-[dog] [dog] cat dog]
+    test_highlight.py::test_near_marks[ab abc q abc-query5-[ab] [abc] q abc]
+    test_highlight.py::test_near_needs_different_positions
+others_counts_values_below_min_count_as_returned: 1 failing
+    test_facets.py::test_others_are_the_documents_with_a_value_outside_the_returned_buckets
+others_requires_all_values_unreturned: 2 failing
+    test_facets.py::test_others_are_the_documents_with_a_value_outside_the_returned_buckets
+    test_facets.py::test_tree_counts_documents_once_per_node_below
+phrase_marks_stopwords_too: 1 failing
+    test_highlight.py::test_phrase_marks_its_words_but_no_stopwords
+render_escapes_the_tags: 2 failing
+    test_highlight.py::test_the_example_of_the_readme
+    test_highlight.py::test_render_escapes_the_text_but_not_the_tags
+score_counts_every_mark: 14 failing
+    test_highlight.py::test_equal_queries_are_one_clause
+    test_highlight.py::test_phrase_marks_its_words_but_no_stopwords
+    test_highlight.py::test_near_marks[cat dog cat dog cat-query0-[cat] [dog] [cat] [dog] [cat]]
+    test_highlight.py::test_near_marks[cat cat dog-query1-[cat] [cat] [dog]]
+searcher_sees_later_deletes: 2 failing
+    test_facets.py::test_a_searcher_keeps_its_facets
+    test_highlight.py::test_a_searcher_keeps_its_highlights
+selection_restricts_its_own_field: 2 failing
+    test_facets.py::test_a_selection_does_not_restrict_its_own_field[order0]
+    test_facets.py::test_a_selection_does_not_restrict_its_own_field[order1]
+spans_include_their_upper_end: 3 failing
+    test_facets.py::test_spans_include_the_lower_end_only_and_may_overlap
+    test_facets.py::test_a_selection_does_not_restrict_its_own_field[order0]
+    test_facets.py::test_a_selection_does_not_restrict_its_own_field[order1]
+ties_in_buckets_by_first_seen: 7 failing
+    test_facets.py::test_values_are_ordered_by_count_and_then_by_label
+    test_facets.py::test_others_are_the_documents_with_a_value_outside_the_returned_buckets
+    test_facets.py::test_distinct_measures_every_number_of_the_facet
+    test_facets.py::test_tree_counts_documents_once_per_node_below
+tree_matches_a_string_prefix: 2 failing
+    test_facets.py::test_tree_counts_documents_once_per_node_below
+    test_facets.py::test_empty_parts_of_a_path_are_parts
+two_failed_selections_still_count: 2 failing
+    test_facets.py::test_a_selection_does_not_restrict_its_own_field[order0]
+    test_facets.py::test_a_selection_does_not_restrict_its_own_field[order1]
+work_grows_with_requests_times_selections: 1 failing
+    test_limits.py::test_requests_and_selections_do_not_multiply
+work_grows_with_the_distance: 2 failing
+    test_limits.py::test_highlight_work_grows_with_the_marks_only[1-1-1000000000000]
+    test_limits.py::test_highlight_work_grows_with_the_marks_only[1000000000-3-1000000000000]
+work_grows_with_the_number_of_cores: 3 failing
+    test_limits.py::test_highlight_work_grows_with_the_marks_only[1-1000000000-None]
+    test_limits.py::test_highlight_work_grows_with_the_marks_only[1-300-None]
+    test_limits.py::test_highlight_work_grows_with_the_marks_only[1000000000-1000000000-None]
+detected 29/29

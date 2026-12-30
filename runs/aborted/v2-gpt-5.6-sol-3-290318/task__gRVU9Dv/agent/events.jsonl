@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a2c185-ec2b-7b52-91a4-e3e34360c099"}
+{"type":"turn.started"}
+{"type":"error","message":"{\"error\":{\"message\":\"insufficient credits\",\"code\":\"request_error\",\"type\":\"request_error\"}}"}
+{"type":"turn.failed","error":{"message":"{\"error\":{\"message\":\"insufficient credits\",\"code\":\"request_error\",\"type\":\"request_error\"}}"}}

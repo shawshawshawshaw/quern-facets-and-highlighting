@@ -1,0 +1,127 @@
+reward: 0.9127
+code_quality: 23.33
+test_quality: 25.0
+scope: 23.33
+style: 19.6
+blocked: 0
+resolved: 0
+
+blocking:
+  - none
+
+hidden tests:
+  passed test_01_values_facets
+  passed test_02_tree_facets
+  passed test_03_range_facets
+  passed test_04_distinct
+  passed test_05_selections
+  passed test_06_facets_and_the_index
+  passed test_07_clauses
+  passed test_08_marks
+  passed test_09_choice_of_cores
+  passed test_10_fragments_and_render
+  passed test_11_errors_and_old_interface
+  passed test_12_work_of_facets
+  failed test_13_work_of_marks
+  passed test_14_work_of_cores
+  passed test_15_random_programs
+
+test_quality:
+{
+  "files": [
+    "tests/test_facets.py",
+    "tests/test_highlights.py",
+    "tests/test_work.py"
+  ],
+  "mutants_total": 29,
+  "valid_cases": 144,
+  "invalid_cases": 0,
+  "fails_on_original": true,
+  "mutants_killed": {
+    "below_ignores_the_value_itself": true,
+    "context_all_on_the_right": true,
+    "cores_chosen_greedily": true,
+    "document_counted_once_per_value": true,
+    "equal_clauses_add_up": true,
+    "failed_should_branches_are_highlighted": true,
+    "filter_is_highlighted": true,
+    "fragments_may_overlap": true,
+    "gap_missing_between_values": true,
+    "latest_choice_wins": true,
+    "marks_of_the_core_only": true,
+    "missing_ignores_distinct": true,
+    "more_cores_than_needed": true,
+    "near_marks_one_witness_only": true,
+    "near_words_share_a_token": true,
+    "others_counts_values_below_min_count_as_returned": true,
+    "others_requires_all_values_unreturned": true,
+    "phrase_marks_stopwords_too": true,
+    "render_escapes_the_tags": true,
+    "score_counts_every_mark": true,
+    "searcher_sees_later_deletes": true,
+    "selection_restricts_its_own_field": true,
+    "spans_include_their_upper_end": true,
+    "ties_in_buckets_by_first_seen": true,
+    "tree_matches_a_string_prefix": true,
+    "two_failed_selections_still_count": true,
+    "work_grows_with_requests_times_selections": true,
+    "work_grows_with_the_distance": true,
+    "work_grows_with_the_number_of_cores": true
+  }
+}
+
+scope:
+{
+  "outside_scope": [],
+  "api_changes": [],
+  "changed_lines": 873,
+  "before_scaling": 25.0
+}
+
+style:
+{
+  "ruff_check": "clean",
+  "ruff_format": "clean",
+  "mypy": "clean",
+  "new_suppressions": 1,
+  "before_scaling": 21.0
+}
+
+failures:
+--- test_13_work_of_marks
+AssertionError: 1 of 16 cases failed
+[2000 ranges over 5000 numbers] (contract 8) work over the limit (t=5007 u=2002 g=1 m=1 c=1 S=1)
+    expected: '<= 2840000'
+    actual:   'stopped at 2840002'
+def test_13_work_of_marks() -> None:
+>       run_all(work_cases.test_13())
+
+test_hidden.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cases = [Case(name='400 prefixes and 400 terms', section=8, quote='**`highlight`** takes at most', run=<function highlight_cas...n `distance` or on the number of other documents.', run=<function highlight_case.<locals>.run at 0xffff7e8b77e0>), ...]
+
+    def run_all(cases: Sequence[Case]) -> None:
+        """Run every case, then report all failures at once."""
+        names = [case.name for case in cases]
+        assert len(set(names)) == len(names), "case names must be distinct"
+        failures = []
+        for case in cases:
+            try:
+                problems = case.run()
+            except Exception as error:
+                where = "".join(traceback.format_exception(error, limit=-3))
+                problems = [Problem("unexpected exception", "a result", where)]
+            for p in problems[:4]:
+                failures.append(
+                    f"[{case.name}] (contract {case.section}) {p.note}\n"
+                    f"    expected: {shorten(p.expected)}\n    actual:   {shorten(p.actual)}"
+                )
+        failed = {line.split("]")[0] for line in failures}
+>       assert not failures, f"{len(failed)} of {len(cases)} cases failed\n" + "\n".join(failures)
+E       AssertionError: 1 of 16 cases failed
+E       [2000 ranges over 5000 numbers] (contract 8) work over the limit (t=5007 u=2002 g=1 m=1 c=1 S=1)
+E           expected: '<= 2840000'
+E           actual:   'stopped at 2840002'
+
+harness.py:68: AssertionError

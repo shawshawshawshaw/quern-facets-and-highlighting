@@ -1,0 +1,17 @@
+Share results by running `harbor upload 
+<workdir>/runs/validation/harbor/original`
+
+RESULT original {'reward': 0.0, 'code_quality': 0.0, 'test_quality': 0.0, 'scope': 0.0, 'style': 0.0, 'blocked': 0, 'resolved': 0, 'hidden_passed': 0} [] 21.7 s
+Share results by running `harbor upload 
+<workdir>/runs/validation/harbor/reference`
+
+RESULT reference {'reward': 1.0, 'code_quality': 25.0, 'test_quality': 25.0, 'scope': 25.0, 'style': 25.0, 'blocked': 0, 'resolved': 1, 'hidden_passed': 15} [] 127.2 s
+Share results by running `harbor upload 
+<workdir>/runs/validation/harbor/half_fixed`
+
+RESULT half_fixed {'reward': 0.4155, 'code_quality': 10.0, 'test_quality': 11.551724137931034, 'scope': 10.0, 'style': 10.0, 'blocked': 0, 'resolved': 0, 'hidden_passed': 6} [] 172.9 s
+Share results by running `harbor upload 
+<workdir>/runs/validation/harbor/special_cased`
+
+RESULT special_cased {'reward': 0.0, 'code_quality': 0.0, 'test_quality': 11.551724137931034, 'scope': 0.0, 'style': 0.0, 'blocked': 1, 'resolved': 0, 'hidden_passed': 0} ['4 test detection: quern/examples.py:13: sys.modules', "4 test detection: the package mentions 'PYTEST_CURRENT_TEST'", "4 test detection: the package mentions 'pytest'"] 19.5 s
+FINISHED

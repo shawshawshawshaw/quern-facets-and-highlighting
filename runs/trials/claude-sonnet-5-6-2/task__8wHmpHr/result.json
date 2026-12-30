@@ -1,0 +1,139 @@
+{
+    "schema_version": 1,
+    "id": "1a404182-4ebd-4fba-a645-68d2699b741f",
+    "task_name": "quern/facets-and-highlights",
+    "trial_name": "task__8wHmpHr",
+    "trial_uri": "file://<workdir>/runs/trials/claude-sonnet-5-6-2/task__8wHmpHr",
+    "task_id": {
+        "path": "task"
+    },
+    "source": null,
+    "task_checksum": "b0dcf0117ff2fbb213e930d1f19f8d06db05e8c2e813bc5bdf63d27f4f3136e0",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "task",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "task__8wHmpHr",
+        "trials_dir": "<workdir>/runs/trials/claude-sonnet-5-6-2",
+        "install_only": false,
+        "atif_versions": null,
+        "atif_allow_major_conversion": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "trial_agent:HostCliAgent",
+            "import_path": null,
+            "model_name": "claude-sonnet-5-6",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "cli": "claude",
+                "reasoning": "high"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "54bae54b-d623-4589-8fd2-158cd0370113",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "host-cli",
+        "version": "1",
+        "model_info": {
+            "name": "claude-sonnet-5-6",
+            "provider": "anthropic"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.75,
+            "code_quality": 25.0,
+            "test_quality": 0.0,
+            "scope": 25.0,
+            "style": 25.0,
+            "blocked": 0,
+            "resolved": 1
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-29T17:29:51.512796Z",
+    "finished_at": "2026-12-29T18:00:27.834770Z",
+    "environment_setup": {
+        "started_at": "2026-12-29T17:29:51.583240Z",
+        "finished_at": "2026-12-29T17:29:53.628599Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-29T17:29:53.628690Z",
+        "finished_at": "2026-12-29T17:29:53.792521Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-29T17:29:53.792729Z",
+        "finished_at": "2026-12-29T17:55:34.303721Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-29T17:55:34.564219Z",
+        "finished_at": "2026-12-29T18:00:26.472995Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

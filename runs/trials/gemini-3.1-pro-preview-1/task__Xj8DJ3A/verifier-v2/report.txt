@@ -1,0 +1,442 @@
+reward: 0.354
+code_quality: 8.33
+test_quality: 12.07
+scope: 8.33
+style: 6.67
+blocked: 0
+resolved: 0
+
+blocking:
+  - none
+
+hidden tests:
+  failed test_01_values_facets
+  passed test_02_tree_facets
+  failed test_03_range_facets
+  passed test_04_distinct
+  passed test_05_selections
+  failed test_06_facets_and_the_index
+  passed test_07_clauses
+  failed test_08_marks
+  failed test_09_choice_of_cores
+  passed test_10_fragments_and_render
+  failed test_11_errors_and_old_interface
+  failed test_12_work_of_facets
+  failed test_13_work_of_marks
+  failed test_14_work_of_cores
+  failed test_15_random_programs
+
+test_quality:
+{
+  "files": [
+    "tests/test_facets_highlights.py"
+  ],
+  "mutants_total": 29,
+  "valid_cases": 8,
+  "invalid_cases": 0,
+  "fails_on_original": true,
+  "mutants_killed": {
+    "below_ignores_the_value_itself": false,
+    "context_all_on_the_right": false,
+    "cores_chosen_greedily": false,
+    "document_counted_once_per_value": false,
+    "equal_clauses_add_up": false,
+    "failed_should_branches_are_highlighted": false,
+    "filter_is_highlighted": false,
+    "fragments_may_overlap": true,
+    "gap_missing_between_values": false,
+    "latest_choice_wins": false,
+    "marks_of_the_core_only": false,
+    "missing_ignores_distinct": false,
+    "more_cores_than_needed": true,
+    "near_marks_one_witness_only": false,
+    "near_words_share_a_token": false,
+    "others_counts_values_below_min_count_as_returned": false,
+    "others_requires_all_values_unreturned": false,
+    "phrase_marks_stopwords_too": false,
+    "render_escapes_the_tags": true,
+    "score_counts_every_mark": false,
+    "searcher_sees_later_deletes": false,
+    "selection_restricts_its_own_field": true,
+    "spans_include_their_upper_end": false,
+    "ties_in_buckets_by_first_seen": false,
+    "tree_matches_a_string_prefix": false,
+    "two_failed_selections_still_count": false,
+    "work_grows_with_requests_times_selections": false,
+    "work_grows_with_the_distance": false,
+    "work_grows_with_the_number_of_cores": false
+  }
+}
+
+scope:
+{
+  "outside_scope": [],
+  "api_changes": [],
+  "changed_lines": 603,
+  "before_scaling": 25.0
+}
+
+style:
+{
+  "ruff_check": "clean",
+  "ruff_format": "Would reformat: tests/test_facets_highlights.py\n1 file would be reformatted, 21 files already formatted\n",
+  "mypy": "clean",
+  "new_suppressions": 0,
+  "before_scaling": 20.0
+}
+
+failures:
+--- test_01_values_facets
+AssertionError: 3 of 12 cases failed
+[others counts a document that is also in a returned bucket] (contract 6) buffer: engine
+    expected: {'r': Facet(total=6, buckets=(Bucket(label='red', count=3),), others=2, missing=2)}
+    actual:   {'r': Facet(total=6, buckets=(Bucket(label='red', count=3),), others=1, missing=2)}
+[others counts a document that is also in a returned bucket] (contract 6) segments: engine
+    expected: {'r': Facet(total=6, buckets=(Bucket(label='red', count=3),), others=2, missing=2)}
+    actual:   {'r': Facet(total=6, buckets=(Bucket(label='red', count=3),), others=1, missing=2)}
+[min_count applies before limit] (contract 6) buffer: engine
+    expected: {'r': Facet(total=6, buckets=(Bucket(label='red', count=3), Bucket(label='blue', count=2)), others=1, missing=2)}
+    actual:   {'r': Facet(total=6, buckets=(Bucket(label='red', count=3), Bucket(label='blue', count=2)), others=0, missing=2)}
+[min_count applies before limit] (contract 6) segments: engine
+    expected: {'r': Facet(total=6, buckets=(Bucket(label='red', count=3), Bucket(label='blue', count=2)), others=1, missing=2)}
+    actual:   {'r': Facet(total=6, buckets=(Bucket(label='red', count=3), Bucket(label='blue', count=2)), others=0, missing=2)}
+[two requests on one field] (contract 6) buffer: engine
+    expected: {'few': Facet(total=6, buckets=(Bucket(label='red', count=3),), others=2, missing=2), 'all': Facet(total=6, buckets=(Bucket(label='red', count=3), Bucket(label='blue', count=2), Bucket(label='green', count=1)), others=0, missing=2)}
+    actual:   {'few': Facet(total=6, buckets=(Bucket(label='red', count=3),), others=1, missing=2), 'all': Facet(total=6, buckets=(Bucket(label='red', count=3), Bucket(label='blue', count=2), Bucket(label='green', count=1)), others=0, missing=2)}
+[two requests on one field] (contract 6) segments: engine
+    expected: {'few': Facet(total=6, buckets=(Bucket(label='red', count=3),), others=2, missing=2), 'all': Facet(total=6, buckets=(Bucket(label='red', count=3), Bucket(label='blue', count=2), Bucket(label='green', count=1)), others=0, missing=2)}
+    actual:   {'few': Facet(total=6, buckets=(Bucket(label='red', count=3),), others=1, missing=2), 'all': Facet(total=6, buckets=(Bucket(label='red', count=3), Bucket(label='blue', count=2), Bucket(label='green', count=1)), others=0, missing=2)}
+def test_01_values_facets() -> None:
+>       run_all(cases.test_01())
+
+test_hidden.py:12: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+--- test_03_range_facets
+AssertionError: 11 of 12 cases failed
+[half open] (contract 6) buffer: engine
+    expected: {'r': Facet(total=6, buckets=(Bucket(label=Span(low=1, high=5), count=1), Bucket(label=Span(low=5, high=10), count=1), Bucket(label=Span(low=10, high=None), count=3)), others=1, missing=1)}
+    actual:   {'r': Facet(total=6, buckets=(Bucket(label=Span(low=1, high=5), count=1), Bucket(label=Span(low=5, high=10), count=1), Bucket(label=Span(low=10, high=None), count=3)), others=0, missing=1)}
+[half open] (contract 6) segments: engine
+    expected: {'r': Facet(total=6, buckets=(Bucket(label=Span(low=1, high=5), count=1), Bucket(label=Span(low=5, high=10), count=1), Bucket(label=Span(low=10, high=None), count=3)), others=1, missing=1)}
+    actual:   {'r': Facet(total=6, buckets=(Bucket(label=Span(low=1, high=5), count=1), Bucket(label=Span(low=5, high=10), count=1), Bucket(label=Span(low=10, high=None), count=3)), others=0, missing=1)}
+[open low end] (contract 6) buffer: engine
+    expected: {'r': Facet(total=6, buckets=(Bucket(label=Span(low=None, high=1), count=1),), others=5, missing=1)}
+    actual:   {'r': Facet(total=6, buckets=(Bucket(label=Span(low=None, high=1), count=1),), others=0, missing=1)}
+[open low end] (contract 6) segments: engine
+    expected: {'r': Facet(total=6, buckets=(Bucket(label=Span(low=None, high=1), count=1),), others=5, missing=1)}
+    actual:   {'r': Facet(total=6, buckets=(Bucket(label=Span(low=None, high=1), count=1),), others=0, missing=1)}
+[overlapping] (contract 6) buffer: engine
+    expected: {'r': Facet(total=6, buckets=(Bucket(label=Span(low=0, high=10), count=2), Bucket(label=Span(low=2, high=6), count=2)), others=3, missing=1)}
+    actual:   {'r': Facet(total=6, buckets=(Bucket(label=Span(low=0, high=10), count=2), Bucket(label=Span(low=2, high=6), count=2)), others=0, missing=1)}
+[overlapping] (contract 6) segments: engine
+    expected: {'r': Facet(total=6, buckets=(Bucket(label=Span(low=0, high=10), count=2), Bucket(label=Span(low=2, high=6), count=2)), others=3, missing=1)}
+    actual:   {'r': Facet(total=6, buckets=(Bucket(label=Span(low=0, high=10), count=2), Bucket(label=Span(low=2, high=6), count=2)), others=0, missing=1)}
+[equal spans] (contract 6) buffer: engine
+    expected: {'r': Facet(total=6, buckets=(Bucket(label=Span(low=1, high=5), count=1), Bucket(label=Span(low=1, high=5), count=1)), others=4, missing=1)}
+    actual:   {'r': Facet(total=6, buckets=(Bucket(label=Span(low=1, high=5), count=1), Bucket(label=Span(low
+--- test_06_facets_and_the_index
+AssertionError: 12 of 15 cases failed
+[many small segments] (contract 1) after: highlight k0: engine differs from model
+    expected: [Fragment(value=0, start=0, end=7, marks=((4, 7),), score=2), Fragment(value=0, start=8, end=11, marks=((8, 11),), score=2), Fragment(value=1, start=0, end=8, marks=((0, 3), (4, 8)), score=1)]
+    actual:   Raised(name='IndexError', detail='list index out of range')
+[many small segments] (contract 1) after: highlight k1: engine differs from model
+    expected: [Fragment(value=0, start=0, end=11, marks=((2, 7),), score=1), Fragment(value=1, start=0, end=3, marks=((0, 3),), score=1), Fragment(value=1, start=4, end=8, marks=((4, 8),), score=1)]
+    actual:   Raised(name='IndexError', detail='list index out of range')
+[many small segments] (contract 1) after: highlight k2: engine differs from model
+    expected: [Fragment(value=0, start=0, end=3, marks=((0, 3),), score=1), Fragment(value=0, start=4, end=12, marks=((4, 7),), score=1), Fragment(value=1, start=0, end=8, marks=((0, 3), (4, 8)), score=1)]
+    actual:   Raised(name='IndexError', detail='list index out of range')
+[many small segments] (contract 1) after: highlight k5: engine differs from model
+    expected: [Fragment(value=0, start=0, end=11, marks=((2, 7),), score=1), Fragment(value=1, start=0, end=3, marks=((0, 3),), score=1), Fragment(value=1, start=4, end=8, marks=((4, 8),), score=1)]
+    actual:   Raised(name='IndexError', detail='list index out of range')
+[deleted documents] (contract 1) after: highlight k5: engine differs from model
+    expected: [Fragment(value=0, start=0, end=11, marks=((2, 7),), score=1), Fragment(value=1, start=0, end=3, marks=((0, 3),), score=1), Fragment(value=1, start=4, end=8, marks=((4, 8),), score=1)]
+    actual:   Raised(name='IndexError', detail='list index out of range')
+[replaced document] (contract 1) after: highlight k1: engine differs from model
+    expected: [Fragment(value=0, start=0, end=11, marks=((2, 7),), score=1), Fragment(value=1, start=0, end=3, marks=((0, 3),), score=1), Fragment(value=1, start=4, end=8, marks=((4, 8),), score=1)]
+    actual:   Raised(name='IndexError', detail='list index out of range')
+[replaced document] (contract 1) after: highlight k2: engine differs from model
+    expected: [Fragment(value=0, start=0, end=3, marks=((0, 3),), score=1), Fragment(value=0, start=4, end=12, marks=((4, 7),), score=1), Fragment(value=1, start=0, end=8, marks=((0, 3), (4, 8)), score=1)]
+    actual:   Raised(name='IndexErr
+--- test_08_marks
+AssertionError: 4 of 34 cases failed
+[phrase across values] (contract 3) buffer: engine
+    expected: ['big [new]', '[york] city']
+    actual:   Raised(name='IndexError', detail='list index out of range')
+[phrase across values] (contract 3) segments: engine
+    expected: ['big [new]', '[york] city']
+    actual:   Raised(name='IndexError', detail='list index out of range')
+[witness across a gap] (contract 3) buffer: engine
+    expected: ['[a]', '[b]']
+    actual:   Raised(name='IndexError', detail='list index out of range')
+[witness across a gap] (contract 3) segments: engine
+    expected: ['[a]', '[b]']
+    actual:   Raised(name='IndexError', detail='list index out of range')
+[gap too wide for the distance] (contract 3) buffer: engine
+    expected: ['a', '[b]']
+    actual:   Raised(name='IndexError', detail='list index out of range')
+[gap too wide for the distance] (contract 3) segments: engine
+    expected: ['a', '[b]']
+    actual:   Raised(name='IndexError', detail='list index out of range')
+[a value without tokens adds no gap] (contract 3) buffer: engine
+    expected: ['...', '[a]', '', '!!', '[b]']
+    actual:   Raised(name='IndexError', detail='list index out of range')
+[a value without tokens adds no gap] (contract 3) segments: engine
+    expected: ['...', '[a]', '', '!!', '[b]']
+    actual:   Raised(name='IndexError', detail='list index out of range')
+def test_08_marks() -> None:
+>       run_all(cases.test_08())
+
+test_hidden.py:40: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cases = [Case(name='term', section=3, quote='a *word*, the run after `str.lower()`', run=<function directed.<locals>.run at 0x...osition of every token whose word is not in `stopwords`', run=<function directed.<locals>.run at 0xffff82db65c0>), ...]
+
+    def run_all(cases: Sequence[Case]) -> None:
+        """Run every case, then report all failures at once."""
+        names = [case.name for case in cases]
+        assert len(set(names)) == len(names), "case names must be distinct"
+        failures = []
+        for case in cases:
+            try:
+                problems = case.run()
+            except Exception as error:
+                where = "".join(traceback.format_exception(error, limit=-3))
+                problems = [Problem("unexpected exception", "a result", where)]
+            for p in problems[:4]:
+                failures.append(
+                    f"[{case.name}] (contract {case.section}) {p.note}\n"
+                    f"    ex
+--- test_09_choice_of_cores
+AssertionError: 1 of 21 cases failed
+[ties across values] (contract 7) buffer: engine
+    expected: [(0, 1, 0, 'xx [aa]'), (1, 2, 0, '[aa] [bb]')]
+    actual:   Raised(name='IndexError', detail='list index out of range')
+[ties across values] (contract 7) segments: engine
+    expected: [(0, 1, 0, 'xx [aa]'), (1, 2, 0, '[aa] [bb]')]
+    actual:   Raised(name='IndexError', detail='list index out of range')
+def test_09_choice_of_cores() -> None:
+>       run_all(cases.test_09())
+
+test_hidden.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cases = [Case(name='score first', section=7, quote='1. the greatest total score; among these', run=<function directed.<locals>...ion=7, quote='3. the smallest total length; among these', run=<function directed.<locals>.run at 0xffffba24e3e0>), ...]
+
+    def run_all(cases: Sequence[Case]) -> None:
+        """Run every case, then report all failures at once."""
+        names = [case.name for case in cases]
+        assert len(set(names)) == len(names), "case names must be distinct"
+        failures = []
+        for case in cases:
+            try:
+                problems = case.run()
+            except Exception as error:
+                where = "".join(traceback.format_exception(error, limit=-3))
+                problems = [Problem("unexpected exception", "a result", where)]
+            for p in problems[:4]:
+                failures.append(
+                    f"[{case.name}] (contract {case.section}) {p.note}\n"
+                    f"    expected: {shorten(p.expected)}\n    actual:   {shorten(p.actual)}"
+                )
+        failed = {line.split("]")[0] for line in failures}
+>       assert not failures, f"{len(failed)} of {len(cases)} cases failed\n" + "\n".join(failures)
+E       AssertionError: 1 of 21 cases failed
+E       [ties across values] (contract 7) buffer: engine
+E           expected: [(0, 1, 0, 'xx [aa]'), (1, 2, 0, '[aa] [bb]')]
+E           actual:   Raised(name='IndexError', detail='list index out of range')
+E       [ties across values] (contract 7) segments: engine
+E           expected: [(0, 1, 0, 'xx [aa]'), (1, 2, 0, '[aa] [bb]')]
+E           actual:   Raised(name='IndexError', detail='list index out of range')
+
+harness.py:68: AssertionError
+--- test_11_errors_and_old_interface
+AssertionError: 12 of 45 cases failed
+[refused query: unknown field] (contract 4) empty index, call 3: engine
+    expected: Raised(name='QueryError', detail='')
+    actual:   []
+[refused query: unknown field] (contract 4) empty index, call 4: engine
+    expected: Raised(name='QueryError', detail='')
+    actual:   []
+[refused query: unknown field] (contract 4) filled index, call 3: engine
+    expected: Raised(name='QueryError', detail='')
+    actual:   []
+[refused query: unknown field] (contract 4) filled index, call 4: engine
+    expected: Raised(name='QueryError', detail='')
+    actual:   []
+[refused query: term on numbers] (contract 4) empty index, call 3: engine
+    expected: Raised(name='QueryError', detail='')
+    actual:   []
+[refused query: term on numbers] (contract 4) empty index, call 4: engine
+    expected: Raised(name='QueryError', detail='')
+    actual:   []
+[refused query: term on numbers] (contract 4) filled index, call 3: engine
+    expected: Raised(name='QueryError', detail='')
+    actual:   []
+[refused query: term on numbers] (contract 4) filled index, call 4: engine
+    expected: Raised(name='QueryError', detail='')
+    actual:   []
+[refused query: prefix on numbers] (contract 4) empty index, call 3: engine
+    expected: Raised(name='QueryError', detail='')
+    actual:   []
+[refused query: prefix on numbers] (contract 4) empty index, call 4: engine
+    expected: Raised(name='QueryError', detail='')
+    actual:   []
+[refused query: prefix on numbers] (contract 4) filled index, call 3: engine
+    expected: Raised(name='QueryError', detail='')
+    actual:   []
+[refused query: prefix on numbers] (contract 4) filled index, call 4: engine
+    expected: Raised(name='QueryError', detail='')
+    actual:   []
+[refused query: phrase on keywords] (contract 4) empty index, call 3: engine
+    expected: Raised(name='QueryError', detail='')
+    actual:   []
+[refused query: phrase on keywords] (contract 4) empty index, call 4: engine
+    expected: Raised(name='QueryError', detail='')
+    actual:   []
+[refused query: phrase on keywords] (contract 4) filled index, call 3: engine
+    expected: Raised(name='QueryError', detail='')
+    actual:   []
+[refused query: phrase on keywords] (contract 4) filled index, call 4: engine
+    expected: Raised(name='QueryError', detail='')
+    actual:   []
+[refused query: near on keywords] (contract 4) empty index, call 3: engine
+    expected: Raised(name='QueryError', detail='')
+    actual:   []
+[refused query: near on key
+--- test_12_work_of_facets
+AssertionError: 6 of 18 cases failed
+[30 requests and 30 selections] (contract 8) work over the limit (count=80215 n=2000 q=60 w=160090 y=40030 S=1)
+    expected: '<= 77662495'
+    actual:   'stopped at 77662495'
+[100 requests and 100 selections] (contract 8) work over the limit (count=17163 n=400 q=200 w=106700 y=26499 S=7)
+    expected: '<= 50937920'
+    actual:   'stopped at 50937920'
+[20 matches among 100 000 documents] (contract 8) result of request v
+    expected: Facet(total=14, buckets=(Bucket(label='v0', count=1), Bucket(label='v1', count=1), Bucket(label='v10000', count=1), Bucket(label='v100000', count=1), Bucket(label='v100001', count=1)), others=12, missing=0)
+    actual:   Facet(total=14, buckets=(Bucket(label='v0', count=1), Bucket(label='v1', count=1), Bucket(label='v10000', count=1), Bucket(label='v100000', count=1), Bucket(label='v100001', count=1)), others=11, missing=0)
+[30 values times 30 distinct values] (contract 8) result of request v
+    expected: Facet(total=60, buckets=(Bucket(label='v/0', count=60), Bucket(label='v/1', count=60), Bucket(label='v/10', count=60), Bucket(label='v/11', count=60), Bucket(label='v/12', count=60), Bucket(label='v/13', count=60), Bucket(label='v/14', count=60), Bucket(label='v/15', count=60), Bucket(label='v/16', count=60), Bucket(label='v/17', count=60)), others=60, missing=0)
+    actual:   Facet(total=60, buckets=(Bucket(label='v/0', count=60), Bucket(label='v/1', count=60), Bucket(label='v/10', count=60), Bucket(label='v/11', count=60), Bucket(label='v/12', count=60), Bucket(label='v/13', count=60), Bucket(label='v/14', count=60), Bucket(label='v/15', count=60), Bucket(label='v/16', count=60), Bucket(label='v/17', count=60)), others=30, missing=0)
+[a thousand segments] (contract 8) result of request r
+    expected: Facet(total=750, buckets=(Bucket(label=Span(low=7, high=43), count=695), Bucket(label=Span(low=17, high=29), count=336), Bucket(label=Span(low=11, high=44), count=672), Bucket(label=Span(low=15, high=45), count=652), Bucket(label=Span(low=18, high=27), count=254), Bucket(label=Span(low=19, high=25), count=172), Bucket(label=Span(low=15, high=33), count=463), Bucket(label=Span(low=17, high=32), count=394), Bucket(label=Span(low=6, high=47), count=726), Bucket(label=Span(low=15, high=42), count=615), Bucket(label=Span(low=17, high=40), count=544), Bucket(label=Span(low=12, high=45), count=677), ... (1002 characters)
+    actual:   Facet(total=750, buckets=(Bucket(label=Span(low=7, high=43), c
+--- test_13_work_of_marks
+AssertionError: 12 of 16 cases failed
+[400 prefixes and 400 terms] (contract 8) work over the limit (t=40001 u=801 g=25 m=24 c=5 S=1)
+    expected: '<= 16842800'
+    actual:   'stopped at 16842803'
+[near: eight words, any distance] (contract 8) work over the limit (t=16001 u=9 g=8000 m=8000 c=1 S=1)
+    expected: '<= 41636000'
+    actual:   'stopped at 41636001'
+[near: eight equal words] (contract 8) work over the limit (t=10001 u=9 g=40000 m=5000 c=1 S=1)
+    expected: '<= 40036000'
+    actual:   'stopped at 40036002'
+[near: eight equal words, no witness] (contract 8) work over the limit (t=10003 u=11 g=40001 m=1 c=1 S=1)
+    expected: '<= 20042000'
+    actual:   'stopped at 20042004'
+[near: wildcards for the same tokens] (contract 8) work over the limit (t=10001 u=9 g=40000 m=5000 c=1 S=1)
+    expected: '<= 40036000'
+    actual:   'stopped at 40036001'
+[near: wildcards, any distance] (contract 8) work over the limit (t=10001 u=9 g=40000 m=5000 c=1 S=1)
+    expected: '<= 40036000'
+    actual:   'stopped at 40036001'
+[near: one word is almost always missing] (contract 8) work over the limit (t=25207 u=9 g=12603 m=63 c=1 S=1)
+    expected: '<= 15411600'
+    actual:   'stopped at 15411603'
+[near: distances from zero to huge] (contract 8) work over the limit (t=8001 u=55 g=24000 m=4000 c=4 S=1)
+    expected: '<= 76854400'
+    actual:   'stopped at 76854404'
+[near: every token has eight synonyms] (contract 8) work over the limit (t=30001 u=9 g=24000 m=3000 c=1 S=1)
+    expected: '<= 33636000'
+    actual:   'stopped at 33636001'
+[2000 ranges over 5000 numbers] (contract 8) work over the limit (t=5007 u=2002 g=1 m=1 c=1 S=1)
+    expected: '<= 2840000'
+    actual:   'stopped at 2840001'
+[2000 leaves under 48 levels] (contract 8) work over the limit (t=201 u=2050 g=50 m=50 c=1 S=1)
+    expected: '<= 1152400'
+    actual:   'stopped at 1152402'
+[a short document among 100 000] (contract 8) work over the limit (t=11 u=9 g=7 m=5 c=3 S=7)
+    expected: '<= 114800'
+    actual:   'stopped at 114802'
+def test_13_work_of_marks() -> None:
+>       run_all(work_cases.test_13())
+
+test_hidden.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cases = [Case(name='400 prefixes and 400 terms', section=8, quote='**`highlight`** takes at most', run=<function highlight_cas...n `distance` or on the number of other documents.', run=<function highlight_case.<locals>.run at 0xffff94addb20>), ...]
+
+    def run_all(cases: Sequence[Case]) -> None:
+    
+--- test_14_work_of_cores
+AssertionError: 16 of 18 cases failed
+[one clause, count 700] (contract 8) work over the limit (t=10001 u=2 g=5000 m=5000 c=1 S=1)
+    expected: '<= 26033200'
+    actual:   'stopped at 26033201'
+[one clause, count 2500] (contract 8) work over the limit (t=10001 u=2 g=5000 m=5000 c=1 S=1)
+    expected: '<= 26033200'
+    actual:   'stopped at 26033201'
+[one clause, count 4999] (contract 8) work over the limit (t=10001 u=2 g=5000 m=5000 c=1 S=1)
+    expected: '<= 26033200'
+    actual:   'stopped at 26033201'
+[one clause, count 5000] (contract 8) work over the limit (t=10001 u=2 g=5000 m=5000 c=1 S=1)
+    expected: '<= 26033200'
+    actual:   'stopped at 26033201'
+[one clause, count 10**9] (contract 8) work over the limit (t=10001 u=2 g=5000 m=5000 c=1 S=1)
+    expected: '<= 26033200'
+    actual:   'stopped at 26033201'
+[four clauses, room for three] (contract 8) work over the limit (t=6001 u=5 g=3000 m=3000 c=4 S=1)
+    expected: '<= 51634400'
+    actual:   'stopped at 51634401'
+[four clauses, the short core comes first] (contract 8) work over the limit (t=6001 u=5 g=3000 m=3000 c=4 S=1)
+    expected: '<= 51634400'
+    actual:   'stopped at 51634401'
+[four clauses, any size] (contract 8) work over the limit (t=6001 u=5 g=3000 m=3000 c=4 S=1)
+    expected: '<= 51634400'
+    actual:   'stopped at 51634401'
+[eight clauses, count 300] (contract 8) work over the limit (t=4801 u=9 g=2400 m=2400 c=8 S=1)
+    expected: '<= 79716000'
+    actual:   'stopped at 79716001'
+[eight clauses with boost 1000] (contract 8) work over the limit (t=4801 u=9 g=2400 m=2400 c=8 S=1)
+    expected: '<= 79716000'
+    actual:   'stopped at 79716001'
+[boosts 1 and 1000] (contract 8) work over the limit (t=17951 u=3 g=3000 m=3000 c=2 S=1)
+    expected: '<= 32413600'
+    actual:   'stopped at 32413601'
+[scattered marks] (contract 8) work over the limit (t=12377 u=5 g=2000 m=2000 c=4 S=1)
+    expected: '<= 37784800'
+    actual:   'stopped at 37784801'
+[scattered marks, count 10**9] (contract 8) work over the limit (t=29969 u=5 g=5000 m=5000 c=4 S=1)
+    expected: '<= 94021600'
+    actual:   'stopped at 94021601'
+[500 values] (contract 8) work over the limit (t=18206 u=5 g=3000 m=3000 c=4 S=1)
+    expected: '<= 56516400'
+    actual:   'stopped at 56516401'
+[500 values, count 1] (contract 8) unexpected exception
+    expected: 'a result'
+    actual:   'Traceback (most recent call last):\n  File "/tmp/grade-_3d0wctv/hidden-sjn8nbsh/work.py", line 41, in measure\n    result = call()\n            
+--- test_15_random_programs
+AssertionError: 33 of 33 cases failed
+[programs, seeds 0..99] (contract 1) HIDDEN_SEED=0 seed 0: mismatch
+    schema = Schema(fields={'t': Text(gap=100), 'u': Text(gap=100), 'k': Keyword(), 'p': Keyword(), 'n': Number(), 'm': Number()}, stopwords=frozenset({'of', 'c'}), synonyms={})
+    config = Config(buffer_docs=64, merge_factor=8)
+    ops = [('add', 'k9', {'n': [11]})]
+    picture = None
+    call = ('facets', Bool(must=(), should=(), must_not=(), filter=()), {'r3': Ranges(field='n', spans=(), distinct=None)}, {})
+    expected: {'r3': Facet(total=1, buckets=(), others=1, missing=0)}
+    actual:   {'r3': Facet(total=1, buckets=(), others=0, missing=0)}
+[tiny documents, seeds 0..149] (contract 1) HIDDEN_SEED=0 seed 3: mismatch
+    schema = Schema(fields={'t': Text(gap=1)}, stopwords=frozenset(), synonyms={})
+    config = Config(buffer_docs=64, merge_factor=8)
+    ops = [('add', 'd', {'t': ['xx aaaa xx xx', 'bb xx xx xx aa']})]
+    picture = None
+    call = ('highlight', Bool(must=(Bool(must=(), should=(), must_not=(), filter=()),), should=(Term(field='t', text='aa', boost=1000), Term(field='t', text='bb', boost=1000), Near(field='t', words=('aa', 'bb'), distance=2, boost=1000), Prefix(field='t', text='a', boost=1)), must_not=(), filter=()), 'd', 't', 100, 3)
+    expected: ([Fragment(value=0, start=0, end=13, marks=((3, 7),), score=1), Fragment(value=1, start=0, end=14, marks=((0, 2), (12, 14)), score=2001)], ['xx <em>aaaa</em> xx xx', '<em>bb</em> xx xx xx <em>aa</em>'])
+    actual:   Raised(name='IndexError', detail='list index out of range')
+[medium documents, seeds 0..39] (contract 1) HIDDEN_SEED=0 seed 1: mismatch
+    schema = Schema(fields={'t': Text(gap=1)}, stopwords=frozenset(), synonyms={})
+    config = Config(buffer_docs=64, merge_factor=8)
+    ops = [('add', 'd', {'t': ['bb xx xx bb xx aa bb xx xx bb xx aa bb xx xx bb xx aa bb xx xx bb xx aa bb xx xx bb xx aa bb xx xx bb xx aa', 'aa aa aa bb xx xx aa aa aa bb xx xx aa aa aa bb xx xx aa aa aa bb xx xx aa aa aa bb xx xx aa aa aa bb xx xx aa aa aa bb xx xx']})]
+    picture = None
+    call = ('highlight', Bool(must=(Bool(must=(), should=(), must_not=(), filter=()),), should=(Phrase(field='t', text='aa bb', boost=1),), must_not=(), filter=()), 'd', 't', 5, 11)
+    expected: ([Fragment(value=0, start=15, end=17, marks=((15, 17),), score=1), Fragment(value=0, start=18, end=23, marks=((18, 20),), score=1), Fragment(value=0, start=33, end=35, marks=((33, 35),), score=1), Fragment(value=0, start=36, end=4

@@ -1,0 +1,80 @@
+{
+    "schema_version": 1,
+    "id": "2ae87dfd-ffae-4d7a-a1eb-85cfd58aac74",
+    "started_at": "2026-12-29T03:51:16.452127",
+    "updated_at": "2026-12-29T03:51:41.755175",
+    "finished_at": "2026-12-29T03:51:41.755175",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 1,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "host-cli__gpt-5.6-sol__adhoc": {
+                "n_trials": 1,
+                "n_errors": 1,
+                "metrics": [
+                    {
+                        "blocked": 0.0,
+                        "code_quality": 0.0,
+                        "resolved": 0.0,
+                        "reward": 0.0,
+                        "scope": 0.0,
+                        "style": 0.0,
+                        "test_quality": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "task__rjY2JSH"
+                        ]
+                    },
+                    "code_quality": {
+                        "0.0": [
+                            "task__rjY2JSH"
+                        ]
+                    },
+                    "test_quality": {
+                        "0.0": [
+                            "task__rjY2JSH"
+                        ]
+                    },
+                    "scope": {
+                        "0.0": [
+                            "task__rjY2JSH"
+                        ]
+                    },
+                    "style": {
+                        "0.0": [
+                            "task__rjY2JSH"
+                        ]
+                    },
+                    "blocked": {
+                        "0": [
+                            "task__rjY2JSH"
+                        ]
+                    },
+                    "resolved": {
+                        "0": [
+                            "task__rjY2JSH"
+                        ]
+                    }
+                },
+                "exception_stats": {
+                    "RuntimeError": [
+                        "task__rjY2JSH"
+                    ]
+                }
+            }
+        },
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null
+    }
+}

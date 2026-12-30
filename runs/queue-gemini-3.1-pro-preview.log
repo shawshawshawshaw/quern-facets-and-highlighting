@@ -1,0 +1,11 @@
+12-29 00:42 gemini-3.1-pro-preview valid 0
+12-29 00:42 endpoint answers
+gemini-3.1-pro-preview-1 valid {'reward': 0.354, 'code_quality': 8.33, 'test_quality': 12.07, 'scope': 8.33, 'style': 6.67, 'blocked': 0, 'resolved': 0}
+not started: none
+12-29 01:26 gemini-3.1-pro-preview valid 1
+12-29 01:45 endpoint answers
+gemini-3.1-pro-preview-2 error {'reward': 0.0, 'code_quality': 0.0, 'test_quality': 0.0, 'scope': 0.0, 'style': 0.0, 'blocked': 0, 'resolved': 0}
+not started: none
+12-29 01:46 interrupted: runs/aborted/v2-gemini-3.1-pro-preview-2-290146
+12-29 02:01 gemini-3.1-pro-preview valid 1
+12-29 03:54 gemini-3.1-pro-preview valid 1

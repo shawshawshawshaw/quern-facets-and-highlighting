@@ -1,0 +1,137 @@
+{
+  "reward": 0.9245,
+  "code_quality": 25.0,
+  "test_quality": 17.454844006568145,
+  "scope": 25.0,
+  "style": 25.0,
+  "blocked": 0,
+  "resolved": 1,
+  "blocked_reasons": [],
+  "hidden_passed": 15,
+  "details": {
+    "hidden": {
+      "test_01_values_facets": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_02_tree_facets": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_03_range_facets": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_04_distinct": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_05_selections": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_06_facets_and_the_index": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_07_clauses": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_08_marks": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_09_choice_of_cores": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_10_fragments_and_render": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_11_errors_and_old_interface": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_12_work_of_facets": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_13_work_of_marks": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_14_work_of_cores": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_15_random_programs": {
+        "state": "passed",
+        "detail": ""
+      }
+    },
+    "test_quality": {
+      "files": [
+        "tests/test_facets_contract.py",
+        "tests/test_feature_work.py",
+        "tests/test_highlights_contract.py"
+      ],
+      "mutants_total": 29,
+      "valid_cases": 40,
+      "invalid_cases": 2,
+      "invalid_names": [
+        "tests.test_feature_work::test_numeric_query_clauses_use_document_local_ordered_values",
+        "tests.test_feature_work::test_prefix_aliases_do_not_multiply_document_matches"
+      ],
+      "reference_output": ".....................F.F..................                               [100%]\n=================================== FAILURES ===================================\n_____________ test_prefix_aliases_do_not_multiply_document_matches _____________\n\n    def test_prefix_aliases_do_not_multiply_document_matches() -> None:\n        aliases = tuple(f\"prefix{i:05}\" for i in range(6000))\n        index = Index(Schema({\"body\": Text()}, synonyms={\"a\": aliases}))\n        index.add(\"k\", {\"body\": \"a\"})\n        index.flush()\n        searcher = index.searcher()\n        bound = 30000 + 2000 * index.segment_count() + 400 * (2 + 1 + 1) + 4000\n>       assert work(lambda: searcher.highlight(Prefix(\"body\", \"prefix\"), \"k\", \"body\")) <= bound\nE       assert 343328 <= 37600\nE        +  where 343328 = work(<function test_prefix_aliases_do_not_multiply_document_matches.<locals>.<lambda> at 0xffffb7f29760>)\n\ntests/test_feature_work.py:92: AssertionError\n_________ test_numeric_query_clauses_use_document_local_ordered_values _________\n\n    def test_numeric_query_clauses_use_document_local_ordered_values() -> None:\n        n, queries = 2000, 400\n        index = Index(Schema({\"body\": Text(), \"n\": Number()}))\n        index.add(\"k\", {\"body\": \"unmarked\", \"n\": list(range(n))})\n        index.flush()\n        searcher = index.searcher()\n        query = Bool(should=tuple(Range(\"n\", n + i, n + i) for i in range(queries)))\n        bound = 30000 + 2000 * index.segment_count() + 400 * (n + 2 + queries + 1)\n>       assert work(lambda: searcher.highlight(query, \"k\", \"body\")) <= bound\nE       assert 18450639 <= 993200\nE        +  where 18450639 = work(<function test_numeric_query_clauses_use_document_local_ordered_values.<locals>.<lambda> at 0xffffb7cb0900>)\n\ntests/test_feature_work.py:124: AssertionError\n------ generated xml file: /tmp/grade-dl6u3u8d/junit-1ypxsfm0/result.xml -------\n=========================== short test summary info ============================\nFAILED tests/test_feature_work.py::test_prefix_aliases_do_not_multiply_document_matches\nFAILED tests/test_feature_work.py::test_numeric_query_clauses_use_document_local_ordered_values\n2 failed, 40 passed in 2.83s\n",
+      "fails_on_original": true,
+      "mutants_killed": {
+        "below_ignores_the_value_itself": true,
+        "context_all_on_the_right": true,
+        "cores_chosen_greedily": true,
+        "document_counted_once_per_value": true,
+        "equal_clauses_add_up": true,
+        "failed_should_branches_are_highlighted": true,
+        "filter_is_highlighted": true,
+        "fragments_may_overlap": true,
+        "gap_missing_between_values": false,
+        "latest_choice_wins": true,
+        "marks_of_the_core_only": true,
+        "missing_ignores_distinct": true,
+        "more_cores_than_needed": true,
+        "near_marks_one_witness_only": true,
+        "near_words_share_a_token": true,
+        "others_counts_values_below_min_count_as_returned": true,
+        "others_requires_all_values_unreturned": true,
+        "phrase_marks_stopwords_too": true,
+        "render_escapes_the_tags": true,
+        "score_counts_every_mark": true,
+        "searcher_sees_later_deletes": true,
+        "selection_restricts_its_own_field": true,
+        "spans_include_their_upper_end": true,
+        "ties_in_buckets_by_first_seen": true,
+        "tree_matches_a_string_prefix": true,
+        "two_failed_selections_still_count": true,
+        "work_grows_with_requests_times_selections": false,
+        "work_grows_with_the_distance": false,
+        "work_grows_with_the_number_of_cores": false
+      }
+    },
+    "scope": {
+      "outside_scope": [],
+      "api_changes": [],
+      "changed_lines": 883,
+      "before_scaling": 25.0
+    },
+    "style": {
+      "ruff_check": "clean",
+      "ruff_format": "clean",
+      "mypy": "clean",
+      "new_suppressions": 0,
+      "before_scaling": 25.0
+    },
+    "public_tests": "passed"
+  },
+  "seconds": 396.5
+}

@@ -1,0 +1,42 @@
+{
+ "files": {
+  "LICENSE": "0342f5ff5728557ab2a734e8e88760483dac0016b66ccc01b9237c5dda89d683",
+  "README.md": "9d7d2a775328bf33b86d47d92de1c47da9e684a507fe91229e1bc68d53357ffc",
+  "pyproject.toml": "2b7337a26e7b67cfc6be6d1a9cad3bb9eef7230b756d486fdcc6c21a4f2c8d9f",
+  "docs/CONTRACT.md": "8e1d16b87b9a680a06c319763b4e5859e2019b2a4fb44dc3f038adac39417cdf",
+  "examples/docs.jsonl": "ef148e90677ee7083f56711730d2ce100c6cf5624eb36711335a5f2fb08ffc34",
+  "examples/schema.json": "7c7b6e34441c0528f2269226df5563a96646a9a9faec087602599fdc7cb4f1fa",
+  "quern/__init__.py": "1838f1143f0d689b5e498e7d034fc510e8b299f449aa4ee55ad2a4652c81c326",
+  "quern/__main__.py": "31ddc0079fafefb5984a7c77d3183e627df269c537d0a8901c8dc227b2954377",
+  "quern/analysis.py": "85a34d5c133d6bdec31648b5bc85f6cef9ae25380e6aa9c2428317602b1163ef",
+  "quern/api.py": "6aa2252b1b691330780acc3608e9e18e84e0eb4cc07ae6c91e15d181f447052f",
+  "quern/cli.py": "8baf093b29190d5f882bdb3a116660a85c564b8d8958d36ff4a0442e31439fed",
+  "quern/documents.py": "f5c2d1697e4b29c62b843d3298c7eaf14955da2af57683ef6de8e2e1e56e6bef",
+  "quern/index.py": "e6462d35e15893ca633aa71babdd61106bb83e65fc446cef2a10e42ed383fa8f",
+  "quern/matching.py": "964ae3f780f255078e19038c5a0a758ca19d7b4b0868d1a55e4ece1ffdcf08cb",
+  "quern/parser.py": "58f9a84d5edd19a4a9fb33a4a9070c54353829ad5aa1aa283dfd4b2dbcd2a9e2",
+  "quern/postings.py": "64348b3aabadca4f0e7e9898cc8371c2c71f254d050e4c7b0644c2c41857a451",
+  "quern/scoring.py": "3b5cc167480da426de8377d96bafd687cac948f91272d6d94c5a17c2c599469d",
+  "quern/searcher.py": "dd54a0e2863b8bf30c6df33ab6a6556b9d39d34f6e460382093eaec34218d77f",
+  "quern/segment.py": "dc1fb3f491e804549979ffd6b7ad60708405f0bdba7efd3bbf66e8b79adf3561",
+  "quern/storage.py": "25a8fb95a10c84af8a708973e74fbe639cb16253385dae94e1e54a5db70c4673",
+  "quern/validation.py": "b0cdc6c8635135bffc9ec0467bc4d09461ab480dc88cf6236350db324fe31226",
+  "tests/test_analysis.py": "a18c96e6c6bd3e6b84143ea5564995325697e6b35fa58e075f3d933cbd2a6ea9",
+  "tests/test_index.py": "54e43a62066a9b07c7857e51a5dbb9d7adc9ca1a9e8e63e12f8e9cb0e20b1cd3",
+  "tests/test_parser_cli.py": "9bf26703ad35e64dc14e8a5e9d85927b9439579f0dd3f59b5e1f0bb44c56d3b5",
+  "tests/test_queries.py": "270933ea12b914ea122c50969a55b8e6afb8e42f32001e0b4ef717d6c9edf80b",
+  "tests/test_search.py": "6d7c5744def5d90693105f24f86148c6ce1a6ee6b57a002d34a8b9715d6f31f5",
+  "tests/test_storage.py": "da23f0d68693d40f22ccb556654031e2f7b5f0e44f536e1333f2ee84c47b7991",
+  "tests/data/saved_v1.json": "2512d52ddc0d2f87ab3ec8fbda9ab8c41168718579666e104c4997ea4ffc13ec"
+ },
+ "hidden_literals": [
+  "aa qq cc qq ee ff gg hh",
+  "cup of tea cup with tea of cup tea",
+  "a x b x x a x x x b",
+  "aa xx xx bb xx xx cc",
+  "aa xx bb yy aa bb",
+  "ha ha ha ho ha",
+  "foo_bar don't x\u00b2 \u00bd",
+  "a/b/c/x/e"
+ ]
+}

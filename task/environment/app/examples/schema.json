@@ -1,0 +1,16 @@
+{
+  "fields": {
+    "body": {"type": "text", "gap": 100},
+    "title": {"type": "text"},
+    "brand": {"type": "keyword"},
+    "category": {"type": "keyword"},
+    "price": {"type": "number"},
+    "sku_group": {"type": "keyword"}
+  },
+  "stopwords": ["a", "an", "and", "in", "is", "it", "of", "on", "the", "to"],
+  "synonyms": {
+    "tent": ["shelter"],
+    "torch": ["flashlight"],
+    "rucksack": ["backpack"]
+  }
+}

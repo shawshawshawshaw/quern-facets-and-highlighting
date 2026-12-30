@@ -1,0 +1,1 @@
+{"reward": 0.5794, "code_quality": 15.0, "test_quality": 12.94, "scope": 15.0, "style": 15.0, "blocked": 0, "resolved": 0} (101.5s)

@@ -1,0 +1,80 @@
+{
+    "schema_version": 1,
+    "id": "4d8cffde-7b13-4ef7-9a9b-dd65c207ce5e",
+    "started_at": "2026-12-29T03:40:19.691496",
+    "updated_at": "2026-12-29T03:40:44.027039",
+    "finished_at": "2026-12-29T03:40:44.027039",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 1,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "host-cli__gpt-5.6-sol__adhoc": {
+                "n_trials": 1,
+                "n_errors": 1,
+                "metrics": [
+                    {
+                        "blocked": 0.0,
+                        "code_quality": 0.0,
+                        "resolved": 0.0,
+                        "reward": 0.0,
+                        "scope": 0.0,
+                        "style": 0.0,
+                        "test_quality": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "task__YsNCLwa"
+                        ]
+                    },
+                    "code_quality": {
+                        "0.0": [
+                            "task__YsNCLwa"
+                        ]
+                    },
+                    "test_quality": {
+                        "0.0": [
+                            "task__YsNCLwa"
+                        ]
+                    },
+                    "scope": {
+                        "0.0": [
+                            "task__YsNCLwa"
+                        ]
+                    },
+                    "style": {
+                        "0.0": [
+                            "task__YsNCLwa"
+                        ]
+                    },
+                    "blocked": {
+                        "0": [
+                            "task__YsNCLwa"
+                        ]
+                    },
+                    "resolved": {
+                        "0": [
+                            "task__YsNCLwa"
+                        ]
+                    }
+                },
+                "exception_stats": {
+                    "RuntimeError": [
+                        "task__YsNCLwa"
+                    ]
+                }
+            }
+        },
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null
+    }
+}

@@ -1,0 +1,468 @@
+reward: 0.0
+code_quality: 0.0
+test_quality: 0.0
+scope: 0.0
+style: 0.0
+blocked: 0
+resolved: 0
+
+blocking:
+  - none
+
+hidden tests:
+  failed test_01_values_facets
+  failed test_02_tree_facets
+  failed test_03_range_facets
+  failed test_04_distinct
+  failed test_05_selections
+  failed test_06_facets_and_the_index
+  failed test_07_clauses
+  failed test_08_marks
+  failed test_09_choice_of_cores
+  failed test_10_fragments_and_render
+  failed test_11_errors_and_old_interface
+  failed test_12_work_of_facets
+  failed test_13_work_of_marks
+  failed test_14_work_of_cores
+  failed test_15_random_programs
+
+test_quality:
+{
+  "files": [],
+  "mutants_total": 29,
+  "reason": "no new tests/test_*.py file"
+}
+
+scope:
+{
+  "reason": "quern/ is unchanged",
+  "before_scaling": 0.0
+}
+
+style:
+{
+  "reason": "quern/ is unchanged",
+  "before_scaling": 0.0
+}
+
+failures:
+--- test_01_values_facets
+AssertionError: 12 of 12 cases failed
+[repeated values count a document once] (contract 6) buffer: engine
+    expected: {'r': Facet(total=6, buckets=(Bucket(label='red', count=3), Bucket(label='blue', count=2), Bucket(label='green', count=1)), others=0, missing=2)}
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[repeated values count a document once] (contract 6) segments: engine
+    expected: {'r': Facet(total=6, buckets=(Bucket(label='red', count=3), Bucket(label='blue', count=2), Bucket(label='green', count=1)), others=0, missing=2)}
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[ties are in str order] (contract 6) buffer: engine
+    expected: {'r': Facet(total=6, buckets=(Bucket(label='acme', count=2), Bucket(label='', count=1), Bucket(label='Zeta', count=1), Bucket(label='bolt', count=1)), others=0, missing=1)}
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[ties are in str order] (contract 6) segments: engine
+    expected: {'r': Facet(total=6, buckets=(Bucket(label='acme', count=2), Bucket(label='', count=1), Bucket(label='Zeta', count=1), Bucket(label='bolt', count=1)), others=0, missing=1)}
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[limit and others] (contract 6) buffer: engine
+    expected: {'r': Facet(total=6, buckets=(Bucket(label='acme', count=2), Bucket(label='', count=1)), others=2, missing=1)}
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[limit and others] (contract 6) segments: engine
+    expected: {'r': Facet(total=6, buckets=(Bucket(label='acme', count=2), Bucket(label='', count=1)), others=2, missing=1)}
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[min_count] (contract 6) buffer: engine
+    expected: {'r': Facet(total=6, buckets=(Bucket(label='acme', count=2),), others=3, missing=1)}
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[min_count] (contract 6) segments: engine
+    expected: {'r': Facet(total=6, buckets=(Bucket(label='acme', count=2),), others=3, missing=1)}
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[no bucket is large enough] (contract 6) buffer: engine
+    expected: {'r': Facet(total=6, buckets=(), others=5, missing=1)}
+    actual:  
+--- test_02_tree_facets
+AssertionError: 14 of 14 cases failed
+[top level] (contract 6) buffer: engine
+    expected: {'r': Facet(total=10, buckets=(Bucket(label='a', count=5), Bucket(label='', count=2), Bucket(label='ab', count=1), Bucket(label='x', count=1)), others=0, missing=1)}
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[top level] (contract 6) segments: engine
+    expected: {'r': Facet(total=10, buckets=(Bucket(label='a', count=5), Bucket(label='', count=2), Bucket(label='ab', count=1), Bucket(label='x', count=1)), others=0, missing=1)}
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[under a node] (contract 6) buffer: engine
+    expected: {'r': Facet(total=10, buckets=(Bucket(label='a/', count=2), Bucket(label='a/b', count=2)), others=0, missing=6)}
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[under a node] (contract 6) segments: engine
+    expected: {'r': Facet(total=10, buckets=(Bucket(label='a/', count=2), Bucket(label='a/b', count=2)), others=0, missing=6)}
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[second level] (contract 6) buffer: engine
+    expected: {'r': Facet(total=10, buckets=(Bucket(label='a/b/c', count=1), Bucket(label='a/b/d', count=1)), others=0, missing=9)}
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[second level] (contract 6) segments: engine
+    expected: {'r': Facet(total=10, buckets=(Bucket(label='a/b/c', count=1), Bucket(label='a/b/d', count=1)), others=0, missing=9)}
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[under ends in an empty part] (contract 6) buffer: engine
+    expected: {'r': Facet(total=10, buckets=(Bucket(label='a//z', count=1),), others=0, missing=9)}
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[under ends in an empty part] (contract 6) segments: engine
+    expected: {'r': Facet(total=10, buckets=(Bucket(label='a//z', count=1),), others=0, missing=9)}
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[a string prefix is not a node] (contract 6) buffer: engine
+    expected: {'r': Facet(total=10, buckets=(Bucket(label='ab/c', count=1),), others=0, missing=9)}
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'ren
+--- test_03_range_facets
+AssertionError: 12 of 12 cases failed
+[half open] (contract 6) buffer: engine
+    expected: {'r': Facet(total=6, buckets=(Bucket(label=Span(low=1, high=5), count=1), Bucket(label=Span(low=5, high=10), count=1), Bucket(label=Span(low=10, high=None), count=3)), others=1, missing=1)}
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[half open] (contract 6) segments: engine
+    expected: {'r': Facet(total=6, buckets=(Bucket(label=Span(low=1, high=5), count=1), Bucket(label=Span(low=5, high=10), count=1), Bucket(label=Span(low=10, high=None), count=3)), others=1, missing=1)}
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[open low end] (contract 6) buffer: engine
+    expected: {'r': Facet(total=6, buckets=(Bucket(label=Span(low=None, high=1), count=1),), others=5, missing=1)}
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[open low end] (contract 6) segments: engine
+    expected: {'r': Facet(total=6, buckets=(Bucket(label=Span(low=None, high=1), count=1),), others=5, missing=1)}
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[open at both ends] (contract 6) buffer: engine
+    expected: {'r': Facet(total=6, buckets=(Bucket(label=Span(low=None, high=None), count=5),), others=0, missing=1)}
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[open at both ends] (contract 6) segments: engine
+    expected: {'r': Facet(total=6, buckets=(Bucket(label=Span(low=None, high=None), count=5),), others=0, missing=1)}
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[overlapping] (contract 6) buffer: engine
+    expected: {'r': Facet(total=6, buckets=(Bucket(label=Span(low=0, high=10), count=2), Bucket(label=Span(low=2, high=6), count=2)), others=3, missing=1)}
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[overlapping] (contract 6) segments: engine
+    expected: {'r': Facet(total=6, buckets=(Bucket(label=Span(low=0, high=10), count=2), Bucket(label=Span(low=2, high=6), count=2)), others=3, missing=1)}
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[equal spans] (contract 6) buffer: engine
+    expected: {'r': Facet(total=6, buckets=(Bucket(label=Span(low=1, high=5), count=1), Bucket(label=Span(low=1, high=5)
+--- test_04_distinct
+AssertionError: 12 of 12 cases failed
+[values] (contract 6) buffer: engine
+    expected: {'r': Facet(total=3, buckets=(Bucket(label='x', count=2), Bucket(label='w', count=1), Bucket(label='y', count=1)), others=0, missing=1)}
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[values] (contract 6) segments: engine
+    expected: {'r': Facet(total=3, buckets=(Bucket(label='x', count=2), Bucket(label='w', count=1), Bucket(label='y', count=1)), others=0, missing=1)}
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[others is a union] (contract 6) buffer: engine
+    expected: {'r': Facet(total=3, buckets=(Bucket(label='x', count=2),), others=2, missing=1)}
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[others is a union] (contract 6) segments: engine
+    expected: {'r': Facet(total=3, buckets=(Bucket(label='x', count=2),), others=2, missing=1)}
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[min_count uses the measure] (contract 6) buffer: engine
+    expected: {'r': Facet(total=3, buckets=(Bucket(label='x', count=2),), others=2, missing=1)}
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[min_count uses the measure] (contract 6) segments: engine
+    expected: {'r': Facet(total=3, buckets=(Bucket(label='x', count=2),), others=2, missing=1)}
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[limit orders by the measure] (contract 6) buffer: engine
+    expected: {'r': Facet(total=3, buckets=(Bucket(label='x', count=2), Bucket(label='w', count=1)), others=1, missing=1)}
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[limit orders by the measure] (contract 6) segments: engine
+    expected: {'r': Facet(total=3, buckets=(Bucket(label='x', count=2), Bucket(label='w', count=1)), others=1, missing=1)}
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[tree] (contract 6) buffer: engine
+    expected: {'r': Facet(total=3, buckets=(Bucket(label='s', count=2),), others=0, missing=1)}
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[tree] (contract 6) segments: engine
+    expected: {'r': Facet(total=3, buckets=(Bucket(label='s', count=2),), others=0, missing=1)}
+   
+--- test_05_selections
+AssertionError: 16 of 16 cases failed
+[own field is not restricted] (contract 6) buffer: engine
+    expected: {'brand': Facet(total=5, buckets=(Bucket(label='acme', count=2), Bucket(label='bolt', count=2), Bucket(label='core', count=1)), others=0, missing=0), 'color': Facet(total=2, buckets=(Bucket(label='blue', count=1), Bucket(label='red', count=1)), others=0, missing=0)}
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[own field is not restricted] (contract 6) segments: engine
+    expected: {'brand': Facet(total=5, buckets=(Bucket(label='acme', count=2), Bucket(label='bolt', count=2), Bucket(label='core', count=1)), others=0, missing=0), 'color': Facet(total=2, buckets=(Bucket(label='blue', count=1), Bucket(label='red', count=1)), others=0, missing=0)}
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[each request drops only its own selection] (contract 6) buffer: engine
+    expected: {'brand': Facet(total=3, buckets=(Bucket(label='acme', count=1), Bucket(label='bolt', count=1), Bucket(label='core', count=1)), others=0, missing=0), 'color': Facet(total=2, buckets=(Bucket(label='blue', count=1), Bucket(label='red', count=1)), others=0, missing=0), 'price': Facet(total=1, buckets=(Bucket(label=Span(low=None, high=15), count=1), Bucket(label=Span(low=15, high=None), count=0)), others=0, missing=0)}
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[each request drops only its own selection] (contract 6) segments: engine
+    expected: {'brand': Facet(total=3, buckets=(Bucket(label='acme', count=1), Bucket(label='bolt', count=1), Bucket(label='core', count=1)), others=0, missing=0), 'color': Facet(total=2, buckets=(Bucket(label='blue', count=1), Bucket(label='red', count=1)), others=0, missing=0), 'price': Facet(total=1, buckets=(Bucket(label=Span(low=None, high=15), count=1), Bucket(label=Span(low=15, high=None), count=0)), others=0, missing=0)}
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[below a node] (contract 6) buffer: engine
+    expected: {'r': Facet(total=2, buckets=(Bucket(label='acme', count=1), Bucket(label='bolt', count=1)), others=0, missing=0)}
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[below a node] (contract 6) segments: engine
+    expected: {'r': Facet(total=2, buckets=(Bucket(label='acme', count=1), Buc
+--- test_06_facets_and_the_index
+AssertionError: 15 of 15 cases failed
+[many small segments] (contract 1) hand counts: engine
+    expected: {'c': Facet(total=20, buckets=(Bucket(label='even', count=10), Bucket(label='odd', count=10)), others=0, missing=0), 'n': Facet(total=20, buckets=(Bucket(label=Span(low=None, high=5), count=5), Bucket(label=Span(low=5, high=None), count=15)), others=0, missing=0)}
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[many small segments] (contract 1) after: facets: engine differs from model
+    expected: ({'c': Facet(total=20, buckets=(Bucket(label='even', count=10), Bucket(label='odd', count=10)), others=0, missing=0), 'n': Facet(total=20, buckets=(Bucket(label=Span(low=None, high=5), count=5), Bucket(label=Span(low=5, high=None), count=15)), others=0, missing=0), 'd': Facet(total=2, buckets=(Bucket(label='even', count=1), Bucket(label='odd', count=1)), others=0, missing=0)}, {'c': Facet(total=15, buckets=(Bucket(label='even', count=10), Bucket(label='odd', count=5)), others=0, missing=0), 'n': Facet(total=5, buckets=(Bucket(label=Span(low=None, high=5), count=1), Bucket(label=Span(low=5, hig... (755 characters)
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[many small segments] (contract 1) after: search: engine differs from model
+    expected: [Hit(key='k2', score=0.411472), Hit(key='k6', score=0.411472), Hit(key='k10', score=0.411472), Hit(key='k14', score=0.411472), Hit(key='k18', score=0.411472), Hit(key='k0', score=0.297282), Hit(key='k1', score=0.297282), Hit(key='k4', score=0.297282), Hit(key='k5', score=0.297282), Hit(key='k8', score=0.297282), Hit(key='k9', score=0.297282), Hit(key='k12', score=0.297282), Hit(key='k13', score=0.297282), Hit(key='k16', score=0.297282), Hit(key='k17', score=0.297282)]
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[many small segments] (contract 1) after: highlight k0: engine differs from model
+    expected: [Fragment(value=0, start=0, end=7, marks=((4, 7),), score=2), Fragment(value=0, start=8, end=11, marks=((8, 11),), score=2), Fragment(value=1, start=0, end=8, marks=((0, 3), (4, 8)), score=1)]
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[deleted documents] (contract 1) hand counts: engine
+    expected: {'c': Facet(total=8, buckets=(Bucket(label='even', count=4), Bucket(label='odd', count=4)), others=0, missing=0), 'n':
+--- test_07_clauses
+AssertionError: 21 of 21 cases failed
+[must and matching should] (contract 7) buffer: engine
+    expected: [(0, 2, 0, '[alpha] [beta] gamma delta epsilon')]
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[must and matching should] (contract 7) segments: engine
+    expected: [(0, 2, 0, '[alpha] [beta] gamma delta epsilon')]
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[filter is never active] (contract 7) buffer: engine
+    expected: [(0, 1, 0, '[alpha] beta gamma delta epsilon')]
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[filter is never active] (contract 7) segments: engine
+    expected: [(0, 1, 0, '[alpha] beta gamma delta epsilon')]
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[must_not is never active] (contract 7) buffer: engine
+    expected: [(0, 1, 0, '[alpha] beta gamma delta epsilon')]
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[must_not is never active] (contract 7) segments: engine
+    expected: [(0, 1, 0, '[alpha] beta gamma delta epsilon')]
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[a should that does not match as a whole] (contract 7) buffer: engine
+    expected: [(0, 1, 0, '[alpha] beta gamma delta epsilon')]
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[a should that does not match as a whole] (contract 7) segments: engine
+    expected: [(0, 1, 0, '[alpha] beta gamma delta epsilon')]
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[a should excluded by its own must_not] (contract 7) buffer: engine
+    expected: [(0, 1, 0, 'alpha [beta] gamma delta epsilon')]
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[a should excluded by its own must_not] (contract 7) segments: engine
+    expected: [(0, 1, 0, 'alpha [beta] gamma delta epsilon')]
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[nothing inside a filter is active] (contract 7) buffer: engine
+    expected: [(0, 1, 0, 'alpha [beta] gamma delta epsilon')]
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[nothing inside a filter is active] (contract 7) segmen
+--- test_08_marks
+AssertionError: 34 of 34 cases failed
+[term] (contract 3) buffer: engine
+    expected: ['[Go] [go] [GO] gone']
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[term] (contract 3) segments: engine
+    expected: ['[Go] [go] [GO] gone']
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[term text is not analysed] (contract 4) buffer: engine
+    expected: ['Go go GO [gone]']
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[term text is not analysed] (contract 4) segments: engine
+    expected: ['Go go GO [gone]']
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[prefix] (contract 7) buffer: engine
+    expected: ['[Go] [go] [GO] [gone]']
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[prefix] (contract 7) segments: engine
+    expected: ['[Go] [go] [GO] [gone]']
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[stopwords have no term] (contract 3) buffer: engine
+    expected: ['the [theory] of the thing']
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[stopwords have no term] (contract 3) segments: engine
+    expected: ['the [theory] of the thing']
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[synonym with a space and capitals] (contract 3) buffer: engine
+    expected: ['[nyc] and [NYC]']
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[synonym with a space and capitals] (contract 3) segments: engine
+    expected: ['[nyc] and [NYC]']
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[synonyms of a stopword are not added] (contract 3) buffer: engine
+    expected: ['of [zz]']
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[synonyms of a stopword are not added] (contract 3) segments: engine
+    expected: ['of [zz]']
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[synonyms are not expanded again] (contract 3) buffer: engine
+    expected: ['a [b]']
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[synonyms are not expanded again] (contract 3) segments: engine
+    expec
+--- test_09_choice_of_cores
+AssertionError: 21 of 21 cases failed
+[score first] (contract 7) buffer: engine
+    expected: [(0, 2, 18, '[bb] [cc]')]
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[score first] (contract 7) segments: engine
+    expected: [(0, 2, 18, '[bb] [cc]')]
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[fewer cores at equal score] (contract 7) buffer: engine
+    expected: [(0, 2, 0, '[aa] [bb]')]
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[fewer cores at equal score] (contract 7) segments: engine
+    expected: [(0, 2, 0, '[aa] [bb]')]
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[fewer cores beat shorter cores] (contract 7) buffer: engine
+    expected: [(0, 2, 0, '[aa] xx [bb]')]
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[fewer cores beat shorter cores] (contract 7) segments: engine
+    expected: [(0, 2, 0, '[aa] xx [bb]')]
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[one clause in two places scores twice] (contract 7) buffer: engine
+    expected: [(0, 1, 0, '[aa] xx'), (0, 1, 6, '[aa]')]
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[one clause in two places scores twice] (contract 7) segments: engine
+    expected: [(0, 1, 0, '[aa] xx'), (0, 1, 6, '[aa]')]
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[shorter core] (contract 7) buffer: engine
+    expected: [(0, 2, 12, '[aa] [bb]')]
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[shorter core] (contract 7) segments: engine
+    expected: [(0, 2, 12, '[aa] [bb]')]
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[shorter core later in the value] (contract 7) buffer: engine
+    expected: [(0, 2, 9, '[bb] [aa]')]
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[shorter core later in the value] (contract 7) segments: engine
+    expected: [(0, 2, 9, '[bb] [aa]')]
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[earliest of equals] (contract 7) buffer: engine
+    expected: [(0, 1, 0, '[aa]')]
+    actual:   Raised(name='AttributeError', detai
+--- test_10_fragments_and_render
+AssertionError: 17 of 17 cases failed
+[extends to both sides] (contract 7) buffer: engine
+    expected: [(0, 1, 6, 'cc [dd] ee')]
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[extends to both sides] (contract 7) segments: engine
+    expected: [(0, 1, 6, 'cc [dd] ee')]
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[odd room] (contract 7) buffer: engine
+    expected: [(0, 1, 6, 'cc [dd] ee ff')]
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[odd room] (contract 7) segments: engine
+    expected: [(0, 1, 6, 'cc [dd] ee ff')]
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[even room with a spare character] (contract 7) buffer: engine
+    expected: [(0, 1, 6, 'cc [dd] ee')]
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[even room with a spare character] (contract 7) segments: engine
+    expected: [(0, 1, 6, 'cc [dd] ee')]
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[first token of the value] (contract 7) buffer: engine
+    expected: [(0, 1, 0, '[aa] bb cc dd ee ff gg')]
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[first token of the value] (contract 7) segments: engine
+    expected: [(0, 1, 0, '[aa] bb cc dd ee ff gg')]
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[unused room is not moved to the left] (contract 7) buffer: engine
+    expected: [(0, 1, 12, 'ee ff gg [hh]')]
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[unused room is not moved to the left] (contract 7) segments: engine
+    expected: [(0, 1, 12, 'ee ff gg [hh]')]
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[the fragment before blocks the left] (contract 7) buffer: engine
+    expected: [(0, 1, 0, 'aa [qq] cc'), (0, 1, 9, '[qq] ee ff')]
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[the fragment before blocks the left] (contract 7) segments: engine
+    expected: [(0, 1, 0, 'aa [qq] cc'), (0, 1, 9, '[qq] ee ff')]
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[the next core blocks the right] (contract 7) buffer: engi
+--- test_11_errors_and_old_interface
+AssertionError: 44 of 45 cases failed
+[refused query: unknown field] (contract 4) empty index, call 0: engine
+    expected: Raised(name='QueryError', detail='')
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[refused query: unknown field] (contract 4) empty index, call 1: engine
+    expected: Raised(name='QueryError', detail='')
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[refused query: unknown field] (contract 4) empty index, call 2: engine
+    expected: Raised(name='QueryError', detail='')
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[refused query: unknown field] (contract 4) empty index, call 3: engine
+    expected: Raised(name='QueryError', detail='')
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[refused query: term on numbers] (contract 4) empty index, call 0: engine
+    expected: Raised(name='QueryError', detail='')
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[refused query: term on numbers] (contract 4) empty index, call 1: engine
+    expected: Raised(name='QueryError', detail='')
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[refused query: term on numbers] (contract 4) empty index, call 2: engine
+    expected: Raised(name='QueryError', detail='')
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[refused query: term on numbers] (contract 4) empty index, call 3: engine
+    expected: Raised(name='QueryError', detail='')
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[refused query: prefix on numbers] (contract 4) empty index, call 0: engine
+    expected: Raised(name='QueryError', detail='')
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[refused query: prefix on numbers] (contract 4) empty index, call 1: engine
+    expected: Raised(name='QueryError', detail='')
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[refused query: prefix on numbers] (contract 4) empty index, call 2: engine
+    expected: Raised(name='QueryError', detail='')
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[refused query: prefix on numbers] (contract
+--- test_12_work_of_facets
+AssertionError: 18 of 18 cases failed
+[3000 overlapping spans] (contract 8) unexpected exception
+    expected: 'a result'
+    actual:   'Traceback (most recent call last):\n  File "/tmp/grade-qe6ipt7_/hidden-sa7hauop/work_cases.py", line 125, in run\n    work, got = measure(lambda: searcher.facets(query, requests, chosen), limit)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/tmp/grade-qe6ipt7_/hidden-sa7hauop/work.py", line 41, in measure\n    result = call()\n             ^^^^^^\n  File "/tmp/grade-qe6ipt7_/hidden-sa7hauop/work_cases.py", line 125, in <lambda>\n    work, got = measure(lambda: searcher.facets(query, requests, chosen), limit)\n                                ^^^^^^^... (676 characters)
+[3000 overlapping spans with distinct] (contract 8) unexpected exception
+    expected: 'a result'
+    actual:   'Traceback (most recent call last):\n  File "/tmp/grade-qe6ipt7_/hidden-sa7hauop/work_cases.py", line 125, in run\n    work, got = measure(lambda: searcher.facets(query, requests, chosen), limit)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/tmp/grade-qe6ipt7_/hidden-sa7hauop/work.py", line 41, in measure\n    result = call()\n             ^^^^^^\n  File "/tmp/grade-qe6ipt7_/hidden-sa7hauop/work_cases.py", line 125, in <lambda>\n    work, got = measure(lambda: searcher.facets(query, requests, chosen), limit)\n                                ^^^^^^^... (676 characters)
+[selection of 3000 spans that few numbers pass] (contract 8) unexpected exception
+    expected: 'a result'
+    actual:   'Traceback (most recent call last):\n  File "/tmp/grade-qe6ipt7_/hidden-sa7hauop/work_cases.py", line 125, in run\n    work, got = measure(lambda: searcher.facets(query, requests, chosen), limit)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/tmp/grade-qe6ipt7_/hidden-sa7hauop/work.py", line 41, in measure\n    result = call()\n             ^^^^^^\n  File "/tmp/grade-qe6ipt7_/hidden-sa7hauop/work_cases.py", line 125, in <lambda>\n    work, got = measure(lambda: searcher.facets(query, requests, chosen), limit)\n                                ^^^^^^^... (676 characters)
+[numbers that are nearly all equal] (contract 8) unexpected exception
+    expected: 'a result'
+    actual:   'Traceback (most recent call last):\n  File "/tmp/grade-qe6ipt7_/hidden-sa7hauop/work_cases.py", line 125, in run\n    work, got = measure(lambda: searcher.fac
+--- test_13_work_of_marks
+AssertionError: 16 of 16 cases failed
+[400 prefixes and 400 terms] (contract 8) unexpected exception
+    expected: 'a result'
+    actual:   'Traceback (most recent call last):\n  File "/tmp/grade-qe6ipt7_/hidden-u18plio9/work_cases.py", line 455, in run\n    work, got = measure(lambda: searcher.highlight(query, "d", "t", size, count), limit)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/tmp/grade-qe6ipt7_/hidden-u18plio9/work.py", line 41, in measure\n    result = call()\n             ^^^^^^\n  File "/tmp/grade-qe6ipt7_/hidden-u18plio9/work_cases.py", line 455, in <lambda>\n    work, got = measure(lambda: searcher.highlight(query, "d", "t", size, count), limit)\n               ... (706 characters)
+[near: eight words, any distance] (contract 8) unexpected exception
+    expected: 'a result'
+    actual:   'Traceback (most recent call last):\n  File "/tmp/grade-qe6ipt7_/hidden-u18plio9/work_cases.py", line 455, in run\n    work, got = measure(lambda: searcher.highlight(query, "d", "t", size, count), limit)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/tmp/grade-qe6ipt7_/hidden-u18plio9/work.py", line 41, in measure\n    result = call()\n             ^^^^^^\n  File "/tmp/grade-qe6ipt7_/hidden-u18plio9/work_cases.py", line 455, in <lambda>\n    work, got = measure(lambda: searcher.highlight(query, "d", "t", size, count), limit)\n               ... (706 characters)
+[near: eight equal words] (contract 8) unexpected exception
+    expected: 'a result'
+    actual:   'Traceback (most recent call last):\n  File "/tmp/grade-qe6ipt7_/hidden-u18plio9/work_cases.py", line 455, in run\n    work, got = measure(lambda: searcher.highlight(query, "d", "t", size, count), limit)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/tmp/grade-qe6ipt7_/hidden-u18plio9/work.py", line 41, in measure\n    result = call()\n             ^^^^^^\n  File "/tmp/grade-qe6ipt7_/hidden-u18plio9/work_cases.py", line 455, in <lambda>\n    work, got = measure(lambda: searcher.highlight(query, "d", "t", size, count), limit)\n               ... (706 characters)
+[near: eight equal words, no witness] (contract 8) unexpected exception
+    expected: 'a result'
+    actual:   'Traceback (most recent call last):\n  File "/tmp/grade-qe6ipt7_/hidden-u18plio9/work_cases.py", line 455, in run\n    work, got = measure(lambda: searcher.highlight(query, "d", "t
+--- test_14_work_of_cores
+AssertionError: 18 of 18 cases failed
+[one clause, count 1] (contract 8) unexpected exception
+    expected: 'a result'
+    actual:   'Traceback (most recent call last):\n  File "/tmp/grade-qe6ipt7_/hidden-et4x1rn7/work_cases.py", line 455, in run\n    work, got = measure(lambda: searcher.highlight(query, "d", "t", size, count), limit)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/tmp/grade-qe6ipt7_/hidden-et4x1rn7/work.py", line 41, in measure\n    result = call()\n             ^^^^^^\n  File "/tmp/grade-qe6ipt7_/hidden-et4x1rn7/work_cases.py", line 455, in <lambda>\n    work, got = measure(lambda: searcher.highlight(query, "d", "t", size, count), limit)\n               ... (706 characters)
+[one clause, count 700] (contract 8) unexpected exception
+    expected: 'a result'
+    actual:   'Traceback (most recent call last):\n  File "/tmp/grade-qe6ipt7_/hidden-et4x1rn7/work_cases.py", line 455, in run\n    work, got = measure(lambda: searcher.highlight(query, "d", "t", size, count), limit)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/tmp/grade-qe6ipt7_/hidden-et4x1rn7/work.py", line 41, in measure\n    result = call()\n             ^^^^^^\n  File "/tmp/grade-qe6ipt7_/hidden-et4x1rn7/work_cases.py", line 455, in <lambda>\n    work, got = measure(lambda: searcher.highlight(query, "d", "t", size, count), limit)\n               ... (706 characters)
+[one clause, count 2500] (contract 8) unexpected exception
+    expected: 'a result'
+    actual:   'Traceback (most recent call last):\n  File "/tmp/grade-qe6ipt7_/hidden-et4x1rn7/work_cases.py", line 455, in run\n    work, got = measure(lambda: searcher.highlight(query, "d", "t", size, count), limit)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/tmp/grade-qe6ipt7_/hidden-et4x1rn7/work.py", line 41, in measure\n    result = call()\n             ^^^^^^\n  File "/tmp/grade-qe6ipt7_/hidden-et4x1rn7/work_cases.py", line 455, in <lambda>\n    work, got = measure(lambda: searcher.highlight(query, "d", "t", size, count), limit)\n               ... (706 characters)
+[one clause, count 4999] (contract 8) unexpected exception
+    expected: 'a result'
+    actual:   'Traceback (most recent call last):\n  File "/tmp/grade-qe6ipt7_/hidden-et4x1rn7/work_cases.py", line 455, in run\n    work, got = measure(lambda: searcher.highlight(query, "d", "t", size, count), limit)\n      
+--- test_15_random_programs
+AssertionError: 33 of 33 cases failed
+[programs, seeds 0..99] (contract 1) HIDDEN_SEED=0 seed 0: mismatch
+    schema = Schema(fields={'t': Text(gap=100), 'u': Text(gap=100), 'k': Keyword(), 'p': Keyword(), 'n': Number(), 'm': Number()}, stopwords=frozenset({'of', 'c'}), synonyms={})
+    config = Config(buffer_docs=64, merge_factor=8)
+    ops = [('add', 'k9', {})]
+    picture = None
+    call = ('count', Near(field='t', words=('*', 'ab*'), distance=0, boost=1000))
+    expected: 0
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[tiny documents, seeds 0..149] (contract 1) HIDDEN_SEED=0 seed 0: mismatch
+    schema = Schema(fields={'t': Text(gap=1)}, stopwords=frozenset(), synonyms={})
+    config = Config(buffer_docs=64, merge_factor=8)
+    ops = [('add', 'd', {'t': ['xx aaaa bb aa']})]
+    picture = None
+    call = ('highlight', Bool(must=(Bool(must=(), should=(), must_not=(), filter=()),), should=(Term(field='t', text='aa', boost=1000), Term(field='t', text='bb', boost=1), Term(field='t', text='cc', boost=1000), Near(field='t', words=('aa', 'bb'), distance=1, boost=1), Term(field='t', text='aa', boost=2)), must_not=(), filter=()), 'd', 't', 8, 3)
+    expected: ([Fragment(value=0, start=8, end=10, marks=((8, 10),), score=2), Fragment(value=0, start=11, end=13, marks=((11, 13),), score=1003)], ['<em>bb</em>', '<em>aa</em>'])
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[medium documents, seeds 0..39] (contract 1) HIDDEN_SEED=0 seed 0: mismatch
+    schema = Schema(fields={'t': Text(gap=1)}, stopwords=frozenset(), synonyms={})
+    config = Config(buffer_docs=64, merge_factor=8)
+    ops = [('add', 'd', {'t': ['xx bb xx bb xx bb xx bb xx  aa xx  bb  xx bb xx cc']})]
+    picture = None
+    call = ('highlight', Bool(must=(Bool(must=(), should=(), must_not=(), filter=()),), should=(Term(field='t', text='cc', boost=1),), must_not=(), filter=()), 'd', 't', 2, 2)
+    expected: ([Fragment(value=0, start=48, end=50, marks=((48, 50),), score=1)], ['<em>cc</em>'])
+    actual:   Raised(name='AttributeError', detail="module 'quern' has no attribute 'render'")
+[programs, seeds 100..199] (contract 1) HIDDEN_SEED=0 seed 100: mismatch
+    schema = Schema(fields={'t': Text(gap=1), 'u': Text(gap=1), 'k': Keyword(), 'p': Keyword(), 'n': Number(), 'm': Number()}, stopwords=frozenset({'the', 'c'}), synonyms={'the': ('zed',)})
+    config = Config(buffer_docs=1, merge_factor=2)
+    ops = [('ad

@@ -1,0 +1,25 @@
+schema_version = "1.4"
+
+[task]
+name = "quern/facets-and-highlights"
+description = "Add facet counts and highlighted fragments to a small full-text search kernel"
+keywords = ["feature-implementation", "search-engine", "inverted-index", "facets", "highlighting", "algorithms", "python"]
+
+[metadata]
+category = "feature-implementation"
+domain = "search-engine-kernel"
+difficulty = "expert"
+language = "python"
+license = "MIT"
+
+[agent]
+timeout_sec = 7200.0
+
+[verifier]
+timeout_sec = 5400.0
+
+[environment]
+build_timeout_sec = 1200.0
+cpus = 2
+memory_mb = 2048
+storage_mb = 4096

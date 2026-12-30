@@ -1,0 +1,4 @@
+Agent 'host-cli' does not declare an options_model; leftover kwargs are ignored
+Skipping image OS validation for hb__ae17040695eea8f8b7ee3d37e31d65f9: docker inspect returned 1
+Collecting main service artifacts
+Not retrying trial because the maximum number of retries has been reached

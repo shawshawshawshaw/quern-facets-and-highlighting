@@ -1,0 +1,5 @@
+# end-to-end: seed, indexes, facet calls, highlights that found something; every result equal to hidden/model.py
+11 16587 indexes 99522 facet calls 53146 nonempty highlights ok
+12 16124 indexes 96744 facet calls 52073 nonempty highlights ok
+# cores / near / spans against enumeration: seed and number of cases of each
+13 94429 94429 94429 ok

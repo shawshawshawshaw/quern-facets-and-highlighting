@@ -1,0 +1,10 @@
+2026-12-29T09:19:37.809486Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+2026-12-29T09:19:39.497636Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+2026-12-29T09:24:12.836317Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+2026-12-29T09:28:48.012301Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+2026-12-29T09:33:23.950370Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+2026-12-29T09:37:59.212479Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+2026-12-29T09:42:34.268811Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+2026-12-29T09:47:09.331498Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+2026-12-29T09:51:44.349531Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+2026-12-29T09:56:19.372573Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out

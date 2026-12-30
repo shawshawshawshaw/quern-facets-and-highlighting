@@ -1,0 +1,80 @@
+{
+    "schema_version": 1,
+    "id": "df674d66-a4fb-4f1d-9989-9101fbc5e938",
+    "started_at": "2026-12-29T04:44:47.198779",
+    "updated_at": "2026-12-29T05:03:11.458702",
+    "finished_at": "2026-12-29T05:03:11.458702",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 1,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "host-cli__gpt-5.6-sol__adhoc": {
+                "n_trials": 1,
+                "n_errors": 1,
+                "metrics": [
+                    {
+                        "blocked": 0.0,
+                        "code_quality": 25.0,
+                        "resolved": 1.0,
+                        "reward": 0.9845,
+                        "scope": 25.0,
+                        "style": 25.0,
+                        "test_quality": 23.45
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.9845": [
+                            "task__muxcAWL"
+                        ]
+                    },
+                    "code_quality": {
+                        "25.0": [
+                            "task__muxcAWL"
+                        ]
+                    },
+                    "test_quality": {
+                        "23.45": [
+                            "task__muxcAWL"
+                        ]
+                    },
+                    "scope": {
+                        "25.0": [
+                            "task__muxcAWL"
+                        ]
+                    },
+                    "style": {
+                        "25.0": [
+                            "task__muxcAWL"
+                        ]
+                    },
+                    "blocked": {
+                        "0": [
+                            "task__muxcAWL"
+                        ]
+                    },
+                    "resolved": {
+                        "1": [
+                            "task__muxcAWL"
+                        ]
+                    }
+                },
+                "exception_stats": {
+                    "RuntimeError": [
+                        "task__muxcAWL"
+                    ]
+                }
+            }
+        },
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null
+    }
+}

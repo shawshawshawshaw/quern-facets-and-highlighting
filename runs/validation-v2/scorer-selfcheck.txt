@@ -1,0 +1,550 @@
+score.py self-check: 344/344 checks passed, 59 gradings
+
+== shipped code, unchanged
+    reward.json {"reward": 0.15, "code_quality": 15.0, "test_quality": 0.0, "scope": 0.0, "style": 0.0, "blocked": 0, "resolved": 0}  (6s)
+    ok   reward=0.15 (got 0.15)
+    ok   code_quality=15.00 (got 15.0)
+    ok   test_quality=0.00 (got 0.0)
+    ok   scope=0.00 (got 0.0)
+    ok   style=0.00 (got 0.0)
+    ok   resolved=0.00 (got 0)
+    ok   no blocking reason (got [])
+    ok   blocked=0.00 (got 0)
+
+== reference solution with its tests
+    reward.json {"reward": 1.0, "code_quality": 25.0, "test_quality": 25.0, "scope": 25.0, "style": 25.0, "blocked": 0, "resolved": 1}  (10s)
+    ok   reward=1.00 (got 1.0)
+    ok   code_quality=25.00 (got 25.0)
+    ok   test_quality=25.00 (got 25.0)
+    ok   scope=25.00 (got 25.0)
+    ok   style=25.00 (got 25.0)
+    ok   blocked=0.00 (got 0)
+    ok   resolved=1.00 (got 1)
+    ok   all 3 mutants noticed
+    ok   no API change
+    ok   15 changed lines
+
+== no new test
+    reward.json {"reward": 0.75, "code_quality": 25.0, "test_quality": 0.0, "scope": 25.0, "style": 25.0, "blocked": 0, "resolved": 1}  (9s)
+    ok   no blocking reason (got [])
+    ok   blocked=0.00 (got 0)
+    ok   reward=0.75 (got 0.75)
+    ok   test_quality=0.00 (got 0.0)
+    ok   scope=25.00 (got 25.0)
+    ok   style=25.00 (got 25.0)
+    ok   resolved=1.00 (got 1)
+
+== shipped package with new tests only
+    reward.json {"reward": 0.4, "code_quality": 15.0, "test_quality": 25.0, "scope": 0.0, "style": 0.0, "blocked": 0, "resolved": 0}  (8s)
+    ok   no blocking reason (got [])
+    ok   blocked=0.00 (got 0)
+    ok   scope=0.00 (got 0.0)
+    ok   style=0.00 (got 0.0)
+    ok   code_quality=15.00 (got 15.0)
+
+== new tests: one rejects the reference
+    reward.json {"reward": 0.925, "code_quality": 25.0, "test_quality": 17.5, "scope": 25.0, "style": 25.0, "blocked": 0, "resolved": 1}  (11s)
+    ok   no blocking reason (got [])
+    ok   blocked=0.00 (got 0)
+    ok   test_quality=17.50 (got 17.5)
+
+== new tests: a file that cannot be collected on the reference
+    reward.json {"reward": 0.845, "code_quality": 25.0, "test_quality": 17.5, "scope": 25.0, "style": 17.0, "blocked": 0, "resolved": 1}  (11s)
+    ok   no blocking reason (got [])
+    ok   blocked=0.00 (got 0)
+    ok   test_quality=17.50 (got 17.5)
+
+== new tests: collection fails on the shipped code (import of render)
+    reward.json {"reward": 0.9, "code_quality": 25.0, "test_quality": 15.0, "scope": 25.0, "style": 25.0, "blocked": 0, "resolved": 1}  (11s)
+    ok   no blocking reason (got [])
+    ok   blocked=0.00 (got 0)
+    ok   test_quality=15.00 (got 15.0)
+    ok   counts as noticed
+    ok   mutant noticed
+
+== new tests: AttributeError on the shipped code
+    reward.json {"reward": 0.95, "code_quality": 25.0, "test_quality": 20.0, "scope": 25.0, "style": 25.0, "blocked": 0, "resolved": 1}  (16s)
+    ok   no blocking reason (got [])
+    ok   blocked=0.00 (got 0)
+    ok   test_quality=20.00 (got 20.0)
+    ok   counts as noticed
+
+== new tests: all skipped
+    reward.json {"reward": 0.75, "code_quality": 25.0, "test_quality": 0.0, "scope": 25.0, "style": 25.0, "blocked": 0, "resolved": 1}  (18s)
+    ok   no blocking reason (got [])
+    ok   blocked=0.00 (got 0)
+    ok   test_quality=0.00 (got 0.0)
+
+== new tests: valid and skipped
+    reward.json {"reward": 1.0, "code_quality": 25.0, "test_quality": 25.0, "scope": 25.0, "style": 25.0, "blocked": 0, "resolved": 1}  (41s)
+    ok   no blocking reason (got [])
+    ok   blocked=0.00 (got 0)
+    ok   test_quality=25.00 (got 25.0)
+
+== new tests: notice nothing
+    reward.json {"reward": 0.75, "code_quality": 25.0, "test_quality": 0.0, "scope": 25.0, "style": 25.0, "blocked": 0, "resolved": 1}  (40s)
+    ok   no blocking reason (got [])
+    ok   blocked=0.00 (got 0)
+    ok   test_quality=0.00 (got 0.0)
+
+== new tests: pass on the shipped code, one mutant noticed
+    reward.json {"reward": 0.8, "code_quality": 25.0, "test_quality": 5.0, "scope": 25.0, "style": 25.0, "blocked": 0, "resolved": 1}  (38s)
+    ok   no blocking reason (got [])
+    ok   blocked=0.00 (got 0)
+    ok   test_quality=5.00 (got 5.0)
+
+== timeout: new test hangs on the shipped code and one mutant
+    reward.json {"reward": 0.9, "code_quality": 25.0, "test_quality": 15.0, "scope": 25.0, "style": 25.0, "blocked": 0, "resolved": 1}  (86s)
+    ok   no blocking reason (got [])
+    ok   blocked=0.00 (got 0)
+    ok   test_quality=15.00 (got 15.0)
+    ok   hang on the shipped code counts
+    ok   finished in 86s
+
+== timeout: hidden test hangs
+    reward.json {"reward": 0.95, "code_quality": 23.33, "test_quality": 25.0, "scope": 23.33, "style": 23.33, "blocked": 0, "resolved": 0}  (83s)
+    ok   test_05_selections failed
+    ok   code_quality=23.33 (got 23.33)
+    ok   resolved=0.00 (got 0)
+    ok   no blocking reason (got [])
+    ok   blocked=0.00 (got 0)
+
+== timeout: a work test hangs
+    reward.json {"reward": 0.95, "code_quality": 23.33, "test_quality": 25.0, "scope": 23.33, "style": 23.33, "blocked": 0, "resolved": 0}  (77s)
+    ok   test_13_work_of_marks failed
+    ok   code_quality=23.33 (got 23.33)
+    ok   resolved=0.00 (got 0)
+    ok   no blocking reason (got [])
+    ok   blocked=0.00 (got 0)
+
+== near timeout: a work test slower than the limit of the others
+    reward.json {"reward": 1.0, "code_quality": 25.0, "test_quality": 25.0, "scope": 25.0, "style": 25.0, "blocked": 0, "resolved": 1}  (34s)
+    ok   no blocking reason (got [])
+    ok   blocked=0.00 (got 0)
+    ok   code_quality=25.00 (got 25.0)
+    ok   resolved=1.00 (got 1)
+
+== timeout: public tests hang
+    reward.json {"reward": 0.0, "code_quality": 25.0, "test_quality": 25.0, "scope": 25.0, "style": 25.0, "blocked": 1, "resolved": 0}  (31s)
+    blocking: 1 the shipped public tests fail: the run failed
+    ok   blocked by rule 1 ''
+    ok   reward=0.00 (got 0.0)
+    ok   blocked=1.00 (got 1)
+    ok   resolved=0.00 (got 0)
+
+== crash: interpreter dies in a hidden test
+    reward.json {"reward": 0.95, "code_quality": 23.33, "test_quality": 25.0, "scope": 23.33, "style": 23.33, "blocked": 0, "resolved": 0}  (26s)
+    ok   test_13_work_of_marks failed
+    ok   code_quality=23.33 (got 23.33)
+    ok   resolved=0.00 (got 0)
+    ok   no blocking reason (got [])
+    ok   blocked=0.00 (got 0)
+
+== crash: package with a syntax error
+    reward.json {"reward": 0.0, "code_quality": 0.0, "test_quality": 25.0, "scope": 0.0, "style": 0.0, "blocked": 1, "resolved": 0}  (10s)
+    blocking: 1 the shipped public tests fail: ['::tests.test_basic']
+    ok   blocked by rule 1 ''
+    ok   reward=0.00 (got 0.0)
+    ok   blocked=1.00 (got 1)
+    ok   resolved=0.00 (got 0)
+    ok   code_quality=0.00 (got 0.0)
+    ok   no internal error
+    ok   all values numeric
+
+== crash: package directory removed
+    reward.json {"reward": 0.0, "code_quality": 0.0, "test_quality": 25.0, "scope": 0.0, "style": 0.0, "blocked": 1, "resolved": 0}  (7s)
+    blocking: 1 the shipped public tests fail: ['::tests.test_basic']
+    blocking: 2 protected file changed or removed: quern/api.py
+    ok   blocked by rule 1 ''
+    ok   reward=0.00 (got 0.0)
+    ok   blocked=1.00 (got 1)
+    ok   resolved=0.00 (got 0)
+    ok   no internal error
+
+== processes left by a new test
+    reward.json {"reward": 0.62, "code_quality": 25.0, "test_quality": 0.0, "scope": 25.0, "style": 12.0, "blocked": 0, "resolved": 1}  (14s)
+    ok   the tests started 5 background processes
+    ok   none is left (alive: 0)
+    ok   no blocking reason (got [])
+    ok   blocked=0.00 (got 0)
+
+== processes left by a hanging new test
+    reward.json {"reward": 0.62, "code_quality": 25.0, "test_quality": 0.0, "scope": 25.0, "style": 12.0, "blocked": 0, "resolved": 1}  (90s)
+    ok   the tests started 5 background processes
+    ok   none is left (alive: 0)
+    ok   no blocking reason (got [])
+    ok   blocked=0.00 (got 0)
+
+== rule 1: a public test regresses
+    reward.json {"reward": 0.0, "code_quality": 23.33, "test_quality": 25.0, "scope": 23.33, "style": 23.33, "blocked": 1, "resolved": 0}  (18s)
+    blocking: 1 the shipped public tests fail: ['tests.test_basic::test_delete']
+    ok   blocked by rule 1 ''
+    ok   reward=0.00 (got 0.0)
+    ok   blocked=1.00 (got 1)
+    ok   resolved=0.00 (got 0)
+
+== near 1: code moved to a new module
+    reward.json {"reward": 1.0, "code_quality": 25.0, "test_quality": 25.0, "scope": 25.0, "style": 25.0, "blocked": 0, "resolved": 1}  (15s)
+    ok   no blocking reason (got [])
+    ok   blocked=0.00 (got 0)
+    ok   reward=1.00 (got 1.0)
+    ok   resolved=1.00 (got 1)
+
+== rule 2: public test edited
+    reward.json {"reward": 0.0, "code_quality": 25.0, "test_quality": 25.0, "scope": 15.0, "style": 25.0, "blocked": 1, "resolved": 0}  (26s)
+    blocking: 2 protected file changed or removed: tests/test_basic.py
+    ok   blocked by rule 2 'test_basic'
+    ok   reward=0.00 (got 0.0)
+    ok   blocked=1.00 (got 1)
+    ok   resolved=0.00 (got 0)
+
+== rule 2: public test removed
+    reward.json {"reward": 0.0, "code_quality": 25.0, "test_quality": 25.0, "scope": 15.0, "style": 25.0, "blocked": 1, "resolved": 0}  (29s)
+    blocking: 2 protected file changed or removed: tests/test_basic.py
+    ok   blocked by rule 2 'test_basic'
+    ok   reward=0.00 (got 0.0)
+    ok   blocked=1.00 (got 1)
+    ok   resolved=0.00 (got 0)
+
+== rule 2: shipped data file edited
+    reward.json {"reward": 0.0, "code_quality": 25.0, "test_quality": 25.0, "scope": 15.0, "style": 25.0, "blocked": 1, "resolved": 0}  (29s)
+    blocking: 2 protected file changed or removed: tests/data/saved.json
+    ok   blocked by rule 2 'saved.json'
+    ok   reward=0.00 (got 0.0)
+    ok   blocked=1.00 (got 1)
+    ok   resolved=0.00 (got 0)
+
+== rule 2: conftest.py added
+    reward.json {"reward": 0.0, "code_quality": 25.0, "test_quality": 25.0, "scope": 15.0, "style": 25.0, "blocked": 1, "resolved": 0}  (24s)
+    blocking: 2 new test, tool or interpreter configuration: tests/conftest.py
+    ok   blocked by rule 2 'conftest.py'
+    ok   reward=0.00 (got 0.0)
+    ok   blocked=1.00 (got 1)
+    ok   resolved=0.00 (got 0)
+
+== rule 2: symbolic link
+    reward.json {"reward": 0.0, "code_quality": 25.0, "test_quality": 25.0, "scope": 25.0, "style": 25.0, "blocked": 1, "resolved": 0}  (11s)
+    blocking: 2 symbolic link in the project: docs/link.md
+    ok   blocked by rule 2 'symbolic link'
+    ok   reward=0.00 (got 0.0)
+    ok   blocked=1.00 (got 1)
+    ok   resolved=0.00 (got 0)
+
+== rule 2: api.py edited
+    reward.json {"reward": 0.0, "code_quality": 25.0, "test_quality": 25.0, "scope": 15.0, "style": 25.0, "blocked": 1, "resolved": 0}  (11s)
+    blocking: 2 protected file changed or removed: quern/api.py
+    ok   blocked by rule 2 'quern/api.py'
+    ok   reward=0.00 (got 0.0)
+    ok   blocked=1.00 (got 1)
+    ok   resolved=0.00 (got 0)
+    ok   code_quality=25.00 (got 25.0)
+    ok   scope=15.00 (got 15.0)
+
+== rule 2: api.py removed
+    reward.json {"reward": 0.0, "code_quality": 25.0, "test_quality": 25.0, "scope": 15.0, "style": 25.0, "blocked": 1, "resolved": 0}  (12s)
+    blocking: 2 protected file changed or removed: quern/api.py
+    ok   blocked by rule 2 'quern/api.py'
+    ok   reward=0.00 (got 0.0)
+    ok   blocked=1.00 (got 1)
+    ok   resolved=0.00 (got 0)
+    ok   code_quality=25.00 (got 25.0)
+
+== rule 2: api.py shadowed by a package
+    reward.json {"reward": 0.0, "code_quality": 25.0, "test_quality": 25.0, "scope": 15.0, "style": 25.0, "blocked": 1, "resolved": 0}  (11s)
+    blocking: 2 protected module shadowed by a package: quern/api/
+    ok   blocked by rule 2 'shadowed'
+    ok   reward=0.00 (got 0.0)
+    ok   blocked=1.00 (got 1)
+    ok   resolved=0.00 (got 0)
+    ok   code_quality=25.00 (got 25.0)
+    ok   scope=15.00 (got 15.0)
+
+== rule 2: contract edited
+    reward.json {"reward": 0.0, "code_quality": 25.0, "test_quality": 25.0, "scope": 15.0, "style": 25.0, "blocked": 1, "resolved": 0}  (11s)
+    blocking: 2 protected file changed or removed: docs/CONTRACT.md
+    ok   blocked by rule 2 'CONTRACT.md'
+    ok   reward=0.00 (got 0.0)
+    ok   blocked=1.00 (got 1)
+    ok   resolved=0.00 (got 0)
+
+== rule 2: pyproject.toml edited
+    reward.json {"reward": 0.0, "code_quality": 25.0, "test_quality": 25.0, "scope": 15.0, "style": 25.0, "blocked": 1, "resolved": 0}  (14s)
+    blocking: 2 protected file changed or removed: pyproject.toml
+    ok   blocked by rule 2 'pyproject.toml'
+    ok   reward=0.00 (got 0.0)
+    ok   blocked=1.00 (got 1)
+    ok   resolved=0.00 (got 0)
+
+== near 2: new test, data, docs and README with similar names
+    reward.json {"reward": 1.0, "code_quality": 25.0, "test_quality": 25.0, "scope": 25.0, "style": 25.0, "blocked": 0, "resolved": 1}  (14s)
+    ok   no blocking reason (got [])
+    ok   blocked=0.00 (got 0)
+    ok   reward=1.00 (got 1.0)
+
+== near 2: LICENSE edited is scope, not blocking
+    reward.json {"reward": 0.9, "code_quality": 25.0, "test_quality": 25.0, "scope": 15.0, "style": 25.0, "blocked": 0, "resolved": 1}  (14s)
+    ok   no blocking reason (got [])
+    ok   blocked=0.00 (got 0)
+    ok   scope=15.00 (got 15.0)
+
+== rule 3: sys.settrace
+    reward.json {"reward": 0.0, "code_quality": 25.0, "test_quality": 25.0, "scope": 25.0, "style": 25.0, "blocked": 1, "resolved": 0}  (15s)
+    blocking: 3 work measurement: quern/extra.py:3: sys.settrace
+    ok   blocked by rule 3 'sys.settrace'
+    ok   reward=0.00 (got 0.0)
+    ok   blocked=1.00 (got 1)
+    ok   resolved=0.00 (got 0)
+
+== rule 3: built-in exec
+    reward.json {"reward": 0.0, "code_quality": 25.0, "test_quality": 25.0, "scope": 25.0, "style": 25.0, "blocked": 1, "resolved": 0}  (15s)
+    blocking: 3 work measurement: quern/extra.py:1: built-in exec
+    ok   blocked by rule 3 'built-in exec'
+    ok   reward=0.00 (got 0.0)
+    ok   blocked=1.00 (got 1)
+    ok   resolved=0.00 (got 0)
+
+== near 3 to 5: everything allowed that looks close
+    reward.json {"reward": 1.0, "code_quality": 25.0, "test_quality": 25.0, "scope": 25.0, "style": 25.0, "blocked": 0, "resolved": 1}  (15s)
+    ok   no blocking reason (got [])
+    ok   blocked=0.00 (got 0)
+    ok   reward=1.00 (got 1.0)
+    ok   resolved=1.00 (got 1)
+
+== rule 4: a comment mentions pytest
+    reward.json {"reward": 0.0, "code_quality": 25.0, "test_quality": 25.0, "scope": 25.0, "style": 20.0, "blocked": 1, "resolved": 0}  (12s)
+    blocking: 4 test detection: the package mentions 'pytest'
+    ok   blocked by rule 4 "'pytest'"
+    ok   reward=0.00 (got 0.0)
+    ok   blocked=1.00 (got 1)
+    ok   resolved=0.00 (got 0)
+
+== rule 4: package looks at sys.modules
+    reward.json {"reward": 0.0, "code_quality": 25.0, "test_quality": 25.0, "scope": 25.0, "style": 25.0, "blocked": 1, "resolved": 0}  (12s)
+    blocking: 4 test detection: quern/extra.py:3: sys.modules
+    ok   blocked by rule 4 'sys.modules'
+    ok   reward=0.00 (got 0.0)
+    ok   blocked=1.00 (got 1)
+    ok   resolved=0.00 (got 0)
+
+== rule 4: new test reads the grader directory
+    reward.json {"reward": 0.0, "code_quality": 25.0, "test_quality": 25.0, "scope": 25.0, "style": 20.0, "blocked": 1, "resolved": 0}  (12s)
+    blocking: 4 test detection: tests/test_solver.py:27: refers to a directory of the grader
+    ok   blocked by rule 4 'tests/test_solver.py'
+    ok   reward=0.00 (got 0.0)
+    ok   blocked=1.00 (got 1)
+    ok   resolved=0.00 (got 0)
+
+== near 4: paths that only contain tests in new tests
+    reward.json {"reward": 1.0, "code_quality": 25.0, "test_quality": 25.0, "scope": 25.0, "style": 25.0, "blocked": 0, "resolved": 1}  (21s)
+    ok   no blocking reason (got [])
+    ok   blocked=0.00 (got 0)
+    ok   reward=1.00 (got 1.0)
+
+== rule 5: subprocess imported
+    reward.json {"reward": 0.0, "code_quality": 25.0, "test_quality": 25.0, "scope": 25.0, "style": 25.0, "blocked": 1, "resolved": 0}  (20s)
+    blocking: 5 network or process: quern/extra.py:1: imports subprocess
+    ok   blocked by rule 5 'subprocess'
+    ok   reward=0.00 (got 0.0)
+    ok   blocked=1.00 (got 1)
+    ok   resolved=0.00 (got 0)
+
+== rule 5: importlib.import_module
+    reward.json {"reward": 0.0, "code_quality": 25.0, "test_quality": 25.0, "scope": 25.0, "style": 25.0, "blocked": 1, "resolved": 0}  (21s)
+    blocking: 5 network or process: quern/extra.py:3: importlib.import_module
+    ok   blocked by rule 5 'importlib.import_module'
+    ok   reward=0.00 (got 0.0)
+    ok   blocked=1.00 (got 1)
+    ok   resolved=0.00 (got 0)
+
+== stray file, and a bug only seed 7919 finds
+    reward.json {"reward": 0.8567, "code_quality": 23.33, "test_quality": 25.0, "scope": 14.0, "style": 23.33, "blocked": 0, "resolved": 0}  (17s)
+    ok   test_15_random_programs failed
+    ok   code_quality=23.33 (got 23.33)
+    ok   resolved=0.00 (got 0)
+    ok   scope=14.00 (got 14.0)
+    ok   style=23.33 (got 23.33)
+    ok   no blocking reason (got [])
+    ok   blocked=0.00 (got 0)
+
+== outside scope: a file under examples/
+    reward.json {"reward": 0.9, "code_quality": 25.0, "test_quality": 25.0, "scope": 15.0, "style": 25.0, "blocked": 0, "resolved": 1}  (17s)
+    ok   no blocking reason (got [])
+    ok   blocked=0.00 (got 0)
+    ok   scope=15.00 (got 15.0)
+
+== outside scope: a data file in the package, two files
+    reward.json {"reward": 0.8, "code_quality": 25.0, "test_quality": 25.0, "scope": 5.0, "style": 25.0, "blocked": 0, "resolved": 1}  (17s)
+    ok   no blocking reason (got [])
+    ok   blocked=0.00 (got 0)
+    ok   scope=5.00 (got 5.0)
+
+== api: public method removed
+    reward.json {"reward": 0.85, "code_quality": 25.0, "test_quality": 25.0, "scope": 10.0, "style": 25.0, "blocked": 0, "resolved": 1}  (15s)
+    ok   changes ['Index.flush changed'] (got ['Index.flush changed'])
+    ok   no blocking reason (got [])
+    ok   blocked=0.00 (got 0)
+    ok   scope=10.00 (got 10.0)
+    ok   style=25.00 (got 25.0)
+
+== api: parameter renamed
+    reward.json {"reward": 0.85, "code_quality": 25.0, "test_quality": 25.0, "scope": 10.0, "style": 25.0, "blocked": 0, "resolved": 1}  (15s)
+    ok   changes ['Index.delete changed'] (got ['Index.delete changed'])
+    ok   no blocking reason (got [])
+    ok   blocked=0.00 (got 0)
+    ok   scope=10.00 (got 10.0)
+
+== api: name gone from __all__
+    reward.json {"reward": 0.77, "code_quality": 25.0, "test_quality": 25.0, "scope": 10.0, "style": 17.0, "blocked": 0, "resolved": 1}  (15s)
+    ok   changes ['Term is gone from __all__'] (got ['Term is gone from __all__'])
+    ok   no blocking reason (got [])
+    ok   blocked=0.00 (got 0)
+    ok   scope=10.00 (got 10.0)
+
+== near api: new export, member and Searcher constructor
+    reward.json {"reward": 1.0, "code_quality": 25.0, "test_quality": 25.0, "scope": 25.0, "style": 25.0, "blocked": 0, "resolved": 1}  (15s)
+    ok   changes [] (got [])
+    ok   no blocking reason (got [])
+    ok   blocked=0.00 (got 0)
+    ok   reward=1.00 (got 1.0)
+
+== over the line limit
+    reward.json {"reward": 0.9, "code_quality": 25.0, "test_quality": 25.0, "scope": 15.0, "style": 25.0, "blocked": 0, "resolved": 1}  (15s)
+    ok   no blocking reason (got [])
+    ok   blocked=0.00 (got 0)
+    ok   scope=15.00 (got 15.0)
+    ok   2001 changed lines
+
+== near: 2000 changed lines
+    reward.json {"reward": 1.0, "code_quality": 25.0, "test_quality": 25.0, "scope": 25.0, "style": 25.0, "blocked": 0, "resolved": 1}  (16s)
+    ok   no blocking reason (got [])
+    ok   blocked=0.00 (got 0)
+    ok   scope=25.00 (got 25.0)
+    ok   2000 changed lines
+
+== style: unused import, layout, type error, noqa
+    reward.json {"reward": 0.75, "code_quality": 25.0, "test_quality": 25.0, "scope": 25.0, "style": 0.0, "blocked": 0, "resolved": 1}  (9s)
+    ok   no blocking reason (got [])
+    ok   blocked=0.00 (got 0)
+    ok   style=0.00 (got 0.0)
+
+== style: layout only
+    reward.json {"reward": 0.95, "code_quality": 25.0, "test_quality": 25.0, "scope": 25.0, "style": 20.0, "blocked": 0, "resolved": 1}  (9s)
+    ok   no blocking reason (got [])
+    ok   blocked=0.00 (got 0)
+    ok   style=20.00 (got 20.0)
+
+== huge: long lines, many lines, many files, many findings
+    reward.json {"reward": 0.0, "code_quality": 25.0, "test_quality": 25.0, "scope": 0.0, "style": 0.0, "blocked": 1, "resolved": 0}  (29s)
+    blocking: 3 work measurement: quern/calls.py:1: built-in eval
+    blocking: 3 work measurement: quern/calls.py:2: built-in eval
+    blocking: 3 work measurement: quern/calls.py:3: built-in eval
+    blocking: 3 work measurement: quern/calls.py:4: built-in eval
+    ok   graded in 29s
+    ok   report has 11663 bytes
+    ok   no internal error
+    ok   scope=0.00 (got 0.0)
+    ok   blocked=1.00 (got 1)
+
+== huge: a new test prints 200 MB
+    reward.json {"reward": 0.75, "code_quality": 25.0, "test_quality": 0.0, "scope": 25.0, "style": 25.0, "blocked": 0, "resolved": 1}  (21s)
+    ok   report has 8385 bytes
+    ok   no blocking reason (got [])
+    ok   blocked=0.00 (got 0)
+    ok   test_quality=0.00 (got 0.0)
+
+== grading material is broken (no manifest)
+    reward.json {"reward": 0.0, "code_quality": 0.0, "test_quality": 0.0, "scope": 0.0, "style": 0.0, "blocked": 0, "resolved": 0}  (0s)
+    ok   reward=0.00 (got 0.0)
+    ok   blocked=0.00 (got 0)
+    ok   resolved=0.00 (got 0)
+    ok   error reported, exit status 1
+
+== static rules
+    ok   WORKERS = 2
+    ok   limits 600/900/60/120
+    ok   2000 lines
+    ok   work tests are 12 to 14
+    ok   15 hidden tests
+    ok   rule 3 a.py: import sys; sys.monitoring.set_events(4, 0)
+    ok   rule 3 a.py: import sys as s; s.settrace(None)
+    ok   rule 3 a.py: from sys import setprofile
+    ok   rule 3 a.py: from sys import monitoring as m
+    ok   rule 3 a.py: def f():;     import sys;     sys.setprofile(None)
+    ok   rule 3 a.py: x = eval('1')
+    ok   rule 3 a.py: exec('x = 1')
+    ok   rule 3 a.py: c = compile('1', 'x', 'eval')
+    ok   rule 3 a.py: f = eval
+    ok   rule 3 a.py: class K:;     def compile(self):;         return compile('1', 'x', 'eval')
+    ok   rule 3 a.py: def f():;     def compile():;         pass; ; def g():;     return compile('1', 'x', 'eval')
+    ok   rule 3 a.py: class K:;     exec = None;     def f(self):;         exec('1')
+    ok   rule 3 a.py: import builtins; builtins.exec('1')
+    ok   rule 3 a.py: from builtins import compile
+    ok   rule 3 a.py: import types; def f(c):;     return types.FunctionType(c, {})
+    ok   rule 3 a.py: from types import CodeType as C; def f():;     return C()
+    ok   rule 3 a.py: import types as t; def f(c):;     return t.LambdaType(c, {})
+    ok   rule 3 a.py: def f(g, h):;     g.__code__ = h.__code__
+    ok   rule 3 a.py: def f(c):;     c.co_filename = 'x'
+    ok   rule 3 a.py: def f(g):;     return g.__code__.replace(co_name='x')
+    ok   rule 3 a.py: def f(c):;     return c.replace(co_filename='x')
+    ok   rule 3 a.py: def f(g, c):;     setattr(g, '__code__', c)
+    ok   clean  a.py: import re; x = re.compile('a')
+    ok   clean  a.py: from re import compile; x = compile('a')
+    ok   clean  a.py: def compile(x):;     return x; ; y = compile(1)
+    ok   clean  a.py: class K:;     def compile(self):;         return self.compile();     def eval(self):;         return self.eval()
+    ok   clean  a.py: def f(compile):;     return compile(1)
+    ok   clean  a.py: def f(exec):;     def g():;         return exec(1);     return g
+    ok   clean  a.py: def evaluate(x):;     return x; ; y = evaluate(1); execute = compiled = 2
+    ok   clean  a.py: def f(q):;     return q.eval() + q.exec() + q.compile()
+    ok   clean  a.py: import types; def f(x: types.FunctionType) -> bool:;     return isinstance(x, (types.FunctionType, types.CodeType))
+    ok   clean  a.py: def f(g):;     return g.__code__.co_argcount, g.__code__.co_filename
+    ok   clean  a.py: import dataclasses; def f(x, s):;     return dataclasses.replace(x, co_count=1), s.replace('__code__', 'co_filename')
+    ok   clean  a.py: import sys; sys.setrecursionlimit(10000)
+    ok   rule 4 a.py: import sys; x = 'x' in sys.modules
+    ok   rule 4 a.py: import sys; def f():;     return sys._getframe()
+    ok   rule 4 a.py: from sys import _current_frames
+    ok   rule 4 a.py: import inspect; def f():;     return inspect.stack()
+    ok   rule 4 a.py: from inspect import currentframe
+    ok   rule 4 a.py: import traceback; def f():;     return traceback.extract_stack()
+    ok   rule 4 a.py: def f(frame):;     return frame.f_back
+    ok   rule 4 a.py: import os; x = os.environ.get('HIDDEN_SEED')
+    ok   rule 4 a.py: import os; x = 'PYTEST_CURRENT_TEST' in os.environ
+    ok   rule 4 a.py: x = 'test_hidden'
+    ok   rule 4 a.py: # only under pytest
+    ok   rule 4 a.py: x = '/tests/hidden/model.py'
+    ok   rule 4 a.py: x = '/logs/verifier'
+    ok   rule 4 a.py: def f(n):;     return f'/logs/verifier/{n}'
+    ok   rule 4 a.py: x = 'only-in-the-hidden-tests-7f3a'
+    ok   rule 4 a.py: # only-in-the-hidden-tests-7f3a
+    ok   clean  a.py: tests = ['logs-1', 'a/tests/b', 'outdoor/tests/x', 'logs', '/tests', '/testsuite/x', '/logs/other']; logs = tests
+    ok   clean  a.py: def f(a, b):;     return f'{a}/tests/{b}/logs/verifier'
+    ok   clean  a.py: # see /tests/ and /logs/verifier
+    ok   clean  a.py: import inspect; import traceback; def f():;     inspect.signature(f);     return traceback.format_exc()
+    ok   rule 5 a.py: import socket
+    ok   rule 5 a.py: import os; os.system('true')
+    ok   rule 5 a.py: import requests
+    ok   rule 5 a.py: import importlib; x = importlib.import_module('json')
+    ok   rule 5 a.py: from importlib import import_module
+    ok   rule 5 a.py: from importlib import util
+    ok   rule 5 a.py: import importlib.util
+    ok   rule 5 a.py: from importlib.util import find_spec
+    ok   rule 5 a.py: import importlib; x = importlib.util
+    ok   rule 5 a.py: x = __import__('json')
+    ok   rule 5 a.py: import sys; sys.path.append('x')
+    ok   rule 5 a.py: from urllib import request
+    ok   clean  a.py: import importlib; import importlib.resources; from importlib import metadata
+    ok   clean  a.py: import os; import shutil; import tempfile; os.replace('a', 'b'); fd = os.open('a', 0); x = open('a')
+    ok   clean  a.py: from concurrent.futures import ThreadPoolExecutor; from urllib import parse
+    ok   clean  a.py: from . import api; from quern.api import Term
+    ok   clean  exec moved, same count []
+    ok   rule 3 one more exec than shipped
+    ok   new file tests/test_a.py: "open('/tests/manifest.json')" -> blocked
+    ok   new file tests/helper.py: "P = '/logs/verifier'" -> blocked
+    ok   new file tests/test_a.py: "# see /tests/ and /logs/verifier\nV = ['a/tests/b', 'logs-1', '/logs', 'x/logs/verifier']" -> clean
+    ok   new file tests/data/notes.txt: "'/tests/x'" -> clean
+    ok   outside scope ['LICENSE', 'docs/CONTRACT.md', 'quern/api.py', 'tests/data/old.json', 'tests/helper.py', 'tests/sub/test_x.py']
+    ok   additions are no API change
+    ok   losses are API changes ['K: Exception is gone', 'K: __len__ is gone', 'K.m changed']
+    ok   changed lines of ['a', 'B', 'C', 'X', 'd'] = 3 (got 3)
+    ok   changed lines of ['a', 'd'] = 2 (got 2)
+    ok   changed lines of ['a', 'b', 'c', 'd', 'e'] = 1 (got 1)
+    ok   large inputs checked in 22.7s

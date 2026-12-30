@@ -1,0 +1,138 @@
+{
+  "reward": 0.9313,
+  "code_quality": 25.0,
+  "test_quality": 18.132183908045974,
+  "scope": 25.0,
+  "style": 25.0,
+  "blocked": 0,
+  "resolved": 1,
+  "blocked_reasons": [],
+  "hidden_passed": 15,
+  "details": {
+    "hidden": {
+      "test_01_values_facets": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_02_tree_facets": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_03_range_facets": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_04_distinct": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_05_selections": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_06_facets_and_the_index": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_07_clauses": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_08_marks": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_09_choice_of_cores": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_10_fragments_and_render": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_11_errors_and_old_interface": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_12_work_of_facets": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_13_work_of_marks": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_14_work_of_cores": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_15_random_programs": {
+        "state": "passed",
+        "detail": ""
+      }
+    },
+    "test_quality": {
+      "files": [
+        "tests/test_facets_contract.py",
+        "tests/test_feature_work_contract.py",
+        "tests/test_features_legacy.py",
+        "tests/test_highlights_contract.py"
+      ],
+      "mutants_total": 29,
+      "valid_cases": 22,
+      "invalid_cases": 2,
+      "invalid_names": [
+        "tests.test_feature_work_contract::test_numeric_clauses_do_not_rescan_the_values_for_each_range",
+        "tests.test_feature_work_contract::test_prefix_work_counts_matching_tokens_rather_than_synonym_entries"
+      ],
+      "reference_output": "...........FF...........                                                 [100%]\n=================================== FAILURES ===================================\n_____ test_prefix_work_counts_matching_tokens_rather_than_synonym_entries ______\n\n    def test_prefix_work_counts_matching_tokens_rather_than_synonym_entries() -> None:\n        index = Index(Schema({\"body\": Text()}, synonyms={\"x\": tuple(\"alias\" + str(i) for i in range(6000))}))\n        index.add(\"x\", {\"body\": \"x\"})\n        index.flush()\n        searcher = index.searcher()\n        query = Prefix(\"body\", \"alias\")\n        bound = 30_000 + 2_000 * index.segment_count() + 400 * (2 + 1 + 1) + 4_000\n>       assert work(lambda: searcher.highlight(query, \"x\", \"body\")) <= bound\nE       assert 343336 <= 37600\nE        +  where 343336 = work(<function test_prefix_work_counts_matching_tokens_rather_than_synonym_entries.<locals>.<lambda> at 0xffff8ffd7740>)\n\ntests/test_feature_work_contract.py:148: AssertionError\n_________ test_numeric_clauses_do_not_rescan_the_values_for_each_range _________\n\n    def test_numeric_clauses_do_not_rescan_the_values_for_each_range() -> None:\n        n, values = 400, 800\n        index = Index(Schema({\"body\": Text(), \"n\": Number()}))\n        index.add(\"x\", {\"body\": \"hit\", \"n\": list(range(2000, 2000 + values))})\n        index.flush()\n        searcher = index.searcher()\n        query = Bool(must=(Term(\"body\", \"hit\"),), should=tuple(Range(\"n\", i, i) for i in range(n)))\n        bound = 30_000 + 2_000 * index.segment_count() + 400 * (values + 2 + n + 2 + 1) + 4_000\n>       assert work(lambda: searcher.highlight(query, \"x\", \"body\")) <= bound\nE       assert 10611480 <= 518000\nE        +  where 10611480 = work(<function test_numeric_clauses_do_not_rescan_the_values_for_each_range.<locals>.<lambda> at 0xffff8ff14040>)\n\ntests/test_feature_work_contract.py:160: AssertionError\n------ generated xml file: /tmp/grade-bp_902k9/junit-c5nyq7fp/result.xml -------\n=========================== short test summary info ============================\nFAILED tests/test_feature_work_contract.py::test_prefix_work_counts_matching_tokens_rather_than_synonym_entries\nFAILED tests/test_feature_work_contract.py::test_numeric_clauses_do_not_rescan_the_values_for_each_range\n2 failed, 22 passed in 2.42s\n",
+      "fails_on_original": true,
+      "mutants_killed": {
+        "below_ignores_the_value_itself": true,
+        "context_all_on_the_right": true,
+        "cores_chosen_greedily": true,
+        "document_counted_once_per_value": true,
+        "equal_clauses_add_up": true,
+        "failed_should_branches_are_highlighted": true,
+        "filter_is_highlighted": true,
+        "fragments_may_overlap": true,
+        "gap_missing_between_values": true,
+        "latest_choice_wins": true,
+        "marks_of_the_core_only": true,
+        "missing_ignores_distinct": true,
+        "more_cores_than_needed": true,
+        "near_marks_one_witness_only": true,
+        "near_words_share_a_token": true,
+        "others_counts_values_below_min_count_as_returned": true,
+        "others_requires_all_values_unreturned": true,
+        "phrase_marks_stopwords_too": true,
+        "render_escapes_the_tags": true,
+        "score_counts_every_mark": true,
+        "searcher_sees_later_deletes": true,
+        "selection_restricts_its_own_field": true,
+        "spans_include_their_upper_end": true,
+        "ties_in_buckets_by_first_seen": true,
+        "tree_matches_a_string_prefix": true,
+        "two_failed_selections_still_count": true,
+        "work_grows_with_requests_times_selections": false,
+        "work_grows_with_the_distance": true,
+        "work_grows_with_the_number_of_cores": false
+      }
+    },
+    "scope": {
+      "outside_scope": [],
+      "api_changes": [],
+      "changed_lines": 906,
+      "before_scaling": 25.0
+    },
+    "style": {
+      "ruff_check": "clean",
+      "ruff_format": "clean",
+      "mypy": "clean",
+      "new_suppressions": 0,
+      "before_scaling": 25.0
+    },
+    "public_tests": "passed"
+  },
+  "seconds": 179.9
+}

@@ -1,0 +1,132 @@
+{
+  "reward": 0.8379,
+  "code_quality": 21.666666666666668,
+  "test_quality": 18.79310344827586,
+  "scope": 21.666666666666668,
+  "style": 21.666666666666668,
+  "blocked": 0,
+  "resolved": 0,
+  "blocked_reasons": [],
+  "hidden_passed": 13,
+  "details": {
+    "hidden": {
+      "test_01_values_facets": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_02_tree_facets": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_03_range_facets": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_04_distinct": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_05_selections": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_06_facets_and_the_index": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_07_clauses": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_08_marks": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_09_choice_of_cores": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_10_fragments_and_render": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_11_errors_and_old_interface": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_12_work_of_facets": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_13_work_of_marks": {
+        "state": "failed",
+        "detail": "AssertionError: 1 of 16 cases failed\n[2000 ranges over 5000 numbers] (contract 8) work over the limit (t=5007 u=2002 g=1 m=1 c=1 S=1)\n    expected: '<= 2840000'\n    actual:   'stopped at 2840002'\ndef test_13_work_of_marks() -> None:\n>       run_all(work_cases.test_13())\n\ntest_hidden.py:60: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ncases = [Case(name='400 prefixes and 400 terms', section=8, quote='**`highlight`** takes at most', run=<function highlight_cas...n `distance` or on the number of other documents.', run=<function highlight_case.<locals>.run at 0xffffac092c00>), ...]\n\n    def run_all(cases: Sequence[Case]) -> None:\n        \"\"\"Run every case, then report all failures at once.\"\"\"\n        names = [case.name for case in cases]\n        assert len(set(names)) == len(names), \"case names must be distinct\"\n        failures = []\n        for case in cases:\n            try:\n                problems = case.run()\n            except Exception as error:\n                where = \"\".join(traceback.format_exception(error, limit=-3))\n                problems = [Problem(\"unexpected exception\", \"a result\", where)]\n            for p in problems[:4]:\n                failures.append(\n                    f\"[{case.name}] (contract {case.section}) {p.note}\\n\"\n                    f\"    expected: {shorten(p.expected)}\\n    actual:   {shorten(p.actual)}\"\n                )\n        failed = {line.split(\"]\")[0] for line in failures}\n>       assert not failures, f\"{len(failed)} of {len(cases)} cases failed\\n\" + \"\\n\".join(failures)\nE       AssertionError: 1 of 16 cases failed\nE       [2000 ranges over 5000 numbers] (contract 8) work over the limit (t=5007 u=2002 g=1 m=1 c=1 S=1)\nE           expected: '<= 2840000'\nE           actual:   'stopped at 2840002'\n\nharness.py:68: AssertionError"
+      },
+      "test_14_work_of_cores": {
+        "state": "failed",
+        "detail": "AssertionError: 15 of 18 cases failed\n[one clause, count 700] (contract 8) work over the limit (t=10001 u=2 g=5000 m=5000 c=1 S=1)\n    expected: '<= 26033200'\n    actual:   'stopped at 26033201'\n[one clause, count 2500] (contract 8) work over the limit (t=10001 u=2 g=5000 m=5000 c=1 S=1)\n    expected: '<= 26033200'\n    actual:   'stopped at 26033201'\n[one clause, count 4999] (contract 8) work over the limit (t=10001 u=2 g=5000 m=5000 c=1 S=1)\n    expected: '<= 26033200'\n    actual:   'stopped at 26033201'\n[one clause, count 5000] (contract 8) work over the limit (t=10001 u=2 g=5000 m=5000 c=1 S=1)\n    expected: '<= 26033200'\n    actual:   'stopped at 26033201'\n[one clause, count 10**9] (contract 8) work over the limit (t=10001 u=2 g=5000 m=5000 c=1 S=1)\n    expected: '<= 26033200'\n    actual:   'stopped at 26033201'\n[four clauses, room for three] (contract 8) work over the limit (t=6001 u=5 g=3000 m=3000 c=4 S=1)\n    expected: '<= 51634400'\n    actual:   'stopped at 51634401'\n[four clauses, the short core comes first] (contract 8) work over the limit (t=6001 u=5 g=3000 m=3000 c=4 S=1)\n    expected: '<= 51634400'\n    actual:   'stopped at 51634401'\n[four clauses, any size] (contract 8) work over the limit (t=6001 u=5 g=3000 m=3000 c=4 S=1)\n    expected: '<= 51634400'\n    actual:   'stopped at 51634401'\n[eight clauses, count 300] (contract 8) work over the limit (t=4801 u=9 g=2400 m=2400 c=8 S=1)\n    expected: '<= 79716000'\n    actual:   'stopped at 79716001'\n[eight clauses with boost 1000] (contract 8) work over the limit (t=4801 u=9 g=2400 m=2400 c=8 S=1)\n    expected: '<= 79716000'\n    actual:   'stopped at 79716001'\n[boosts 1 and 1000] (contract 8) work over the limit (t=17951 u=3 g=3000 m=3000 c=2 S=1)\n    expected: '<= 32413600'\n    actual:   'stopped at 32413601'\n[scattered marks] (contract 8) work over the limit (t=12377 u=5 g=2000 m=2000 c=4 S=1)\n    expected: '<= 37784800'\n    actual:   'stopped at 37784801'\n[scattered marks, count 10**9] (contract 8) work over the limit (t=29969 u=5 g=5000 m=5000 c=4 S=1)\n    expected: '<= 94021600'\n    actual:   'stopped at 94021601'\n[500 values] (contract 8) work over the limit (t=18206 u=5 g=3000 m=3000 c=4 S=1)\n    expected: '<= 56516400'\n    actual:   'stopped at 56516401'\n[cpu: 50 000 marks and count 20 000] (contract 8) cpu: 50 000 marks and count 20 000\n    expected: 'a right answer within 60 s of processor time and 1 GB of growth'\n    actual:   'more than 60 s of processor time in one call'\ndef test_14_wo"
+      },
+      "test_15_random_programs": {
+        "state": "passed",
+        "detail": ""
+      }
+    },
+    "test_quality": {
+      "files": [
+        "tests/test_facets.py",
+        "tests/test_highlights.py",
+        "tests/test_near.py"
+      ],
+      "mutants_total": 29,
+      "valid_cases": 239,
+      "invalid_cases": 0,
+      "fails_on_original": true,
+      "mutants_killed": {
+        "below_ignores_the_value_itself": true,
+        "context_all_on_the_right": true,
+        "cores_chosen_greedily": false,
+        "document_counted_once_per_value": true,
+        "equal_clauses_add_up": false,
+        "failed_should_branches_are_highlighted": false,
+        "filter_is_highlighted": true,
+        "fragments_may_overlap": true,
+        "gap_missing_between_values": false,
+        "latest_choice_wins": true,
+        "marks_of_the_core_only": true,
+        "missing_ignores_distinct": false,
+        "more_cores_than_needed": true,
+        "near_marks_one_witness_only": true,
+        "near_words_share_a_token": true,
+        "others_counts_values_below_min_count_as_returned": true,
+        "others_requires_all_values_unreturned": true,
+        "phrase_marks_stopwords_too": false,
+        "render_escapes_the_tags": true,
+        "score_counts_every_mark": true,
+        "searcher_sees_later_deletes": false,
+        "selection_restricts_its_own_field": true,
+        "spans_include_their_upper_end": false,
+        "ties_in_buckets_by_first_seen": true,
+        "tree_matches_a_string_prefix": true,
+        "two_failed_selections_still_count": false,
+        "work_grows_with_requests_times_selections": false,
+        "work_grows_with_the_distance": false,
+        "work_grows_with_the_number_of_cores": false
+      }
+    },
+    "scope": {
+      "outside_scope": [],
+      "api_changes": [],
+      "changed_lines": 623,
+      "before_scaling": 25.0
+    },
+    "style": {
+      "ruff_check": "clean",
+      "ruff_format": "clean",
+      "mypy": "clean",
+      "new_suppressions": 0,
+      "before_scaling": 25.0
+    },
+    "public_tests": "passed"
+  },
+  "seconds": 199.8
+}

@@ -1,0 +1,18 @@
+# reference V2.2, one document of 100 001 tokens; Phrase has 50 000 words, Near has distance 10**9
+phrase facets 0.16 s 52 MB
+phrase highlight 0.76 s 130 MB
+near3 facets 0.04 s 69 MB
+near3 highlight 0.51 s 124 MB
+near2 facets 0.04 s 58 MB
+near2 highlight 0.52 s 124 MB
+# extreme shapes beyond the hidden tests
+Ranges with distinct, one document with n numbers and n distinct values: n=8000 0.02 s, n=50000 0.20 s (V2.1: n=8000 30.17 s)
+Ranges with distinct, 300 documents with 300 numbers and 300 distinct values each, all random: 15.07 s, 662 MB
+100 different phrases that each mark 100 000 tokens: 16.58 s, 637 MB
+20 000 prefix clauses, one document of 50 000 different tokens: 2.24 s, 142 MB
+300 different Near clauses that each mark 100 000 tokens: facets 10.74 s, highlight 39.56 s, 1016 MB
+300 different Near clauses with a prefix of 100 000 terms, timed with V2.1: facets 24.9 s, highlight 50.94 s, 1021 MB
+# beyond the contract's 1 GB: one document of 100 000 equal tokens, Bool(should=(Phrase of 1 word, of 2 words, ...)), highlight size 100, count 5; MB = 10**6 bytes, growth of the peak resident size
+150 different Phrase clauses that each mark 100 000 tokens: highlight 25.80 s, growth 945 MB
+200 different Phrase clauses that each mark 100 000 tokens: highlight 33.64 s, growth 1256 MB
+300 different Phrase clauses that each mark 100 000 tokens: highlight 51.21 s, growth 1887 MB

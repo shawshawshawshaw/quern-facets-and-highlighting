@@ -1,0 +1,80 @@
+{
+    "schema_version": 1,
+    "id": "b454ca2e-b003-4d90-aff2-5f4932ce7526",
+    "started_at": "2026-12-29T01:45:45.144438",
+    "updated_at": "2026-12-29T01:46:13.904272",
+    "finished_at": "2026-12-29T01:46:13.904272",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 1,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "host-cli__gemini-3.1-pro-preview__adhoc": {
+                "n_trials": 1,
+                "n_errors": 1,
+                "metrics": [
+                    {
+                        "blocked": 0.0,
+                        "code_quality": 0.0,
+                        "resolved": 0.0,
+                        "reward": 0.0,
+                        "scope": 0.0,
+                        "style": 0.0,
+                        "test_quality": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "task__gPjyh7W"
+                        ]
+                    },
+                    "code_quality": {
+                        "0.0": [
+                            "task__gPjyh7W"
+                        ]
+                    },
+                    "test_quality": {
+                        "0.0": [
+                            "task__gPjyh7W"
+                        ]
+                    },
+                    "scope": {
+                        "0.0": [
+                            "task__gPjyh7W"
+                        ]
+                    },
+                    "style": {
+                        "0.0": [
+                            "task__gPjyh7W"
+                        ]
+                    },
+                    "blocked": {
+                        "0": [
+                            "task__gPjyh7W"
+                        ]
+                    },
+                    "resolved": {
+                        "0": [
+                            "task__gPjyh7W"
+                        ]
+                    }
+                },
+                "exception_stats": {
+                    "RuntimeError": [
+                        "task__gPjyh7W"
+                    ]
+                }
+            }
+        },
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null
+    }
+}

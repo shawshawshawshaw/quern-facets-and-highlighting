@@ -1,0 +1,95 @@
+{
+  "reward": 0.75,
+  "code_quality": 25.0,
+  "test_quality": 0.0,
+  "scope": 25.0,
+  "style": 25.0,
+  "blocked": 0,
+  "resolved": 1,
+  "blocked_reasons": [],
+  "hidden_passed": 15,
+  "details": {
+    "hidden": {
+      "test_01_values_facets": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_02_tree_facets": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_03_range_facets": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_04_distinct": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_05_selections": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_06_facets_and_the_index": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_07_clauses": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_08_marks": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_09_choice_of_cores": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_10_fragments_and_render": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_11_errors_and_old_interface": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_12_work_of_facets": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_13_work_of_marks": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_14_work_of_cores": {
+        "state": "passed",
+        "detail": ""
+      },
+      "test_15_random_programs": {
+        "state": "passed",
+        "detail": ""
+      }
+    },
+    "test_quality": {
+      "files": [],
+      "mutants_total": 29,
+      "reason": "no new tests/test_*.py file"
+    },
+    "scope": {
+      "outside_scope": [],
+      "api_changes": [],
+      "changed_lines": 826,
+      "before_scaling": 25.0
+    },
+    "style": {
+      "ruff_check": "clean",
+      "ruff_format": "clean",
+      "mypy": "clean",
+      "new_suppressions": 0,
+      "before_scaling": 25.0
+    },
+    "public_tests": "passed"
+  },
+  "seconds": 57.0
+}
